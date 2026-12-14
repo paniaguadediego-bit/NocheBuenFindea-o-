@@ -1181,6 +1181,15 @@
         </div>
       </details>
       <div id="bote-lista"></div>
+      <!-- Qué va a llevar cada uno (sin precio): usa la lista `comida` de datos.json -->
+      <div class="tarjeta">
+        <h3>🧺 Qué voy a llevar</h3>
+        <div id="llevar-lista"></div>
+        <div class="resp-fila solo-jugador">
+          <input id="llevar-texto" class="campo" maxlength="80" placeholder="Ej.: Turrón, vino, hielo…">
+          <button id="llevar-anadir" class="btn btn-rojo">Añadir</button>
+        </div>
+      </div>
     </section>
 
     <!-- Pestaña CHARLAS -->
@@ -1236,14 +1245,14 @@
       <div id="jue-vivo">
         <p class="suave solo-tele-aviso" id="vivo-tele-aviso" hidden>📺 Este es el PC de la tele: los juegos se enseñan y se controlan desde la pestaña 🥂 Fiesta.</p>
 
-        <div class="tarjeta furor-tarjeta">
-          <h3>🎶 Furor · chicos contra chicas</h3>
+        <details class="tarjeta plegable furor-tarjeta" id="jue-furor">
+          <summary>🎶 Furor · chicos contra chicas</summary>
           <div id="furor-juego"></div>
           <div id="furor-mios"></div>
-        </div>
+        </details>
 
-        <div class="tarjeta">
-          <h3>🗣️ Preguntas y respuestas de Familia de Adoce</h3>
+        <details class="tarjeta plegable" id="jue-quien">
+          <summary>🗣️ Preguntas y respuestas de Familia de Adoce</summary>
           <p class="suave" style="margin:0">Contesta las preguntas. En la fiesta saldrán tus respuestas en la tele y el resto tendrá que adivinar de quién son.</p>
           <div id="quien-ronda"></div>
           <div id="quien-preguntas"></div>
@@ -1254,10 +1263,10 @@
               <button id="quien-anadir" class="btn btn-rojo">Añadir</button>
             </div>
           </details>
-        </div>
+        </details>
 
-        <div class="tarjeta">
-          <h3>🏆 Premios Adoce</h3>
+        <details class="tarjeta plegable" id="jue-premios">
+          <summary>🏆 Premios Adoce</summary>
           <p class="suave" style="margin:0">Vota a quién se lleva cada premio. Los ganadores se revelan en la tele.</p>
           <div id="premios-lista"></div>
           <details class="plegable solo-jugador" id="premios-form">
@@ -1267,17 +1276,17 @@
               <button id="premio-anadir" class="btn btn-rojo">Añadir</button>
             </div>
           </details>
-        </div>
+        </details>
 
-        <div class="tarjeta">
-          <h3>🔮 Predicciones 2027</h3>
+        <details class="tarjeta plegable" id="jue-predic">
+          <summary>🔮 Predicciones 2027</summary>
           <p class="suave" style="margin:0">Escribe lo que crees que pasará este año. Quedan guardadas en secreto hasta la próxima NocheBuenFindeaño.</p>
           <div id="predic-lista"></div>
           <div class="solo-jugador">
             <textarea id="predic-texto" class="campo campo-texto" maxlength="200" placeholder="Ej.: Ammar llegará puntual a algo"></textarea>
             <button id="predic-anadir" class="btn btn-rojo ancho" style="margin-top:4px">Guardar predicción</button>
           </div>
-        </div>
+        </details>
       </div>
     </section>
 
@@ -1377,7 +1386,7 @@
     <button data-ir="charlas"><span class="ico">📺</span>Charlas</button>
     <button data-ir="juegos"><span class="ico">🎲</span>Juegos</button>
     <button data-ir="fiesta"><span class="ico">🥂</span>Fiesta</button>
-    <button data-ir="cartas"><span class="ico">💌</span>Cartas</button>
+    <button data-ir="cartas" hidden><span class="ico">💌</span>Cartas</button><!-- Cartas oculta por ahora -->
   </nav>
 </div>
 
@@ -1504,8 +1513,8 @@ const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
 // Versión de la app: súbela en cada cambio (se ve debajo del banner de Papá Noel)
-const VERSION = "1.49";
-const VERSION_FECHA = "26 nov 2026";
+const VERSION = "1.50";
+const VERSION_FECHA = "14 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
 // Solo esta persona puede marcar la fecha oficial
@@ -2538,6 +2547,7 @@ function pintarFormBote() {
 
 function pintarComida() {
   pintarFormBote();
+  pintarLlevar();
   const { saldo, puesto, toca } = saldosBote();
   const total = datos.gastos.reduce((a, g) => a + g.importe, 0);
   const mio = saldo[yo] || 0;
@@ -2586,6 +2596,28 @@ function pintarComida() {
     <div class="tarjeta"><h3>🧾 Gastos</h3>${htmlGastos}</div>
     ${datos.gastos.length ? `<details class="tarjeta plegable"><summary>📊 Cómo va cada uno</summary>${htmlSaldos}</details>` : ""}
     ${datos.pagos.length ? `<details class="tarjeta plegable"><summary>✅ Bizums hechos (${datos.pagos.length})</summary>${htmlPagos}</details>` : ""}`);
+}
+
+// Qué va a llevar cada uno (cada uno añade y borra lo suyo)
+function anadirComida(d, item) { d.comida.push(item); }
+function borrarComida(d, id, nombre) {
+  const antes = d.comida.length;
+  d.comida = d.comida.filter((x) => !(x.id === id && x.nombre === nombre));
+  if (d.comida.length === antes) return false;
+}
+function pintarLlevar() {
+  ponerHtml($("llevar-lista"), datos.comida.length ? datos.comida.map((c) => `<div class="item">
+      <div class="item-texto"><span class="item-titulo">${esc(c.plato)}</span> <span class="suave">· ${esc(c.nombre)}</span>
+        ${c.notas ? `<br><span class="etiqueta">⚠️ ${esc(c.notas)}</span>` : ""}</div>
+      ${c.nombre === yo ? `<button class="icono" data-llevar-borrar="${esc(c.id)}" aria-label="Borrar ${esc(c.plato)}">🗑️</button>` : ""}
+    </div>`).join("") : `<p class="suave" style="margin:0 0 4px">Nadie ha dicho todavía qué lleva.</p>`);
+}
+function pulsarAnadirLlevar() {
+  const plato = $("llevar-texto").value.trim();
+  if (!plato) return;
+  $("llevar-texto").value = "";
+  const nuevo = { id: nuevoId(), nombre: yo, plato, categoria: "otros", notas: "" };
+  guardar(`${yo} lleva ${plato}`, (d) => anadirComida(d, nuevo));
 }
 
 function limpiarFormBote() {
@@ -3126,6 +3158,7 @@ function pintarQuienMovil() {
     html += `</div>`;
   }
   ponerHtml($("quien-ronda"), html);
+  if (r && !r.revelada && r.de !== yo && !esTele()) $("jue-quien").open = true; // ronda en marcha: se abre sola
 
   // Preguntas para contestar
   const contestadas = q.preguntas.filter((p) => (q.respuestas[p.id] || {})[yo]).length;
@@ -3626,7 +3659,7 @@ function pintarRosconTele() {
 
 function pulsarPartirRoscon() {
   if (datos.roscon && !confirm("¿Volver a partir el roscón?")) return;
-  const nombres = [...jugadores()];
+  const nombres = jugadores().filter((n) => !nombreOculto(n)); // todos menos Ammar
   for (let k = nombres.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [nombres[k], nombres[j]] = [nombres[j], nombres[k]]; }
   const res = { figurita: nombres[0], haba: nombres[1], fecha: new Date().toISOString() };
   // Los nombres van pasando rápido durante 3 segundos (con redoble) y luego sale el resultado
@@ -3918,6 +3951,8 @@ function pintarFurorMovil() {
       ? `<div class="furor-pulsado">${r.pulsado.equipo === eq ? "🎉 ¡Tu equipo pulsó primero! A responder" : "😬 Pulsó el otro equipo"}</div>`
       : `<button class="furor-pulsador" data-furor-pulsar>🔔 ¡PULSA!</button>`;
   }
+  // Si te toca pulsar o tararear, la tarjeta se abre sola
+  if (r && !r.revelada && ((r.prueba === "pregunta" && eq) || (r.prueba === "tararea" && r.quien === yo))) $("jue-furor").open = true;
   ponerHtml($("furor-juego"), html);
   ponerHtml($("furor-mios"), `<p class="suave" style="margin:6px 0 0">🤫 Contenido sorpresa: ${listaFuror("palabra").length} palabras · ${listaFuror("tararea").length} canciones · ${listaFuror("letra").length} estribillos · ${listaFuror("pregunta").length} preguntas</p>`);
 }
@@ -3926,7 +3961,7 @@ function pintarFurorMovil() {
    PESTAÑAS
    ===================================================================== */
 function irA(tab) {
-  if (!$("t-" + tab)) tab = "fechas";
+  if (!$("t-" + tab) || tab === "cartas") tab = "fechas"; // Cartas está oculta
   document.querySelectorAll("[data-tab]").forEach((s) => { s.hidden = s.id !== "t-" + tab; });
   document.querySelectorAll("nav button").forEach((b) => {
     if (b.dataset.ir === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
@@ -4286,6 +4321,17 @@ $("carbon-lista").addEventListener("click", (e) => {
   if (!b || !confirm("¿Quitar este carbón?")) return;
   const id = b.dataset.carbonQuitar;
   guardar(`${yo} quita un carbón`, (d) => quitarCarbon(d, id, yo));
+});
+
+// --- Qué voy a llevar ---
+$("llevar-anadir").addEventListener("click", pulsarAnadirLlevar);
+$("llevar-texto").addEventListener("keydown", (e) => { if (e.key === "Enter") pulsarAnadirLlevar(); });
+$("llevar-lista").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-llevar-borrar]");
+  if (!b) return;
+  const c = datos.comida.find((x) => x.id === b.dataset.llevarBorrar);
+  if (!c || !confirm(`¿Borrar "${c.plato}"?`)) return;
+  guardar(`${yo} ya no lleva ${c.plato}`, (d) => borrarComida(d, c.id, yo));
 });
 
 // --- Bote de la cena ---
