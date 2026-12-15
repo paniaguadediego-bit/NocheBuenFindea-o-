@@ -644,7 +644,7 @@
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
     background: var(--verde);
     border-top: 4px dotted var(--dorado);
-    display: grid; grid-template-columns: repeat(6, 1fr);
+    display: grid; grid-template-columns: repeat(5, 1fr); /* 5 pestañas (Cartas oculta) */
     padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
   nav button {
@@ -653,6 +653,7 @@
     padding: 4px 2px;
   }
   nav button .ico { font-size: 19px; line-height: 1; }
+  nav button[hidden] { display: none; }
   nav button[aria-current="page"] { color: var(--dorado-texto); box-shadow: inset 0 4px 0 var(--dorado-texto); }
 
   /* ===== Aviso flotante ===== */
@@ -910,34 +911,9 @@
   }
 
   /* Carbón */
-  .carbon-fila { display: flex; align-items: baseline; gap: 6px; }
-  .carbon-trozos { letter-spacing: -2px; }
 
   /* Roscón en la tele */
   /* Roscón dibujado: masa, azúcar y fruta escarchada */
-  .roscon {
-    width: 150px; height: 150px; margin: 4px auto 8px; border-radius: 50%; position: relative;
-    background:
-      radial-gradient(circle at 50% 14%, #D6262B 0 6px, transparent 7px),
-      radial-gradient(circle at 84% 38%, #3E9B4F 0 6px, transparent 7px),
-      radial-gradient(circle at 76% 80%, #F28C28 0 6px, transparent 7px),
-      radial-gradient(circle at 26% 82%, #D6262B 0 6px, transparent 7px),
-      radial-gradient(circle at 14% 40%, #3E9B4F 0 6px, transparent 7px),
-      radial-gradient(circle at 34% 20%, #FFF 0 3px, transparent 4px),
-      radial-gradient(circle at 70% 22%, #FFF 0 3px, transparent 4px),
-      radial-gradient(circle at 88% 62%, #FFF 0 3px, transparent 4px),
-      radial-gradient(circle at 50% 90%, #FFF 0 3px, transparent 4px),
-      radial-gradient(circle at 12% 64%, #FFF 0 3px, transparent 4px),
-      radial-gradient(circle, transparent 0 30%, #E8B46A 31%, #D99A4E 52%, #B7752F 68%, #9C5F22 70%, transparent 71%);
-    filter: drop-shadow(0 6px 8px rgba(42,30,23,.3));
-  }
-  .roscon.girando { animation: girar 1s linear infinite; }
-  @keyframes girar { to { transform: rotate(360deg); } }
-  .roscon-giro { font-family: var(--titulos); font-size: 32px; color: var(--rojo); text-align: center; min-height: 1.2em; }
-  .roscon-res { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: center; }
-  .roscon-res .caja-ronda { margin: 0; }
-  body.modo-tele .roscon { width: clamp(150px, 22vw, 280px); height: clamp(150px, 22vw, 280px); }
-  body.modo-tele .roscon-giro { font-size: clamp(40px, 7vw, 90px); }
 
   @media (prefers-reduced-motion: reduce) { .cometa, .caravana { display: none; } }
 
@@ -945,7 +921,7 @@
      LETRA, ICONO DEL CALENDARIO, MODO TELE EN MÓVIL Y ADVIENTO
      ===================================================================== */
   /* Títulos en Fraunces (serif retro, legible). El nombre de la fiesta sigue en Shrikhand */
-  h1, h2, h3, .hero b, .grande, .crono, .cuenta, .ganador, .carta-saludo, .roscon-giro, .cita,
+  h1, h2, h3, .hero b, .grande, .crono, .cuenta, .ganador, .carta-saludo, .cita,
   .presenta .quien, .plegable summary, .campanadas .numero, .campanadas .feliz, .campanadas .titulo-camp {
     font-weight: 800; letter-spacing: -.01em;
   }
@@ -1185,8 +1161,9 @@
       <div class="tarjeta">
         <h3>🧺 Qué voy a llevar</h3>
         <div id="llevar-lista"></div>
+        <select id="llevar-cat" class="campo solo-jugador" aria-label="¿De qué tipo?" style="margin-top:6px"></select>
         <div class="resp-fila solo-jugador">
-          <input id="llevar-texto" class="campo" maxlength="80" placeholder="Ej.: Turrón, vino, hielo…">
+          <input id="llevar-texto" class="campo" maxlength="80" placeholder="Ej.: Tortilla, vino, hielo…">
           <button id="llevar-anadir" class="btn btn-rojo">Añadir</button>
         </div>
       </div>
@@ -1308,8 +1285,6 @@
           <button data-vista="quien" aria-pressed="false">🗣️ Preguntas</button>
           <button data-vista="premios" aria-pressed="false">🏆 Premios</button>
           <button data-vista="predic" aria-pressed="false">🔮 Predicciones</button>
-          <button data-vista="roscon" aria-pressed="false">👑 Roscón</button>
-          <button data-vista="carbon" aria-pressed="false">⚫ Carbón</button>
           <button data-vista="furor" aria-pressed="false">🎶 Furor</button>
         </div>
       </div>
@@ -1361,19 +1336,6 @@
         <div class="reyes solo-jugador" id="reyes-elegir"></div>
       </div>
 
-      <div class="tarjeta">
-        <h3>⚫ Carbón dulce</h3>
-        <p class="suave" style="margin:0 0 6px">En broma: deja un trozo de carbón a quien se lo haya ganado.</p>
-        <div class="solo-jugador">
-          <select id="carbon-para" class="campo" aria-label="¿Para quién?"></select>
-          <div class="resp-fila">
-            <input id="carbon-motivo" class="campo" maxlength="80" placeholder="Por… (ej.: llegar tarde a todo)">
-            <button id="carbon-dejar" class="btn btn-verde">⚫ Dejar</button>
-          </div>
-          <div id="carbon-error" class="error-texto"></div>
-        </div>
-        <div id="carbon-lista"></div>
-      </div>
     </section>
 
     <img src="logo.jpg" alt="" class="banner" loading="lazy">
@@ -1513,8 +1475,8 @@ const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
 // Versión de la app: súbela en cada cambio (se ve debajo del banner de Papá Noel)
-const VERSION = "1.50";
-const VERSION_FECHA = "14 dic 2026";
+const VERSION = "1.51";
+const VERSION_FECHA = "15 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
 // Solo esta persona puede marcar la fecha oficial
@@ -1874,7 +1836,7 @@ function completar(d) {
   const texto = (x, campo) => { if (typeof x[campo] !== "string") x[campo] = ""; };
   for (const c of d.comida) {
     texto(c, "plato"); texto(c, "notas");
-    if (!["entrante", "principal", "postre", "bebida", "otros"].includes(c.categoria)) c.categoria = "otros";
+    if (!["entrante", "picoteo", "principal", "ensalada", "bebida", "postre", "dulces", "pan", "otros"].includes(c.categoria)) c.categoria = "otros";
   }
   // Bote: gastos { id, nombre (quién pagó), concepto, importe (céntimos), entre: [nombres], fecha } y pagos { id, de, para, importe, fecha }
   const centimos = (x) => Number.isInteger(x.importe) && x.importe > 0;
@@ -2319,7 +2281,6 @@ function pintarPlanNoche() {
     ["🗣️", "Preguntas y respuestas", datos.quienlo.preguntas.length ? `${n(datos.quienlo.preguntas.length, "pregunta", "preguntas")} esperando tus respuestas secretas` : "Propón preguntas y contesta en secreto", "juegos"],
     ["🏆", "Premios Adoce", datos.premios.categorias.length ? `${n(datos.premios.categorias.length, "premio", "premios")} por votar` : "Propón categorías y vota", "juegos"],
     ["🔮", "Predicciones 2027", `${n(datos.predicciones.lista.length, "predicción guardada", "predicciones guardadas")} en secreto`, "juegos"],
-    ["👑", "Roscón de Reyes", datos.roscon ? `Figurita: ${esc(datos.roscon.figurita)} · haba: ${esc(datos.roscon.haba)}` : "¿A quién le tocará el haba?", "fiesta"],
     ["🔔", "Campanadas y uvas", "12 campanadas… ¡y a por 2027!", "fiesta"]
   ];
   $("plan-noche").innerHTML = `
@@ -2598,7 +2559,18 @@ function pintarComida() {
     ${datos.pagos.length ? `<details class="tarjeta plegable"><summary>✅ Bizums hechos (${datos.pagos.length})</summary>${htmlPagos}</details>` : ""}`);
 }
 
-// Qué va a llevar cada uno (cada uno añade y borra lo suyo)
+// Qué va a llevar cada uno (cada uno añade y borra lo suyo), agrupado en estas ideas
+const IDEAS_LLEVAR = [
+  { id: "picoteo", texto: "Picoteo y entrantes", emoji: "🧀" },
+  { id: "principal", texto: "Principales", emoji: "🍗" },
+  { id: "ensalada", texto: "Ensaladas", emoji: "🥗" },
+  { id: "bebida", texto: "Bebidas y hielo", emoji: "🍷" },
+  { id: "postre", texto: "Postres", emoji: "🍰" },
+  { id: "dulces", texto: "Dulces y café", emoji: "☕" },
+  { id: "pan", texto: "Pan", emoji: "🥖" }
+];
+// Las categorías antiguas se colocan en la idea que les toca ("entrante" → picoteo; "otros" va aparte)
+function ideaDe(c) { return c.categoria === "entrante" ? "picoteo" : c.categoria; }
 function anadirComida(d, item) { d.comida.push(item); }
 function borrarComida(d, id, nombre) {
   const antes = d.comida.length;
@@ -2606,17 +2578,28 @@ function borrarComida(d, id, nombre) {
   if (d.comida.length === antes) return false;
 }
 function pintarLlevar() {
-  ponerHtml($("llevar-lista"), datos.comida.length ? datos.comida.map((c) => `<div class="item">
+  const sel = $("llevar-cat");
+  if (!sel.options.length) sel.innerHTML = IDEAS_LLEVAR.map((c) => `<option value="${c.id}">${c.emoji} ${c.texto}</option>`).join("");
+  const fila = (c) => `<div class="item">
       <div class="item-texto"><span class="item-titulo">${esc(c.plato)}</span> <span class="suave">· ${esc(c.nombre)}</span>
         ${c.notas ? `<br><span class="etiqueta">⚠️ ${esc(c.notas)}</span>` : ""}</div>
       ${c.nombre === yo ? `<button class="icono" data-llevar-borrar="${esc(c.id)}" aria-label="Borrar ${esc(c.plato)}">🗑️</button>` : ""}
-    </div>`).join("") : `<p class="suave" style="margin:0 0 4px">Nadie ha dicho todavía qué lleva.</p>`);
+    </div>`;
+  const ids = IDEAS_LLEVAR.map((c) => c.id);
+  let html = IDEAS_LLEVAR.map((cat) => {
+    const cosas = datos.comida.filter((c) => ideaDe(c) === cat.id);
+    return `<div class="cat-titulo">${cat.emoji} ${cat.texto} ${cosas.length ? `<span class="suave">(${cosas.length})</span>` : ""}</div>
+      ${cosas.map(fila).join("") || `<p class="suave" style="margin:0 0 2px;font-size:13px">Nadie lo lleva todavía</p>`}`;
+  }).join("");
+  const otras = datos.comida.filter((c) => !ids.includes(ideaDe(c)));
+  if (otras.length) html += `<div class="cat-titulo">🧺 Otras cosas <span class="suave">(${otras.length})</span></div>${otras.map(fila).join("")}`;
+  ponerHtml($("llevar-lista"), html);
 }
 function pulsarAnadirLlevar() {
   const plato = $("llevar-texto").value.trim();
   if (!plato) return;
   $("llevar-texto").value = "";
-  const nuevo = { id: nuevoId(), nombre: yo, plato, categoria: "otros", notas: "" };
+  const nuevo = { id: nuevoId(), nombre: yo, plato, categoria: $("llevar-cat").value || "picoteo", notas: "" };
   guardar(`${yo} lleva ${plato}`, (d) => anadirComida(d, nuevo));
 }
 
@@ -3376,7 +3359,7 @@ function ponerVista(v) {
 }
 
 function pintarJuegoTele() {
-  const html = { quien: pintarQuienTele, premios: pintarPremiosTele, predic: pintarPrediccionesTele, roscon: pintarRosconTele, carbon: pintarCarbonTele, furor: pintarFurorTele }[vistaFiesta];
+  const html = { quien: pintarQuienTele, premios: pintarPremiosTele, predic: pintarPrediccionesTele, furor: pintarFurorTele }[vistaFiesta];
   if (html) ponerHtml($("fie-juego"), html());
 }
 
@@ -3562,7 +3545,6 @@ function pintarSugerencias() {
   }).join("");
   $("sug-lista").innerHTML = lista || `<p class="suave">El buzón está vacío. ¡Escribe la primera carta!</p>`;
   pintarReyes();
-  pintarCarbon();
 }
 
 function pulsarEnviarSugerencia() {
@@ -3598,83 +3580,6 @@ function pintarReyes() {
     `<button class="rey" data-rey="${id}" aria-pressed="${mio === id}">
       <span class="cara">${r.cara}</span><b>${r.nombre}</b><span class="suave">${r.regalo} · ${cuenta(id)}</span>
     </button>`).join(""));
-}
-
-/* =====================================================================
-   CARBÓN DULCE
-   ===================================================================== */
-function dejarCarbon(d, c) { d.carbon.push(c); }
-function quitarCarbon(d, id, nombre) {
-  const antes = d.carbon.length;
-  d.carbon = d.carbon.filter((c) => !(c.id === id && c.de === nombre));
-  if (d.carbon.length === antes) return false;
-}
-function rankingCarbon() {
-  const por = {};
-  for (const c of datos.carbon) (por[c.para] = por[c.para] || []).push(c);
-  return Object.entries(por).sort((a, b) => b[1].length - a[1].length);
-}
-function carbonHtml(conBorrar) {
-  const ranking = rankingCarbon();
-  if (!ranking.length) return `<p class="suave" style="margin:6px 0 0">Nadie tiene carbón… de momento 😇</p>`;
-  return ranking.map(([nombre, trozos], i) => `
-    <div class="item" style="display:block">
-      <div class="carbon-fila"><b>${i === 0 ? "🏴 " : ""}${esc(nombre)} ${reyDe(nombre)}</b>
-        <span class="carbon-trozos" aria-label="${trozos.length} trozos">${"⚫".repeat(Math.min(trozos.length, 12))}</span>
-        <span class="suave">${trozos.length}</span></div>
-      ${trozos.map((c) => `<div class="suave">· ${esc(c.motivo)} <i>(de ${esc(c.de)})</i>
-        ${conBorrar && c.de === yo ? `<button class="icono" style="min-height:28px;min-width:28px;font-size:12px" data-carbon-quitar="${esc(c.id)}" aria-label="Quitar carbón">✕</button>` : ""}</div>`).join("")}
-    </div>`).join("");
-}
-function pintarCarbon() {
-  ponerHtml($("carbon-para"), `<option value="">¿Para quién?</option>` +
-    jugadores().filter((n) => n !== yo).map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join(""));
-  ponerHtml($("carbon-lista"), carbonHtml(true));
-}
-function pintarCarbonTele() {
-  return `<h2>⚫ Carbón dulce</h2><p class="suave" style="margin:0">Los que este año se han ganado carbón… con cariño.</p>${carbonHtml(false)}`;
-}
-
-/* =====================================================================
-   ROSCÓN DE REYES: figurita (rey de la noche) y haba (paga el roscón)
-   ===================================================================== */
-let rosconGirando = null; // intervalo de la animación mientras se "parte"
-
-function partirRoscon(d, res) { d.roscon = res; }
-
-function pintarRosconTele() {
-  const r = datos.roscon;
-  let html = `<h2>👑 Roscón de Reyes</h2><div class="roscon${rosconGirando ? " girando" : ""}" aria-hidden="true"></div>`;
-  if (rosconGirando) html += `<div class="roscon-giro" data-roscon-giro>…</div>`;
-  else if (r) html += `<div class="roscon-res">
-      <div class="caja-ronda"><div class="pregunta">👑 La figurita</div><div class="ganador">${esc(r.figurita)}</div><div class="suave">¡Rey o reina de la noche!</div></div>
-      <div class="caja-ronda"><div class="pregunta">🫘 El haba</div><div class="ganador">${esc(r.haba)}</div><div class="suave">Paga el roscón el año que viene</div></div>
-    </div>`;
-  else html += `<p style="text-align:center">¿A quién le tocará la figurita… y a quién el haba?</p>`;
-  if (puedeDirigir() && !rosconGirando && jugadores().length >= 2) {
-    html += `<div class="acciones" style="justify-content:center"><button class="btn btn-rojo" data-roscon-partir>🔪 ${r ? "Volver a partir" : "Partir el roscón"}</button></div>`;
-  }
-  return html;
-}
-
-function pulsarPartirRoscon() {
-  if (datos.roscon && !confirm("¿Volver a partir el roscón?")) return;
-  const nombres = jugadores().filter((n) => !nombreOculto(n)); // todos menos Ammar
-  for (let k = nombres.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [nombres[k], nombres[j]] = [nombres[j], nombres[k]]; }
-  const res = { figurita: nombres[0], haba: nombres[1], fecha: new Date().toISOString() };
-  // Los nombres van pasando rápido durante 3 segundos (con redoble) y luego sale el resultado
-  rosconGirando = setInterval(() => {
-    const el = document.querySelector("[data-roscon-giro]");
-    if (el) el.textContent = alAzar(nombres);
-  }, 90);
-  pintarFiesta();
-  sonarRedoble();
-  setTimeout(() => {
-    clearInterval(rosconGirando);
-    rosconGirando = null;
-    guardar("Se parte el roscón", (d) => partirRoscon(d, res));
-    sonarCampana();
-  }, 3000);
 }
 
 /* =====================================================================
@@ -4248,7 +4153,6 @@ $("predic-lista").addEventListener("click", (e) => {
 $("fie-juego").addEventListener("click", (e) => {
   if (!puedeDirigir()) return;
   if (controlesFuror(e)) return;
-  if (e.target.closest("[data-roscon-partir]")) { pulsarPartirRoscon(); return; }
   const q = e.target.closest("[data-quien-accion]");
   if (q) {
     const acc = q.dataset.quienAccion;
@@ -4306,22 +4210,7 @@ $("reyes-elegir").addEventListener("click", (e) => {
   const rey = b.dataset.rey;
   guardar(`${yo} elige Rey Mago`, (d) => elegirRey(d, yo, rey));
 });
-$("carbon-dejar").addEventListener("click", () => {
-  const para = $("carbon-para").value, motivo = $("carbon-motivo").value.trim();
-  if (!para || !motivo) { $("carbon-error").textContent = "Elige a quién y escribe el motivo."; return; }
-  $("carbon-error").textContent = "";
-  $("carbon-motivo").value = "";
-  $("carbon-para").value = "";
-  const c = { id: nuevoId(), de: yo, para, motivo, fecha: new Date().toISOString() };
-  guardar(`${yo} deja carbón a ${para}`, (d) => dejarCarbon(d, c));
-  aviso(`⚫ Carbón para ${para}`);
-});
-$("carbon-lista").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-carbon-quitar]");
-  if (!b || !confirm("¿Quitar este carbón?")) return;
-  const id = b.dataset.carbonQuitar;
-  guardar(`${yo} quita un carbón`, (d) => quitarCarbon(d, id, yo));
-});
+
 
 // --- Qué voy a llevar ---
 $("llevar-anadir").addEventListener("click", pulsarAnadirLlevar);
