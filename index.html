@@ -417,6 +417,18 @@
   .bote-chip input { width: 18px; height: 18px; margin: 0; accent-color: var(--verde); }
   .bote-bizum .btn { flex: none; }
 
+  /* ===== Qué voy a llevar: secciones con cabecera, cada cosa en su casilla y el nombre en una pastilla ===== */
+  .llevar-grupo { margin: 0 0 10px; }
+  .llevar-cab { display: flex; align-items: center; gap: 6px; background: #E8EFE9; border-left: 5px solid var(--verde); border-radius: 10px; padding: 6px 10px; font: 700 15px/1.2 var(--titulos); color: var(--verde); }
+  .llevar-cab .num { margin-left: auto; background: var(--verde); color: #fff; border-radius: 999px; font: 700 12px/1 var(--cuerpo); padding: 4px 8px; }
+  .llevar-fila { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--borde); border-radius: 10px; padding: 7px 8px 7px 10px; margin-top: 5px; box-shadow: 0 1px 0 rgba(42,30,23,.06); }
+  .llevar-fila.mia { background: #FFF6D9; border-color: var(--dorado); }
+  .llevar-que { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .llevar-que b { font-size: 16px; }
+  .llevar-quien { flex: none; background: var(--verde); color: #fff; border-radius: 999px; font-weight: 700; font-size: 13px; padding: 4px 10px; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .llevar-fila.mia .llevar-quien { background: var(--rojo); }
+  .llevar-nadie { margin: 5px 0 0; padding: 6px 10px; border: 1px dashed var(--borde); border-radius: 10px; color: #8A7B6A; font-size: 13px; text-align: center; }
+
   /* ===== Comida, charlas y juegos ===== */
   .item { border-top: 1px dashed var(--borde); padding: 5px 0; display: flex; align-items: center; gap: 8px; }
   .item-texto { flex: 1; min-width: 0; }
@@ -1475,8 +1487,8 @@ const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
 // Versión de la app: súbela en cada cambio (se ve debajo del banner de Papá Noel)
-const VERSION = "1.51";
-const VERSION_FECHA = "15 dic 2026";
+const VERSION = "1.52";
+const VERSION_FECHA = "19 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
 // Solo esta persona puede marcar la fecha oficial
@@ -2580,19 +2592,18 @@ function borrarComida(d, id, nombre) {
 function pintarLlevar() {
   const sel = $("llevar-cat");
   if (!sel.options.length) sel.innerHTML = IDEAS_LLEVAR.map((c) => `<option value="${c.id}">${c.emoji} ${c.texto}</option>`).join("");
-  const fila = (c) => `<div class="item">
-      <div class="item-texto"><span class="item-titulo">${esc(c.plato)}</span> <span class="suave">· ${esc(c.nombre)}</span>
-        ${c.notas ? `<br><span class="etiqueta">⚠️ ${esc(c.notas)}</span>` : ""}</div>
+  const fila = (c) => `<div class="llevar-fila${c.nombre === yo ? " mia" : ""}">
+      <div class="llevar-que"><b>${esc(c.plato)}</b>${c.notas ? `<br><span class="etiqueta">⚠️ ${esc(c.notas)}</span>` : ""}</div>
+      <span class="llevar-quien" title="${esc(c.nombre)}">${c.nombre === yo ? "Tú" : esc(c.nombre)}</span>
       ${c.nombre === yo ? `<button class="icono" data-llevar-borrar="${esc(c.id)}" aria-label="Borrar ${esc(c.plato)}">🗑️</button>` : ""}
     </div>`;
+  const grupo = (emoji, texto, cosas) => `<div class="llevar-grupo">
+      <div class="llevar-cab">${emoji} ${texto}${cosas.length ? `<span class="num">${cosas.length}</span>` : ""}</div>
+      ${cosas.map(fila).join("") || `<div class="llevar-nadie">Nadie lo lleva todavía</div>`}</div>`;
   const ids = IDEAS_LLEVAR.map((c) => c.id);
-  let html = IDEAS_LLEVAR.map((cat) => {
-    const cosas = datos.comida.filter((c) => ideaDe(c) === cat.id);
-    return `<div class="cat-titulo">${cat.emoji} ${cat.texto} ${cosas.length ? `<span class="suave">(${cosas.length})</span>` : ""}</div>
-      ${cosas.map(fila).join("") || `<p class="suave" style="margin:0 0 2px;font-size:13px">Nadie lo lleva todavía</p>`}`;
-  }).join("");
+  let html = IDEAS_LLEVAR.map((cat) => grupo(cat.emoji, cat.texto, datos.comida.filter((c) => ideaDe(c) === cat.id))).join("");
   const otras = datos.comida.filter((c) => !ids.includes(ideaDe(c)));
-  if (otras.length) html += `<div class="cat-titulo">🧺 Otras cosas <span class="suave">(${otras.length})</span></div>${otras.map(fila).join("")}`;
+  if (otras.length) html += grupo("🧺", "Otras cosas", otras);
   ponerHtml($("llevar-lista"), html);
 }
 function pulsarAnadirLlevar() {
