@@ -1276,6 +1276,12 @@
             <button id="predic-anadir" class="btn btn-rojo ancho" style="margin-top:4px">Guardar predicción</button>
           </div>
         </details>
+
+        <details class="tarjeta plegable solo-jugador" id="jue-rey">
+          <summary>👑 Tu Rey Mago</summary>
+          <p class="suave" style="margin:0 0 6px">Elige a tu favorito: saldrá junto a tu nombre.</p>
+          <div class="reyes" id="reyes-elegir"></div>
+        </details>
       </div>
     </section>
 
@@ -1341,12 +1347,6 @@
 
       <h2>📬 El buzón</h2>
       <div id="sug-lista"></div>
-
-      <div class="tarjeta">
-        <h3>👑 Tu Rey Mago</h3>
-        <p class="suave" style="margin:0 0 6px">Elige a tu favorito: saldrá junto a tu nombre.</p>
-        <div class="reyes solo-jugador" id="reyes-elegir"></div>
-      </div>
 
     </section>
 
@@ -1487,7 +1487,7 @@ const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
 // Versión de la app: súbela en cada cambio (se ve debajo del banner de Papá Noel)
-const VERSION = "1.52";
+const VERSION = "1.53";
 const VERSION_FECHA = "19 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
@@ -3358,6 +3358,7 @@ function pintarVivo() {
   pintarPremiosMovil();
   pintarPrediccionesMovil();
   pintarFurorMovil();
+  pintarReyes();
 }
 
 function ponerVista(v) {
@@ -3555,7 +3556,7 @@ function pintarSugerencias() {
       </div>`;
   }).join("");
   $("sug-lista").innerHTML = lista || `<p class="suave">El buzón está vacío. ¡Escribe la primera carta!</p>`;
-  pintarReyes();
+  // (Tu Rey Mago ya no vive aquí: está en Juegos, ver pintarVivo)
 }
 
 function pulsarEnviarSugerencia() {

@@ -107,8 +107,8 @@ El dueño del repo (Pablo) la mantiene desde Claude Code en el móvil. Mantén t
 
 ## Cartas (el tablón) y Reyes Magos
 
-- **Oculta por ahora**: el botón de la barra inferior está escondido (y si un móvil tenía Cartas guardada, abre Fechas); el código y los datos se conservan. Al ocultarla también deja de verse en el móvil "Tu Rey Mago". Pestaña "💌 Cartas" en la barra inferior: se escribe una carta en papel antiguo a los Reyes Magos o a Papá Noel (campo `para`: "reyes" o "noel" en cada elemento de `sugerencias`, máx. 400 caracteres). El buzón muestra todas como sobres con sello y lacre; cada uno borra las suyas.
-- Tu Rey Mago: `reyes` = { nombre: "melchor" | "gaspar" | "baltasar" }. Su cara (🤴🏻 🤴🏼 🤴🏿) sale junto al nombre en la cabecera, las cartas y el carbón.
+- **Oculta por ahora**: el botón de la barra inferior está escondido (y si un móvil tenía Cartas guardada, abre Fechas); el código y los datos se conservan. "Tu Rey Mago" ya no vive en Cartas: está en Juegos, como tarjeta plegada al final. Pestaña "💌 Cartas" en la barra inferior: se escribe una carta en papel antiguo a los Reyes Magos o a Papá Noel (campo `para`: "reyes" o "noel" en cada elemento de `sugerencias`, máx. 400 caracteres). El buzón muestra todas como sobres con sello y lacre; cada uno borra las suyas.
+- Tu Rey Mago (Juegos → 👑 Tu Rey Mago, plegada): `reyes` = { nombre: "melchor" | "gaspar" | "baltasar" }. Su cara (🤴🏻 🤴🏼 🤴🏿) sale junto al nombre en la cabecera, las cartas y el carbón.
 - Carbón dulce y Roscón de Reyes: **quitados de la app** (código y botones). Sus datos (`carbon` y `roscon`) se conservan en datos.json.
 - Decoración de Reyes: estrella de Oriente que cruza la cabecera, caravana de los Reyes en camello en la pantalla de entrada y corona 👑 en la fecha que va ganando.
 - Barra inferior: 5 pestañas visibles (Fechas, Comida, Charlas, Juegos, Fiesta) repartidas en 5 columnas; el botón de Cartas sigue en el HTML pero oculto (`nav button[hidden]` no ocupa sitio).
