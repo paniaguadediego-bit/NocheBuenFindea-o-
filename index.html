@@ -910,22 +910,7 @@
   }
   .sobre .icono { position: absolute; right: 8px; bottom: 8px; }
 
-  /* Elegir Rey Mago */
-  .reyes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .rey {
-    border: 1.5px solid #E2D3B5; border-radius: 12px; background: linear-gradient(180deg, #fff, #FBF6EA); box-shadow: 0 2px 0 #E2D3B5;
-    padding: 6px 4px; text-align: center; font-size: 13px; color: var(--texto);
-  }
-  .rey .cara { display: block; font-size: 30px; line-height: 1.1; }
-  .rey b { display: block; font-size: 14px; }
-  .rey[aria-pressed="true"] {
-    background: linear-gradient(180deg, #FFF0B8, #E9B93A); border-color: var(--dorado); box-shadow: 0 2px 0 #A8861B, 0 0 0 3px rgba(201,162,39,.25);
-  }
 
-  /* Carbón */
-
-  /* Roscón en la tele */
-  /* Roscón dibujado: masa, azúcar y fruta escarchada */
 
   @media (prefers-reduced-motion: reduce) { .cometa, .caravana { display: none; } }
 
@@ -1276,12 +1261,6 @@
             <button id="predic-anadir" class="btn btn-rojo ancho" style="margin-top:4px">Guardar predicción</button>
           </div>
         </details>
-
-        <details class="tarjeta plegable solo-jugador" id="jue-rey">
-          <summary>👑 Tu Rey Mago</summary>
-          <p class="suave" style="margin:0 0 6px">Elige a tu favorito: saldrá junto a tu nombre.</p>
-          <div class="reyes" id="reyes-elegir"></div>
-        </details>
       </div>
     </section>
 
@@ -1487,7 +1466,7 @@ const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
 // Versión de la app: súbela en cada cambio (se ve debajo del banner de Papá Noel)
-const VERSION = "1.53";
+const VERSION = "1.54";
 const VERSION_FECHA = "19 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
@@ -1861,8 +1840,7 @@ function completar(d) {
     if (!Array.isArray(j.votos)) j.votos = [];
     j.votos = [...new Set(j.votos.filter((n) => typeof n === "string"))];
   }
-  // Reyes Magos: rey favorito de cada uno, carbón y roscón
-  if (!esObjeto(d.reyes)) d.reyes = {};
+  // (Los datos antiguos de reyes, carbon y roscon se conservan en datos.json pero la app ya no los usa)
   // Furor: { puntos: {chicos, chicas}, ronda, usados: [], extra: {palabras, canciones, letras, preguntas} }
   if (!esObjeto(d.furor)) d.furor = {};
   if (!esObjeto(d.furor.puntos)) d.furor.puntos = {};
@@ -2148,7 +2126,7 @@ function pintarCabecera() {
   $("cab-anos").textContent = ANOS;
   $("cab-subtitulo").textContent = SUBTITULO;
   document.title = `${datos.evento.nombre} ${ANOS}`;
-  $("cab-yo").textContent = `${reyDe(yo)} ${yo}`.trim();
+  $("cab-yo").textContent = yo;
   const of = datos.evento.fechaOficial;
   const cab = $("cab-oficial");
   if (of) {
@@ -2681,7 +2659,7 @@ function pintarCharlas() {
         <span class="punto ${colores[n % 3]}" aria-hidden="true">${esc(ini[c.nombre] || c.nombre.charAt(0))}</span>
         <div class="charla-texto">
           <div class="charla-tema">${esc(c.tema)}</div>
-          <div class="suave">por <b>${esc(c.nombre)}</b> ${reyDe(c.nombre)}</div>
+          <div class="suave">por <b>${esc(c.nombre)}</b></div>
           ${c.presentacion ? `<span class="etiqueta verde">📎 Presentación lista</span>` : ""}
           ${url ? ` <a href="${esc(url)}" target="_blank" rel="noopener">🔗 Ver</a>` : ""}
         </div>
@@ -3358,7 +3336,6 @@ function pintarVivo() {
   pintarPremiosMovil();
   pintarPrediccionesMovil();
   pintarFurorMovil();
-  pintarReyes();
 }
 
 function ponerVista(v) {
@@ -3541,7 +3518,7 @@ function fechaCorta(iso) {
 }
 
 function pintarSugerencias() {
-  $("carta-firma").textContent = yo ? `Con cariño, ${yo}${reyDe(yo) ? " " + reyDe(yo) : ""}` : "";
+  $("carta-firma").textContent = yo ? `Con cariño, ${yo}` : "";
   const lista = [...datos.sugerencias].reverse().map((x) => {
     const dest = DESTINOS[x.para] || DESTINOS.reyes;
     const cuando = fechaCorta(x.fecha);
@@ -3550,13 +3527,12 @@ function pintarSugerencias() {
         <span class="sobre-sello" aria-hidden="true">${dest.sello}</span>
         <div class="sobre-para">Para: ${dest.para}</div>
         <p class="sobre-texto">${esc(x.texto)}</p>
-        <div class="suave">De: ${esc(x.nombre)} ${reyDe(x.nombre)}${cuando ? " · " + cuando : ""}</div>
+        <div class="suave">De: ${esc(x.nombre)}${cuando ? " · " + cuando : ""}</div>
         ${x.nombre === yo ? `<button class="icono" data-sug-borrar="${esc(x.id)}" aria-label="Borrar carta">🗑️</button>` : ""}
         <span class="lacre" aria-hidden="true">${dest.lacre}</span>
       </div>`;
   }).join("");
   $("sug-lista").innerHTML = lista || `<p class="suave">El buzón está vacío. ¡Escribe la primera carta!</p>`;
-  // (Tu Rey Mago ya no vive aquí: está en Juegos, ver pintarVivo)
 }
 
 function pulsarEnviarSugerencia() {
@@ -3567,31 +3543,6 @@ function pulsarEnviarSugerencia() {
   const sug = { id: nuevoId(), nombre: yo, para: cartaPara, texto, fecha: new Date().toISOString() };
   guardar(`${yo} escribe una carta`, (d) => anadirSugerencia(d, sug));
   aviso(cartaPara === "noel" ? "Carta enviada al Polo Norte 🎅" : "Carta enviada a Oriente 🐪✨");
-}
-
-/* =====================================================================
-   TU REY MAGO
-   ===================================================================== */
-const REYES = {
-  melchor: { cara: "🤴🏻", nombre: "Melchor", regalo: "oro" },
-  gaspar: { cara: "🤴🏼", nombre: "Gaspar", regalo: "incienso" },
-  baltasar: { cara: "🤴🏿", nombre: "Baltasar", regalo: "mirra" }
-};
-function reyDe(nombre) {
-  const r = datos && datos.reyes[nombre];
-  return REYES[r] ? REYES[r].cara : "";
-}
-function elegirRey(d, nombre, rey) {
-  if (d.reyes[nombre] === rey) delete d.reyes[nombre]; // tocarlo otra vez lo quita
-  else d.reyes[nombre] = rey;
-}
-function pintarReyes() {
-  const mio = datos.reyes[yo];
-  const cuenta = (r) => Object.values(datos.reyes).filter((x) => x === r).length;
-  ponerHtml($("reyes-elegir"), Object.entries(REYES).map(([id, r]) =>
-    `<button class="rey" data-rey="${id}" aria-pressed="${mio === id}">
-      <span class="cara">${r.cara}</span><b>${r.nombre}</b><span class="suave">${r.regalo} · ${cuenta(id)}</span>
-    </button>`).join(""));
 }
 
 /* =====================================================================
@@ -4215,13 +4166,6 @@ $("sug-lista").addEventListener("click", (e) => {
   guardar(`${yo} borra una carta`, (d) => borrarSugerencia(d, id, yo));
 });
 
-// --- Rey Mago y carbón ---
-$("reyes-elegir").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-rey]");
-  if (!b) return;
-  const rey = b.dataset.rey;
-  guardar(`${yo} elige Rey Mago`, (d) => elegirRey(d, yo, rey));
-});
 
 
 // --- Qué voy a llevar ---
