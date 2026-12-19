@@ -418,16 +418,18 @@
   .bote-bizum .btn { flex: none; }
 
   /* ===== Qué voy a llevar: secciones con cabecera, cada cosa en su casilla y el nombre en una pastilla ===== */
-  .llevar-grupo { margin: 0 0 10px; }
-  .llevar-cab { display: flex; align-items: center; gap: 6px; background: #E8EFE9; border-left: 5px solid var(--verde); border-radius: 10px; padding: 6px 10px; font: 700 15px/1.2 var(--titulos); color: var(--verde); }
-  .llevar-cab .num { margin-left: auto; background: var(--verde); color: #fff; border-radius: 999px; font: 700 12px/1 var(--cuerpo); padding: 4px 8px; }
-  .llevar-fila { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--borde); border-radius: 10px; padding: 7px 8px 7px 10px; margin-top: 5px; box-shadow: 0 1px 0 rgba(42,30,23,.06); }
-  .llevar-fila.mia { background: #FFF6D9; border-color: var(--dorado); }
-  .llevar-que { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-  .llevar-que b { font-size: 16px; }
-  .llevar-quien { flex: none; background: var(--verde); color: #fff; border-radius: 999px; font-weight: 700; font-size: 13px; padding: 4px 10px; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .llevar-fila.mia .llevar-quien { background: var(--rojo); }
-  .llevar-nadie { margin: 5px 0 0; padding: 6px 10px; border: 1px dashed var(--borde); border-radius: 10px; color: #8A7B6A; font-size: 13px; text-align: center; }
+  .llevar-grupo { margin: 0 0 18px; }
+  /* Nivel 1: la sección (banda verde oscura, letra dorada, un poco más grande) */
+  .llevar-cab { display: flex; align-items: center; gap: 8px; background: linear-gradient(180deg, #2A6347, #1F4D3A); border-radius: 12px; padding: 9px 12px; font: 800 18px/1.15 var(--titulos); color: var(--dorado-texto); box-shadow: 0 2px 0 #163828; }
+  .llevar-cab .num { margin-left: auto; background: var(--dorado-texto); color: var(--verde); border-radius: 999px; font: 800 13px/1 var(--cuerpo); padding: 4px 9px; }
+  /* Nivel 2: cada cosa, sangrada y sencilla (blanca, sin sombra, con filete a la izquierda) */
+  .llevar-fila { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--borde); border-left: 4px solid #CFE0D6; border-radius: 8px; padding: 6px 8px 6px 10px; margin: 6px 0 0 14px; }
+  .llevar-fila.mia { background: #FFFCF2; border-left-color: var(--dorado); }
+  .llevar-que { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 15px; font-weight: 600; }
+  /* Nivel 3: quién lo lleva (pastilla suave, no compite con la sección) */
+  .llevar-quien { flex: none; background: #E8EFE9; color: var(--verde); border: 1px solid #CFE0D6; border-radius: 999px; font-weight: 700; font-size: 12.5px; padding: 3px 9px; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .llevar-fila.mia .llevar-quien { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+  .llevar-nadie { margin: 6px 0 0 14px; padding: 6px 10px; border: 1px dashed var(--borde); border-radius: 8px; color: #8A7B6A; font-size: 13px; text-align: center; }
 
   /* ===== Comida, charlas y juegos ===== */
   .item { border-top: 1px dashed var(--borde); padding: 5px 0; display: flex; align-items: center; gap: 8px; }
@@ -910,22 +912,7 @@
   }
   .sobre .icono { position: absolute; right: 8px; bottom: 8px; }
 
-  /* Elegir Rey Mago */
-  .reyes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .rey {
-    border: 1.5px solid #E2D3B5; border-radius: 12px; background: linear-gradient(180deg, #fff, #FBF6EA); box-shadow: 0 2px 0 #E2D3B5;
-    padding: 6px 4px; text-align: center; font-size: 13px; color: var(--texto);
-  }
-  .rey .cara { display: block; font-size: 30px; line-height: 1.1; }
-  .rey b { display: block; font-size: 14px; }
-  .rey[aria-pressed="true"] {
-    background: linear-gradient(180deg, #FFF0B8, #E9B93A); border-color: var(--dorado); box-shadow: 0 2px 0 #A8861B, 0 0 0 3px rgba(201,162,39,.25);
-  }
 
-  /* Carbón */
-
-  /* Roscón en la tele */
-  /* Roscón dibujado: masa, azúcar y fruta escarchada */
 
   @media (prefers-reduced-motion: reduce) { .cometa, .caravana { display: none; } }
 
@@ -1276,12 +1263,6 @@
             <button id="predic-anadir" class="btn btn-rojo ancho" style="margin-top:4px">Guardar predicción</button>
           </div>
         </details>
-
-        <details class="tarjeta plegable solo-jugador" id="jue-rey">
-          <summary>👑 Tu Rey Mago</summary>
-          <p class="suave" style="margin:0 0 6px">Elige a tu favorito: saldrá junto a tu nombre.</p>
-          <div class="reyes" id="reyes-elegir"></div>
-        </details>
       </div>
     </section>
 
@@ -1487,7 +1468,7 @@ const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
 // Versión de la app: súbela en cada cambio (se ve debajo del banner de Papá Noel)
-const VERSION = "1.53";
+const VERSION = "1.55";
 const VERSION_FECHA = "19 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
@@ -1861,8 +1842,7 @@ function completar(d) {
     if (!Array.isArray(j.votos)) j.votos = [];
     j.votos = [...new Set(j.votos.filter((n) => typeof n === "string"))];
   }
-  // Reyes Magos: rey favorito de cada uno, carbón y roscón
-  if (!esObjeto(d.reyes)) d.reyes = {};
+  // (Los datos antiguos de reyes, carbon y roscon se conservan en datos.json pero la app ya no los usa)
   // Furor: { puntos: {chicos, chicas}, ronda, usados: [], extra: {palabras, canciones, letras, preguntas} }
   if (!esObjeto(d.furor)) d.furor = {};
   if (!esObjeto(d.furor.puntos)) d.furor.puntos = {};
@@ -2148,7 +2128,7 @@ function pintarCabecera() {
   $("cab-anos").textContent = ANOS;
   $("cab-subtitulo").textContent = SUBTITULO;
   document.title = `${datos.evento.nombre} ${ANOS}`;
-  $("cab-yo").textContent = `${reyDe(yo)} ${yo}`.trim();
+  $("cab-yo").textContent = yo;
   const of = datos.evento.fechaOficial;
   const cab = $("cab-oficial");
   if (of) {
@@ -2593,7 +2573,7 @@ function pintarLlevar() {
   const sel = $("llevar-cat");
   if (!sel.options.length) sel.innerHTML = IDEAS_LLEVAR.map((c) => `<option value="${c.id}">${c.emoji} ${c.texto}</option>`).join("");
   const fila = (c) => `<div class="llevar-fila${c.nombre === yo ? " mia" : ""}">
-      <div class="llevar-que"><b>${esc(c.plato)}</b>${c.notas ? `<br><span class="etiqueta">⚠️ ${esc(c.notas)}</span>` : ""}</div>
+      <div class="llevar-que">${esc(c.plato)}${c.notas ? `<br><span class="etiqueta">⚠️ ${esc(c.notas)}</span>` : ""}</div>
       <span class="llevar-quien" title="${esc(c.nombre)}">${c.nombre === yo ? "Tú" : esc(c.nombre)}</span>
       ${c.nombre === yo ? `<button class="icono" data-llevar-borrar="${esc(c.id)}" aria-label="Borrar ${esc(c.plato)}">🗑️</button>` : ""}
     </div>`;
@@ -2681,7 +2661,7 @@ function pintarCharlas() {
         <span class="punto ${colores[n % 3]}" aria-hidden="true">${esc(ini[c.nombre] || c.nombre.charAt(0))}</span>
         <div class="charla-texto">
           <div class="charla-tema">${esc(c.tema)}</div>
-          <div class="suave">por <b>${esc(c.nombre)}</b> ${reyDe(c.nombre)}</div>
+          <div class="suave">por <b>${esc(c.nombre)}</b></div>
           ${c.presentacion ? `<span class="etiqueta verde">📎 Presentación lista</span>` : ""}
           ${url ? ` <a href="${esc(url)}" target="_blank" rel="noopener">🔗 Ver</a>` : ""}
         </div>
@@ -3358,7 +3338,6 @@ function pintarVivo() {
   pintarPremiosMovil();
   pintarPrediccionesMovil();
   pintarFurorMovil();
-  pintarReyes();
 }
 
 function ponerVista(v) {
@@ -3541,7 +3520,7 @@ function fechaCorta(iso) {
 }
 
 function pintarSugerencias() {
-  $("carta-firma").textContent = yo ? `Con cariño, ${yo}${reyDe(yo) ? " " + reyDe(yo) : ""}` : "";
+  $("carta-firma").textContent = yo ? `Con cariño, ${yo}` : "";
   const lista = [...datos.sugerencias].reverse().map((x) => {
     const dest = DESTINOS[x.para] || DESTINOS.reyes;
     const cuando = fechaCorta(x.fecha);
@@ -3550,13 +3529,12 @@ function pintarSugerencias() {
         <span class="sobre-sello" aria-hidden="true">${dest.sello}</span>
         <div class="sobre-para">Para: ${dest.para}</div>
         <p class="sobre-texto">${esc(x.texto)}</p>
-        <div class="suave">De: ${esc(x.nombre)} ${reyDe(x.nombre)}${cuando ? " · " + cuando : ""}</div>
+        <div class="suave">De: ${esc(x.nombre)}${cuando ? " · " + cuando : ""}</div>
         ${x.nombre === yo ? `<button class="icono" data-sug-borrar="${esc(x.id)}" aria-label="Borrar carta">🗑️</button>` : ""}
         <span class="lacre" aria-hidden="true">${dest.lacre}</span>
       </div>`;
   }).join("");
   $("sug-lista").innerHTML = lista || `<p class="suave">El buzón está vacío. ¡Escribe la primera carta!</p>`;
-  // (Tu Rey Mago ya no vive aquí: está en Juegos, ver pintarVivo)
 }
 
 function pulsarEnviarSugerencia() {
@@ -3567,31 +3545,6 @@ function pulsarEnviarSugerencia() {
   const sug = { id: nuevoId(), nombre: yo, para: cartaPara, texto, fecha: new Date().toISOString() };
   guardar(`${yo} escribe una carta`, (d) => anadirSugerencia(d, sug));
   aviso(cartaPara === "noel" ? "Carta enviada al Polo Norte 🎅" : "Carta enviada a Oriente 🐪✨");
-}
-
-/* =====================================================================
-   TU REY MAGO
-   ===================================================================== */
-const REYES = {
-  melchor: { cara: "🤴🏻", nombre: "Melchor", regalo: "oro" },
-  gaspar: { cara: "🤴🏼", nombre: "Gaspar", regalo: "incienso" },
-  baltasar: { cara: "🤴🏿", nombre: "Baltasar", regalo: "mirra" }
-};
-function reyDe(nombre) {
-  const r = datos && datos.reyes[nombre];
-  return REYES[r] ? REYES[r].cara : "";
-}
-function elegirRey(d, nombre, rey) {
-  if (d.reyes[nombre] === rey) delete d.reyes[nombre]; // tocarlo otra vez lo quita
-  else d.reyes[nombre] = rey;
-}
-function pintarReyes() {
-  const mio = datos.reyes[yo];
-  const cuenta = (r) => Object.values(datos.reyes).filter((x) => x === r).length;
-  ponerHtml($("reyes-elegir"), Object.entries(REYES).map(([id, r]) =>
-    `<button class="rey" data-rey="${id}" aria-pressed="${mio === id}">
-      <span class="cara">${r.cara}</span><b>${r.nombre}</b><span class="suave">${r.regalo} · ${cuenta(id)}</span>
-    </button>`).join(""));
 }
 
 /* =====================================================================
@@ -4215,13 +4168,6 @@ $("sug-lista").addEventListener("click", (e) => {
   guardar(`${yo} borra una carta`, (d) => borrarSugerencia(d, id, yo));
 });
 
-// --- Rey Mago y carbón ---
-$("reyes-elegir").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-rey]");
-  if (!b) return;
-  const rey = b.dataset.rey;
-  guardar(`${yo} elige Rey Mago`, (d) => elegirRey(d, yo, rey));
-});
 
 
 // --- Qué voy a llevar ---
