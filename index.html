@@ -1135,10 +1135,8 @@
       <div id="bote-resumen"></div>
       <details class="tarjeta plegable solo-jugador" id="bote-form">
         <summary id="bote-form-titulo">➕ Apuntar un gasto</summary>
-        <div id="bote-quien-caja" hidden>
-          <label for="bote-quien">¿Quién pagó?</label>
-          <select id="bote-quien" class="campo"></select>
-        </div>
+        <label>¿Quién pagó? <span class="suave">(si son varios, a partes iguales)</span></label>
+        <div id="bote-pagan" class="bote-entre"></div>
         <label for="bote-concepto">¿Qué es?</label>
         <input id="bote-concepto" class="campo" maxlength="60" placeholder="Ej.: Cena, bebida, aperitivos…">
         <label for="bote-importe">¿Cuánto? (€)</label>
@@ -1468,7 +1466,7 @@ const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
 // Versión de la app: súbela en cada cambio (se ve debajo del banner de Papá Noel)
-const VERSION = "1.55";
+const VERSION = "1.56";
 const VERSION_FECHA = "19 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
@@ -1831,10 +1829,15 @@ function completar(d) {
     texto(c, "plato"); texto(c, "notas");
     if (!["entrante", "picoteo", "principal", "ensalada", "bebida", "postre", "dulces", "pan", "otros"].includes(c.categoria)) c.categoria = "otros";
   }
-  // Bote: gastos { id, nombre (quién pagó), concepto, importe (céntimos), entre: [nombres], fecha } y pagos { id, de, para, importe, fecha }
+  // Bote: gastos { id, nombre (quien lo apuntó), pagan: [quienes pagaron, a partes iguales], concepto, importe (céntimos), entre: [nombres], fecha } y pagos { id, de, para, importe, fecha }
   const centimos = (x) => Number.isInteger(x.importe) && x.importe > 0;
   d.gastos = (Array.isArray(d.gastos) ? d.gastos : []).filter((g) => esObjeto(g) && typeof g.id === "string" && typeof g.nombre === "string" && centimos(g));
-  for (const g of d.gastos) { texto(g, "concepto"); g.entre = (Array.isArray(g.entre) ? g.entre : []).filter((n) => typeof n === "string"); }
+  for (const g of d.gastos) {
+    texto(g, "concepto"); g.entre = (Array.isArray(g.entre) ? g.entre : []).filter((n) => typeof n === "string");
+    // pagan: quienes pusieron el dinero (a partes iguales); en los gastos antiguos es solo `nombre`
+    g.pagan = (Array.isArray(g.pagan) ? g.pagan : []).filter((n) => typeof n === "string" && n);
+    if (!g.pagan.length) g.pagan = [g.nombre];
+  }
   d.pagos = (Array.isArray(d.pagos) ? d.pagos : []).filter((p) => esObjeto(p) && typeof p.id === "string" && typeof p.de === "string" && typeof p.para === "string" && centimos(p));
   for (const c of d.charlas) { texto(c, "tema"); texto(c, "enlace"); texto(c, "presentacion"); texto(c, "presentacionFecha"); c.remoto = !!c.remoto; }
   for (const j of d.juegos) {
@@ -2427,18 +2430,19 @@ function leerImporte(txt) {
 }
 // Quién puede entrar en el reparto: los participantes (sin los ocultos)
 function genteBote() { return jugadores().filter((n) => !nombreOculto(n)); }
-function puedoTocarGasto(g) { return g.nombre === yo || soyOrganizador(); }
+const puedeTocar = (g, quien) => g.pagan.includes(quien) || g.nombre === quien || normalizar(quien) === normalizar(ORGANIZADOR);
+function puedoTocarGasto(g) { return puedeTocar(g, yo); }
 
 // Cambios del bote (cada uno toca lo suyo; Pablo puede corregir cualquiera)
 function anadirGasto(d, g) { d.gastos.push(g); }
 function editarGasto(d, id, quien, campos) {
   const g = d.gastos.find((x) => x.id === id);
-  if (!g || !(g.nombre === quien || normalizar(quien) === normalizar(ORGANIZADOR))) return false;
+  if (!g || !puedeTocar(g, quien)) return false;
   Object.assign(g, campos);
 }
 function borrarGasto(d, id, quien) {
   const antes = d.gastos.length;
-  d.gastos = d.gastos.filter((x) => !(x.id === id && (x.nombre === quien || normalizar(quien) === normalizar(ORGANIZADOR))));
+  d.gastos = d.gastos.filter((x) => !(x.id === id && puedeTocar(x, quien)));
   if (d.gastos.length === antes) return false;
 }
 function anadirPago(d, pago) { d.pagos.push(pago); }
@@ -2457,7 +2461,11 @@ function saldosBote() {
     if (!entre.length) continue;
     const parte = Math.floor(g.importe / entre.length);
     let resto = g.importe - parte * entre.length; // los céntimos sueltos, uno a cada uno por orden
-    sumar(puesto, g.nombre, g.importe); sumar(saldo, g.nombre, g.importe);
+    // Quienes pagaron ponen el importe a partes iguales (los céntimos sueltos, uno a cada uno por orden)
+    const pagan = [...g.pagan].sort((a, b) => a.localeCompare(b, "es"));
+    const pp = Math.floor(g.importe / pagan.length);
+    let rp = g.importe - pp * pagan.length;
+    for (const n of pagan) { const c = pp + (rp > 0 ? 1 : 0); if (rp > 0) rp--; sumar(puesto, n, c); sumar(saldo, n, c); }
     for (const n of entre) {
       const c = parte + (resto > 0 ? 1 : 0); if (resto > 0) resto--;
       sumar(toca, n, c); sumar(saldo, n, -c);
@@ -2491,11 +2499,12 @@ function pintarFormBote() {
     const marcados = caja.dataset.clave ? new Set([...caja.querySelectorAll("input:checked")].map((i) => i.value)) : new Set(gente);
     caja.innerHTML = gente.map((n) => `<label class="bote-chip"><input type="checkbox" value="${esc(n)}" ${marcados.has(n) ? "checked" : ""}> ${esc(n)}</label>`).join("");
     caja.dataset.clave = clave;
-    const sel = $("bote-quien"), antes = sel.value;
-    sel.innerHTML = gente.map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
-    sel.value = gente.includes(antes) ? antes : (gente.includes(yo) ? yo : gente[0] || "");
+    // ¿Quién pagó?: por defecto, tú (se conserva lo marcado si la gente cambia)
+    const pag = $("bote-pagan");
+    const antes = pag.dataset.clave ? new Set([...pag.querySelectorAll("input:checked")].map((i) => i.value)) : new Set([yo]);
+    pag.innerHTML = gente.map((n) => `<label class="bote-chip"><input type="checkbox" value="${esc(n)}" ${antes.has(n) ? "checked" : ""}> ${esc(n)}</label>`).join("");
+    pag.dataset.clave = clave;
   }
-  $("bote-quien-caja").hidden = !soyOrganizador();
 }
 
 function pintarComida() {
@@ -2528,7 +2537,7 @@ function pintarComida() {
     const todos = genteBote().every((n) => g.entre.includes(n)) && g.entre.length === genteBote().length;
     return `<div class="item">
       <div class="item-texto"><span class="item-titulo">${esc(g.concepto)}</span> <span class="bote-importe">${euros(g.importe)}</span><br>
-        <span class="suave">Pagó ${esc(g.nombre)} · ${todos ? "entre todos" : `entre ${g.entre.length}: ${g.entre.map(esc).join(", ")}`}</span></div>
+        <span class="suave">Pagó ${g.pagan.map(esc).join(" y ")} · ${todos ? "entre todos" : `entre ${g.entre.length}: ${g.entre.map(esc).join(", ")}`}</span></div>
       ${puedoTocarGasto(g) ? `<div class="item-botones">
         <button class="icono" data-bote-editar="${esc(g.id)}" aria-label="Editar ${esc(g.concepto)}">✏️</button>
         <button class="icono" data-bote-borrar="${esc(g.id)}" aria-label="Borrar ${esc(g.concepto)}">🗑️</button></div>` : ""}
@@ -2600,7 +2609,7 @@ function limpiarFormBote() {
   $("bote-importe").value = "";
   $("bote-error").textContent = "";
   $("bote-entre").querySelectorAll("input").forEach((i) => { i.checked = true; });
-  if (genteBote().includes(yo)) $("bote-quien").value = yo;
+  $("bote-pagan").querySelectorAll("input").forEach((i) => { i.checked = i.value === yo; });
   $("bote-form-titulo").textContent = "➕ Apuntar un gasto";
   $("bote-form").open = false;
   $("bote-guardar").textContent = "Apuntar";
@@ -2611,18 +2620,20 @@ function pulsarGuardarGasto() {
   const concepto = $("bote-concepto").value.trim();
   const importe = leerImporte($("bote-importe").value);
   const entre = [...$("bote-entre").querySelectorAll("input:checked")].map((i) => i.value);
-  const nombre = soyOrganizador() ? $("bote-quien").value : yo;
+  const pagan = [...$("bote-pagan").querySelectorAll("input:checked")].map((i) => i.value);
   const err = $("bote-error");
   if (!concepto) return (err.textContent = "Escribe qué es.");
   if (importe === null) return (err.textContent = "Escribe el importe, por ejemplo 45,90.");
   if (!entre.length) return (err.textContent = "Marca al menos a una persona.");
-  if (!nombre) return (err.textContent = "Elige quién pagó.");
+  if (!pagan.length) return (err.textContent = "Marca quién pagó.");
+  if (!pagan.includes(yo) && !soyOrganizador()) return (err.textContent = "Tú tienes que estar entre quienes pagaron.");
+  const nombre = pagan.includes(yo) ? yo : pagan[0];
   if (editandoGasto) {
     const id = editandoGasto;
-    guardar(`${yo} cambia un gasto: ${concepto}`, (d) => editarGasto(d, id, yo, { nombre, concepto, importe, entre }));
+    guardar(`${yo} cambia un gasto: ${concepto}`, (d) => editarGasto(d, id, yo, { pagan, concepto, importe, entre }));
   } else {
-    const nuevo = { id: nuevoId(), nombre, concepto, importe, entre, fecha: new Date().toISOString() };
-    guardar(`${nombre} pagó ${concepto}`, (d) => anadirGasto(d, nuevo));
+    const nuevo = { id: nuevoId(), nombre, pagan, concepto, importe, entre, fecha: new Date().toISOString() };
+    guardar(`${pagan.join(" y ")} pagó ${concepto}`, (d) => anadirGasto(d, nuevo));
   }
   limpiarFormBote();
 }
@@ -4195,7 +4206,7 @@ $("bote-lista").addEventListener("click", (e) => {
     $("bote-concepto").value = g.concepto;
     $("bote-importe").value = (g.importe / 100).toFixed(2).replace(".", ",");
     $("bote-entre").querySelectorAll("input").forEach((i) => { i.checked = g.entre.includes(i.value); });
-    if (soyOrganizador()) $("bote-quien").value = g.nombre;
+    $("bote-pagan").querySelectorAll("input").forEach((i) => { i.checked = g.pagan.includes(i.value); });
     $("bote-form-titulo").textContent = "✏️ Cambiar el gasto";
     $("bote-form").open = true;
     $("bote-guardar").textContent = "Guardar cambios";
