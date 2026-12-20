@@ -220,6 +220,30 @@
   .foto-entera .visor-cerrar { opacity: .85; }
   /* Ticket de un gasto: foto a pantalla completa con botón de quitar */
   .ticket-quitar { position: absolute; bottom: calc(14px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); }
+  /* ===== Regalo de la nueva fiesta: votación en secreto hasta que Pablo lo abre ===== */
+  .regalo { background: linear-gradient(180deg,#2A6347,#1F4D3A); border-radius: 20px; padding: 16px 14px 14px; text-align: center; color: #fff;
+    box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.65), 0 3px 0 #123325; margin-bottom: 12px; }
+  .regalo h2 { margin: 0 0 2px; font: 800 22px/1.15 var(--titulos); color: var(--dorado-texto); }
+  .regalo h2::after { display: none; } /* sin la rayita dorada de los h2 */
+  .regalo p { margin: 0; opacity: .92; }
+  .rg-caja { position: relative; width: 150px; height: 134px; margin: 12px auto 4px; }
+  .rg-cuerpo { position: absolute; bottom: 0; left: 10px; right: 10px; height: 86px; background: linear-gradient(180deg,#d0352b,#a01f18); border-radius: 8px; box-shadow: 0 6px 0 #6e1410; }
+  .rg-cinta { position: absolute; bottom: 0; left: 50%; width: 24px; margin-left: -12px; height: 86px; background: linear-gradient(90deg,#e6bd3a,#f6dc7a,#e6bd3a); }
+  .rg-tapa { position: absolute; bottom: 80px; left: 0; right: 0; height: 32px; background: linear-gradient(180deg,#e2463b,#b32920); border-radius: 8px; box-shadow: 0 4px 0 #6e1410; }
+  .rg-tapa::after { content: ""; position: absolute; left: 50%; width: 24px; margin-left: -12px; top: 0; bottom: 0; background: linear-gradient(90deg,#e6bd3a,#f6dc7a,#e6bd3a); }
+  .rg-lazo { position: absolute; bottom: 106px; left: 50%; width: 64px; margin-left: -32px; height: 28px; }
+  .rg-lazo i { position: absolute; top: 0; width: 30px; height: 24px; border: 6px solid #f2c94c; border-radius: 50% 50% 50% 0; }
+  .rg-lazo i:first-child { left: 0; transform: rotate(-12deg); }
+  .rg-lazo i:last-child { right: 0; transform: scaleX(-1) rotate(-12deg); }
+  .rg-interr { position: absolute; bottom: 22px; left: 0; right: 0; text-align: center; font: 800 42px var(--titulos); color: #f6dc7a; text-shadow: 0 2px 0 #6e1410; }
+  .rg-caja.casi { animation: rgTiembla 1.1s ease-in-out infinite; filter: drop-shadow(0 0 14px rgba(242,201,76,.9)); }
+  @keyframes rgTiembla { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-2.5deg); } 75% { transform: rotate(2.5deg); } }
+  .rg-barra { background: rgba(0,0,0,.28); border-radius: 999px; height: 22px; margin: 10px 0 4px; overflow: hidden; box-shadow: inset 0 2px 4px rgba(0,0,0,.35); }
+  .rg-barra span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg,#e6bd3a,#f6dc7a); color: var(--verde); font: 800 12px/22px var(--cuerpo); text-align: right; padding-right: 8px; min-width: 34px; transition: width .6s ease-out; }
+  .rg-cuenta { font-weight: 800; color: var(--dorado-texto); font-size: 17px; }
+  .rg-tema { margin-top: 8px; font-size: 14px; opacity: .95; }
+  .rg-yo { margin-top: 8px; font-size: 14px; background: rgba(255,255,255,.12); border-radius: 10px; padding: 6px 10px; }
+  @media (prefers-reduced-motion: reduce) { .rg-caja.casi { animation: none; } }
   .banner-fecha .bf-texto { text-shadow: 0 1px 3px rgba(0,0,0,.45); }
   body.modo-tele .banner-fecha { min-height: 300px; }
   .bf-hoja {
@@ -1081,6 +1105,8 @@
     <!-- Pestaña FECHAS -->
     <section id="t-fechas" data-tab>
       <!-- Banner con la fecha de la fiesta (la oficial, o la que va ganando) -->
+      <!-- Regalo con la fecha y el tema por descubrir (mientras los votos son secretos) -->
+      <div id="regalo" class="regalo" hidden></div>
       <div id="banner-fecha" role="button" tabindex="0" aria-label="Ver la foto entera"></div>
 
       <!-- Gancho: el plan de la noche (lo que se va a hacer y los juegos) -->
@@ -1091,10 +1117,10 @@
       <summary>📅 Ver cómo fue la votación</summary>
       <div class="tarjeta">
         <div class="cal-cab">
-          <h3 id="cal-titulo">Noviembre – Diciembre 2026</h3>
+          <h3 id="cal-titulo">Enero – Marzo 2027</h3>
         </div>
         <div id="cal-rejilla" class="cal-rejilla"></div>
-        <p class="suave" style="margin:6px 0 0">Toca un día de viernes a domingo para votarlo. Si aún no es candidato, se añade al votar.</p>
+        <p class="suave" style="margin:6px 0 0">Toca un sábado o domingo para votarlo. Tu voto es secreto hasta que se abra el regalo 🎁.</p>
       </div>
 
       <!-- Leyenda: cómo puntúa cada bola -->
@@ -1314,7 +1340,7 @@
   </main>
 
   <nav aria-label="Secciones">
-    <button data-ir="fechas"><span class="ico"><span class="ico-cal" aria-hidden="true"><b>DIC</b><span>20</span></span></span>Fechas</button>
+    <button data-ir="fechas"><span class="ico"><span class="ico-cal" aria-hidden="true"><b>2027</b><span>?</span></span></span>Fechas</button>
     <button data-ir="comida"><span class="ico">🍗</span>Comida</button>
     <button data-ir="charlas"><span class="ico">📺</span>Charlas</button>
     <button data-ir="juegos"><span class="ico">🎲</span>Juegos</button>
@@ -1454,7 +1480,7 @@ const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
 // Versión de la app: súbela en cada cambio (se ve debajo del banner de Papá Noel)
-const VERSION = "1.58";
+const VERSION = "1.59";
 const VERSION_FECHA = "20 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
@@ -1509,6 +1535,12 @@ function ajustarSello() {
 }
 window.addEventListener("resize", ajustarSello);
 
+// De lunes a viernes no se vota (solo sábados y domingos)
+function esEntreSemana(id) {
+  const [a, m, dia] = id.split("-").map(Number);
+  const semana = new Date(a, m - 1, dia).getDay();
+  return semana >= 1 && semana <= 5;
+}
 function esLunesAJueves(id) {
   const [a, m, dia] = id.split("-").map(Number);
   const semana = new Date(a, m - 1, dia).getDay(); // 0 = domingo … 6 = sábado
@@ -1798,6 +1830,8 @@ function completar(d) {
   if (typeof d.evento.nombre !== "string" || !d.evento.nombre.trim()) d.evento.nombre = "NocheBuenFindeaño";
   if (d.evento.fechaOficial === undefined) d.evento.fechaOficial = null;
   if (typeof d.evento.lugar !== "string") d.evento.lugar = "";
+  if (typeof d.evento.abierto !== "boolean") d.evento.abierto = false; // ¿ya se abrió el regalo (se ven los votos)?
+  if (!d.archivo || typeof d.archivo !== "object" || Array.isArray(d.archivo)) d.archivo = {}; // votaciones antiguas guardadas
   if (!Array.isArray(d.participantes)) d.participantes = [];
   d.participantes = d.participantes.filter((p) => typeof p === "string" && p.trim());
   if (!Array.isArray(d.fechas)) d.fechas = [];
@@ -2033,6 +2067,25 @@ function fechaVisible(id) {
   return Object.keys(datos.votos[id] || {}).length > 0 || datos.evento.fechaOficial === id;
 }
 
+// Pablo abre el regalo: desde ese momento se ven todos los votos y la fecha ganadora
+function abrirRegalo(d, quien) {
+  if (normalizar(quien) !== normalizar(ORGANIZADOR) || d.evento.abierto) return false;
+  d.evento.abierto = true;
+}
+
+// Limpieza de una sola vez: empieza la votación de la nueva fiesta (fines de semana de enero a marzo de 2027).
+// Lo de la votación de diciembre se guarda en `archivo` y se deja de ver. Se apunta en ajustes.rondaEnero.
+function nuevaRonda(d) {
+  if (d.ajustes.rondaEnero) return false;
+  if (!d.archivo.fiestaDiciembre) d.archivo.fiestaDiciembre = { fechaOficial: d.evento.fechaOficial, lugar: d.evento.lugar, fechas: d.fechas, votos: d.votos };
+  d.fechas = [];
+  d.votos = {};
+  d.evento.fechaOficial = null;
+  d.evento.lugar = "";
+  d.evento.abierto = false;
+  d.ajustes.rondaEnero = true;
+}
+
 function marcarOficial(d, fechaId) {
   if (d.evento.fechaOficial === fechaId) return false;
   d.evento.fechaOficial = fechaId; // null = quitar
@@ -2144,13 +2197,80 @@ function recuento(fechaId) {
   return r;
 }
 
+// ¿Los votos son secretos todavía? (hasta que Pablo abre el regalo o hay fecha oficial)
+function votacionSecreta() { return !datos.evento.abierto && !datos.evento.fechaOficial; }
+// Quiénes cuentan para el regalo (sin Ammar) y si ya han votado algo (sí, si hace falta o no)
+function votantesRegalo() { return jugadores().filter((n) => !nombreOculto(n) && n !== TELE); }
+function haVotado(n) {
+  return Object.values(datos.votos).some((v) => ["si", "quizas", "no"].includes(tipoVoto((v || {})[n])));
+}
+// Mientras es secreto, solo se ve tu propio voto
+function recuentoMio(fechaId) {
+  const r = { si: [], quizas: [], no: [], veto: [], nsnc: [], puntos: 0 };
+  const t = votoDe(fechaId, yo);
+  if (t && r[t]) { r[t].push(yo); r.puntos = PUNTOS[t]; }
+  return r;
+}
+
+function pintarRegalo(secreto) {
+  const cont = $("regalo");
+  $("banner-fecha").hidden = secreto;
+  cont.hidden = !secreto;
+  if (!secreto) { cont.innerHTML = ""; return; }
+  const gente = votantesRegalo();
+  const faltan = gente.filter((n) => !haVotado(n));
+  const votaron = gente.length - faltan.length;
+  const pct = gente.length ? Math.round((votaron / gente.length) * 100) : 0;
+  const todos = gente.length > 0 && !faltan.length;
+  const casi = !todos && faltan.length > 0 && faltan.length <= 2 && votaron > 0;
+  const ini = calcularIniciales(gente);
+  const titulo = todos ? "🎁 ¡Todos han votado!" : casi ? "🎁 ¡Casi, casi…!" : "🎁 ¡Hay un regalo esperando!";
+  const sub = todos ? (soyOrganizador() ? "Ya puedes abrirlo cuando quieras" : "Pablo lo abrirá cuando quiera")
+    : casi ? `Falta ${faltan.map(esc).join(" y ")} 👀` : "Dentro está la fecha de la próxima fiesta";
+  const cuenta = todos ? "🎉 ¡Listo para abrir!" : `Faltan ${faltan.length} ${faltan.length === 1 ? "voto" : "votos"} para abrirlo`;
+  const miEstado = haVotado(yo) ? "✅ Ya has votado. Puedes cambiar tus votos cuando quieras."
+    : "👉 Aún no has votado: toca un sábado o domingo del calendario.";
+  cont.innerHTML = `
+    <h2>${titulo}</h2>
+    <p>${sub}</p>
+    <div class="rg-caja${casi || todos ? " casi" : ""}" aria-hidden="true"><div class="rg-cuerpo"></div><div class="rg-cinta"></div><div class="rg-tapa"></div><div class="rg-lazo"><i></i><i></i></div><div class="rg-interr">?</div></div>
+    <div class="rg-barra" role="progressbar" aria-valuemin="0" aria-valuemax="${gente.length}" aria-valuenow="${votaron}"><span style="width:${Math.max(pct, 8)}%">${votaron}/${gente.length}</span></div>
+    <div class="rg-cuenta">${cuenta}</div>
+    <div class="rg-tema">🎭 Tema: ¡sorpresa! ❓</div>
+    ${yo && !esTele() ? `<div class="rg-yo">${miEstado}</div>` : ""}
+    <div class="puntos-fila" style="justify-content:center;margin-top:10px">${gente.map((n) => haVotado(n)
+      ? `<span class="punto si" title="${esc(n)}: ya ha votado">${esc(ini[n] || n.charAt(0))}</span>`
+      : `<span class="punto falta" title="${esc(n)}: aún no ha votado">${esc(ini[n] || n.charAt(0))}</span>`).join("")}</div>
+    <p style="font-size:12px;margin-top:6px;opacity:.8">🔒 Solo se ve quién ha votado, no lo que ha votado.</p>
+    ${soyOrganizador() ? `<button class="btn btn-rojo" data-abrir-regalo style="margin-top:10px">🎁 Abrir el regalo</button>` : ""}`;
+}
+
+let eraSecreto = null; // para saber cuándo se acaba de abrir el regalo
 function pintarFechas() {
-  const fechas = datos.fechas.filter((f) => fechaVisible(f.id) && ((dentroDelCalendario(f.id) && !esLunesAJueves(f.id)) || f.id === datos.evento.fechaOficial))
-    .map((f) => ({ ...f, r: recuento(f.id) }));
+  const secreto = votacionSecreta();
+  if (eraSecreto === true && !secreto) aviso("🎉 ¡Pablo ha abierto el regalo!");
+  eraSecreto = secreto;
+  const fechas = datos.fechas.filter((f) => fechaVisible(f.id) && ((dentroDelCalendario(f.id) && !esEntreSemana(f.id)) || f.id === datos.evento.fechaOficial))
+    .filter((f) => !secreto || votoDe(f.id, yo)) // en secreto solo salen las fechas que has votado tú
+    .map((f) => ({ ...f, r: secreto ? recuentoMio(f.id) : recuento(f.id) }));
   const ini = calcularIniciales([...datos.participantes, ...fechas.flatMap((f) => Object.keys(datos.votos[f.id] || {}))]);
-  pintarCalendario(fechas, ini);
-  pintarGrafica(fechas);
+  pintarCalendario(fechas, ini, secreto);
   pintarDia();
+  pintarRegalo(secreto);
+  if (secreto) {
+    // Nada de gráfica, ranking ni "faltan por votar": solo tus votos
+    $("fechas-grafica").innerHTML = "";
+    $("fechas-faltan").innerHTML = "";
+    $("plan-noche").innerHTML = "";
+    plegarVotacion();
+    const mios = [...fechas].sort((a, b) => a.id.localeCompare(b.id));
+    const icono = { si: "✅", quizas: "🤷", no: "❌", nsnc: "❔" };
+    $("fechas-lista").innerHTML = `<div class="tarjeta"><h3>🗳️ Tus votos <span class="suave">(secretos)</span></h3>${mios.length
+      ? mios.map((f) => `<div class="item"><div class="item-texto">${esc(f.etiqueta)}</div><span>${icono[votoDe(f.id, yo)] || ""} ${TEXTO_VOTO[votoDe(f.id, yo)] || ""}</span></div>`).join("")
+      : `<p style="margin:0">Todavía no has votado ningún día. Toca un sábado o domingo en el calendario 👆</p>`}</div>`;
+    return;
+  }
+  pintarGrafica(fechas);
   // Ranking por puntos (si empatan, la más temprana). La posición y la corona salen de aquí.
   // Los días anulados (2 o más "No"/"Veto") no tienen posición ni corona y van al final.
   for (const f of fechas) f.anulada = estaAnulada(f.r);
@@ -2253,6 +2373,7 @@ function cuentaAtras(id) {
 
 // Gancho con el plan de la noche: cada línea lleva un dato vivo y lleva a su pestaña
 function pintarPlanNoche() {
+  if (!datos.evento.fechaOficial) { $("plan-noche").innerHTML = ""; return; } // sin fecha oficial no hay plan que enseñar
   const n = (x, uno, varios) => `${x} ${x === 1 ? uno : varios}`;
   const charlas = datos.charlas;
   const f = datos.furor.puntos;
@@ -2301,7 +2422,7 @@ function pintarBannerFecha(ganando) {
       <div class="banner-fecha">
         <div class="bf-hoja"><span class="bf-mes-corto">${p ? p.mes.slice(0, 3).toUpperCase() : "¿?"}</span><span class="bf-num">${p ? p.num : "?"}</span></div>
         <div class="bf-texto">
-          <span class="bf-rotulo">⏳ Fecha por decidir</span>
+          <span class="bf-rotulo">${datos.evento.abierto ? "🎁 ¡Regalo abierto!" : "⏳ Fecha por decidir"}</span>
           <span class="bf-grande">${p ? `Va ganando el ${p.dia.toLowerCase()} ${p.num} de ${p.mes}` : "¡Vota en el calendario!"}</span>
           ${p ? `<span class="bf-lugar">👑 ${ganando.r.puntos} puntos</span>` : ""}
         </div>
@@ -2350,10 +2471,10 @@ function idDeDia(a, m, d) {
   return `${a}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 }
 
-// El calendario va seguido del lunes 16 de noviembre al domingo 20 de diciembre (cambia aquí las fechas).
-// Las semanas del 21 y del 28 de diciembre se quitaron para que nadie vote ahí.
-const CAL_INICIO = new Date(2026, 10, 16); // meses de 0 a 11: 10 = noviembre
-const CAL_FIN = new Date(2026, 11, 20);
+// El calendario va seguido del lunes 25 de enero al domingo 28 de marzo de 2027 (cambia aquí las fechas).
+// Solo se vota en sábados y domingos (del 30 de enero al 28 de marzo).
+const CAL_INICIO = new Date(2027, 0, 25); // meses de 0 a 11: 0 = enero
+const CAL_FIN = new Date(2027, 2, 28);
 
 // ¿Está el día dentro del calendario? (los de fuera no salen ni en el ranking ni en la gráfica)
 function dentroDelCalendario(id) {
@@ -2362,7 +2483,7 @@ function dentroDelCalendario(id) {
   return f >= CAL_INICIO && f <= CAL_FIN;
 }
 
-function pintarCalendario(fechas, ini) {
+function pintarCalendario(fechas, ini, secreto) {
   const hoy = new Date();
   const idHoy = idDeDia(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
   const porId = Object.fromEntries(fechas.map((f) => [f.id, f]));
@@ -2375,20 +2496,20 @@ function pintarCalendario(fechas, ini) {
     const d = dia.getDate();
     const id = idDeDia(dia.getFullYear(), dia.getMonth(), d);
     const f = porId[id];
-    const clases = ["cal-dia", dia.getMonth() === 11 ? "mes-dic" : "mes-nov"];
+    const clases = ["cal-dia", dia.getMonth() % 2 ? "mes-dic" : "mes-nov"]; // los meses alternan de color
     if (f) clases.push("candidata");
-    if (f && estaAnulada(f.r)) clases.push("anulada");
+    if (f && !secreto && estaAnulada(f.r)) clases.push("anulada");
     if (id === oficial) clases.push("oficial");
     if (id === idHoy) clases.push("hoy");
     const pasado = id < idHoy && !f;
     if (pasado) clases.push("pasado");
-    const laborable = esLunesAJueves(id) && id !== oficial; // de lunes a jueves no se vota
+    const laborable = esEntreSemana(id) && id !== oficial; // de lunes a viernes no se vota
     if (laborable) clases.push("laborable");
     html += `<button class="${clases.join(" ")}" data-dia="${id}" ${pasado || laborable ? "disabled" : ""}
               aria-label="${etiquetaFecha(id)}${f ? ", fecha candidata" : ""}">
               ${d === 1 ? `<span class="cal-mes">${MESES[dia.getMonth()].toUpperCase()}</span>` : ""}
               <span class="num">${d}</span>
-              ${f ? `<span class="cal-puntos">${puntosHtml(f.r, ini, f.id)}</span>` : ""}
+              ${f ? `<span class="cal-puntos">${puntosHtml(f.r, ini, secreto ? null : f.id)}</span>` : ""}
             </button>`;
   }
   // Broma para Edu: sello encima de los días laborables (lunes a jueves) de todas las semanas.
@@ -2800,7 +2921,10 @@ function pintarDia() {
   const esCandidata = fechaVisible(id);
   const mio = votoDe(id, yo);
   $("dia-titulo").textContent = `📅 ${etiquetaFecha(id)}`;
-  if (esCandidata) {
+  if (votacionSecreta()) {
+    $("dia-info").innerHTML = mio ? `Tu voto: <b>${TEXTO_VOTO[mio]}</b> · es secreto hasta que se abra el regalo 🎁`
+      : "Tu voto es secreto hasta que se abra el regalo 🎁. Elige cómo te viene este día.";
+  } else if (esCandidata) {
     const r = recuento(id);
     const ini = calcularIniciales([...datos.participantes, ...Object.keys(datos.votos[id] || {})]);
     $("dia-info").innerHTML = `${estaAnulada(r) ? `<b class="veto-texto">❌ Anulado</b> (${r.no.length} "No")` : `${r.puntos} pts`}${r.si.length + r.quizas.length + r.no.length + r.nsnc.length ? "" : " · aún sin votos"}
@@ -4066,6 +4190,15 @@ $("banner-fecha").addEventListener("click", abrirFotoGatos);
 $("banner-fecha").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrirFotoGatos(); } });
 $("foto-gatos").addEventListener("click", () => cerrarCapa("foto"));
 
+// Pablo abre el regalo (se ven los votos y la fecha ganadora)
+$("regalo").addEventListener("click", (e) => {
+  if (!e.target.closest("[data-abrir-regalo]") || !soyOrganizador()) return;
+  const faltan = votantesRegalo().filter((n) => !haVotado(n));
+  const aviso1 = faltan.length ? `Todavía faltan por votar: ${faltan.join(", ")}.\n\n` : "";
+  if (!confirm(`${aviso1}¿Abrir el regalo? Se verán todos los votos y la fecha ganadora, y ya no se puede volver a tapar.`)) return;
+  guardar("Pablo abre el regalo", (d) => abrirRegalo(d, yo));
+});
+
 // Plan de la noche: cada línea lleva a su pestaña
 $("plan-noche").addEventListener("click", (e) => {
   const b = e.target.closest("[data-ir-plan]");
@@ -4332,6 +4465,7 @@ async function arrancar() {
   // Pasar los votos puestos con el nombre equivocado (lo hace el primero que abra la app)
   if (hayVotosQuePasar(datos)) guardar("Los votos de Ammar pasan a Edu", pasarVotos);
   if (!datos.ajustes.limpiezaEdu) guardar("Se quitan los votos de Edu de lunes a jueves", limpiarVotosEdu);
+  if (!datos.ajustes.rondaEnero) guardar("Empieza la votación de la nueva fiesta (lo de diciembre se guarda)", nuevaRonda);
   if (!datos.ajustes.limpiezaEdu31) guardar("Se quita el voto de Edu del 31 de diciembre", quitarVotoEdu31);
   document.body.classList.toggle("es-tele", esTele());
   ponerVista(vistaFiesta);
