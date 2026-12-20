@@ -1100,7 +1100,7 @@ const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
 // Versión de la app: súbela en cada cambio (se ve al final de cada pestaña)
-const VERSION = "1.66";
+const VERSION = "1.67";
 const VERSION_FECHA = "20 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
@@ -2148,9 +2148,9 @@ function idDeDia(a, m, d) {
   return `${a}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 }
 
-// El calendario va seguido del lunes 25 de enero al domingo 28 de marzo de 2027 (cambia aquí las fechas).
-// Solo se vota en sábados y domingos (del 30 de enero al 28 de marzo).
-const CAL_INICIO = new Date(2027, 0, 25); // meses de 0 a 11: 0 = enero
+// El calendario va seguido del lunes 18 de enero al domingo 28 de marzo de 2027 (cambia aquí las fechas).
+// Solo se vota en sábados y domingos (del 23 de enero al 28 de marzo).
+const CAL_INICIO = new Date(2027, 0, 18); // meses de 0 a 11: 0 = enero
 const CAL_FIN = new Date(2027, 2, 28);
 
 // ¿Está el día dentro del calendario? (los de fuera no salen ni en el ranking ni en la gráfica)
