@@ -419,20 +419,6 @@
   .bote-chip input { width: 18px; height: 18px; margin: 0; accent-color: var(--verde); }
   .bote-bizum .btn { flex: none; }
 
-  /* ===== Qué voy a llevar: secciones con cabecera, cada cosa en su casilla y el nombre en una pastilla ===== */
-  .llevar-grupo { margin: 0 0 18px; }
-  /* Nivel 1: la sección (banda verde oscura, letra dorada, un poco más grande) */
-  .llevar-cab { display: flex; align-items: center; gap: 8px; background: linear-gradient(180deg, #2A6347, #1F4D3A); border-radius: 12px; padding: 9px 12px; font: 800 18px/1.15 var(--titulos); color: var(--dorado-texto); box-shadow: 0 2px 0 #163828; }
-  .llevar-cab .num { margin-left: auto; background: var(--dorado-texto); color: var(--verde); border-radius: 999px; font: 800 13px/1 var(--cuerpo); padding: 4px 9px; }
-  /* Nivel 2: cada cosa, sangrada y sencilla (blanca, sin sombra, con filete a la izquierda) */
-  .llevar-fila { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--borde); border-left: 4px solid #CFE0D6; border-radius: 8px; padding: 6px 8px 6px 10px; margin: 6px 0 0 14px; }
-  .llevar-fila.mia { background: #FFFCF2; border-left-color: var(--dorado); }
-  .llevar-que { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 15px; font-weight: 600; }
-  /* Nivel 3: quién lo lleva (pastilla suave, no compite con la sección) */
-  .llevar-quien { flex: none; background: #E8EFE9; color: var(--verde); border: 1px solid #CFE0D6; border-radius: 999px; font-weight: 700; font-size: 12.5px; padding: 3px 9px; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .llevar-fila.mia .llevar-quien { background: var(--rojo); border-color: var(--rojo); color: #fff; }
-  .llevar-nadie { margin: 6px 0 0 14px; padding: 6px 10px; border: 1px dashed var(--borde); border-radius: 8px; color: #8A7B6A; font-size: 13px; text-align: center; }
-
   /* ===== Comida, charlas y juegos ===== */
   .item { border-top: 1px dashed var(--borde); padding: 5px 0; display: flex; align-items: center; gap: 8px; }
   .item-texto { flex: 1; min-width: 0; }
@@ -1158,16 +1144,6 @@
         </div>
       </details>
       <div id="bote-lista"></div>
-      <!-- Qué va a llevar cada uno (sin precio): usa la lista `comida` de datos.json -->
-      <div class="tarjeta">
-        <h3>🧺 Qué voy a llevar</h3>
-        <div id="llevar-lista"></div>
-        <select id="llevar-cat" class="campo solo-jugador" aria-label="¿De qué tipo?" style="margin-top:6px"></select>
-        <div class="resp-fila solo-jugador">
-          <input id="llevar-texto" class="campo" maxlength="80" placeholder="Ej.: Tortilla, vino, hielo…">
-          <button id="llevar-anadir" class="btn btn-rojo">Añadir</button>
-        </div>
-      </div>
     </section>
 
     <!-- Pestaña CHARLAS -->
@@ -1478,7 +1454,7 @@ const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
 // Versión de la app: súbela en cada cambio (se ve debajo del banner de Papá Noel)
-const VERSION = "1.57";
+const VERSION = "1.58";
 const VERSION_FECHA = "20 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
@@ -2527,7 +2503,6 @@ function pintarFormBote() {
 
 function pintarComida() {
   pintarFormBote();
-  pintarLlevar();
   const { saldo, puesto, toca } = saldosBote();
   const total = datos.gastos.reduce((a, g) => a + g.importe, 0);
   const mio = saldo[yo] || 0;
@@ -2578,49 +2553,6 @@ function pintarComida() {
     <div class="tarjeta"><h3>🧾 Gastos</h3>${htmlGastos}</div>
     ${datos.gastos.length ? `<details class="tarjeta plegable"><summary>📊 Cómo va cada uno</summary>${htmlSaldos}</details>` : ""}
     ${datos.pagos.length ? `<details class="tarjeta plegable"><summary>✅ Bizums hechos (${datos.pagos.length})</summary>${htmlPagos}</details>` : ""}`);
-}
-
-// Qué va a llevar cada uno (cada uno añade y borra lo suyo), agrupado en estas ideas
-const IDEAS_LLEVAR = [
-  { id: "picoteo", texto: "Picoteo y entrantes", emoji: "🧀" },
-  { id: "principal", texto: "Principales", emoji: "🍗" },
-  { id: "ensalada", texto: "Ensaladas", emoji: "🥗" },
-  { id: "bebida", texto: "Bebidas y hielo", emoji: "🍷" },
-  { id: "postre", texto: "Postres", emoji: "🍰" },
-  { id: "dulces", texto: "Dulces y café", emoji: "☕" },
-  { id: "pan", texto: "Pan", emoji: "🥖" }
-];
-// Las categorías antiguas se colocan en la idea que les toca ("entrante" → picoteo; "otros" va aparte)
-function ideaDe(c) { return c.categoria === "entrante" ? "picoteo" : c.categoria; }
-function anadirComida(d, item) { d.comida.push(item); }
-function borrarComida(d, id, nombre) {
-  const antes = d.comida.length;
-  d.comida = d.comida.filter((x) => !(x.id === id && x.nombre === nombre));
-  if (d.comida.length === antes) return false;
-}
-function pintarLlevar() {
-  const sel = $("llevar-cat");
-  if (!sel.options.length) sel.innerHTML = IDEAS_LLEVAR.map((c) => `<option value="${c.id}">${c.emoji} ${c.texto}</option>`).join("");
-  const fila = (c) => `<div class="llevar-fila${c.nombre === yo ? " mia" : ""}">
-      <div class="llevar-que">${esc(c.plato)}${c.notas ? `<br><span class="etiqueta">⚠️ ${esc(c.notas)}</span>` : ""}</div>
-      <span class="llevar-quien" title="${esc(c.nombre)}">${c.nombre === yo ? "Tú" : esc(c.nombre)}</span>
-      ${c.nombre === yo ? `<button class="icono" data-llevar-borrar="${esc(c.id)}" aria-label="Borrar ${esc(c.plato)}">🗑️</button>` : ""}
-    </div>`;
-  const grupo = (emoji, texto, cosas) => `<div class="llevar-grupo">
-      <div class="llevar-cab">${emoji} ${texto}${cosas.length ? `<span class="num">${cosas.length}</span>` : ""}</div>
-      ${cosas.map(fila).join("") || `<div class="llevar-nadie">Nadie lo lleva todavía</div>`}</div>`;
-  const ids = IDEAS_LLEVAR.map((c) => c.id);
-  let html = IDEAS_LLEVAR.map((cat) => grupo(cat.emoji, cat.texto, datos.comida.filter((c) => ideaDe(c) === cat.id))).join("");
-  const otras = datos.comida.filter((c) => !ids.includes(ideaDe(c)));
-  if (otras.length) html += grupo("🧺", "Otras cosas", otras);
-  ponerHtml($("llevar-lista"), html);
-}
-function pulsarAnadirLlevar() {
-  const plato = $("llevar-texto").value.trim();
-  if (!plato) return;
-  $("llevar-texto").value = "";
-  const nuevo = { id: nuevoId(), nombre: yo, plato, categoria: $("llevar-cat").value || "picoteo", notas: "" };
-  guardar(`${yo} lleva ${plato}`, (d) => anadirComida(d, nuevo));
 }
 
 function limpiarFormBote() {
@@ -4286,17 +4218,6 @@ $("sug-lista").addEventListener("click", (e) => {
 });
 
 
-
-// --- Qué voy a llevar ---
-$("llevar-anadir").addEventListener("click", pulsarAnadirLlevar);
-$("llevar-texto").addEventListener("keydown", (e) => { if (e.key === "Enter") pulsarAnadirLlevar(); });
-$("llevar-lista").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-llevar-borrar]");
-  if (!b) return;
-  const c = datos.comida.find((x) => x.id === b.dataset.llevarBorrar);
-  if (!c || !confirm(`¿Borrar "${c.plato}"?`)) return;
-  guardar(`${yo} ya no lleva ${c.plato}`, (d) => borrarComida(d, c.id, yo));
-});
 
 // --- Bote de la cena ---
 $("bote-guardar").addEventListener("click", pulsarGuardarGasto);
