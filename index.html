@@ -244,6 +244,17 @@
   .rg-tema { margin-top: 8px; font-size: 14px; opacity: .95; }
   .rg-yo { margin-top: 8px; font-size: 14px; background: rgba(255,255,255,.12); border-radius: 10px; padding: 6px 10px; }
   @media (prefers-reduced-motion: reduce) { .rg-caja.casi { animation: none; } }
+  /* ===== Temas de la fiesta: se marcan varios; los votos son secretos hasta abrir el regalo ===== */
+  .tema-op { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 1.5px solid var(--borde); background: #fff; border-radius: 12px;
+    padding: 9px 12px; font: 600 15px var(--cuerpo); color: var(--texto); margin: 6px 0 0; cursor: pointer; }
+  .tema-op .tema-marca { flex: none; width: 24px; height: 24px; border-radius: 7px; border: 2px solid #B9A88C; display: grid; place-items: center; color: #fff; font-size: 15px; background: #fff; }
+  .tema-op[aria-pressed="true"] { border-color: var(--verde); background: #E8EFE9; }
+  .tema-op[aria-pressed="true"] .tema-marca { background: var(--verde); border-color: var(--verde); }
+  .tema-op .tema-nombre { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .tema-op .tema-num { flex: none; font-weight: 800; color: var(--verde); }
+  .tema-fila { display: flex; align-items: center; gap: 6px; }
+  .tema-fila .icono { flex: none; margin-top: 6px; }
+  .tema-op.gana { border-color: var(--dorado); box-shadow: 0 0 0 2px rgba(201,162,39,.45); }
   .banner-fecha .bf-texto { text-shadow: 0 1px 3px rgba(0,0,0,.45); }
   body.modo-tele .banner-fecha { min-height: 300px; }
   .bf-hoja {
@@ -1140,6 +1151,8 @@
       <div id="fechas-lista"></div>
       <div id="fechas-faltan"></div>
       </details>
+      <!-- Temas de la fiesta: se vota junto con la fecha -->
+      <div id="temas"></div>
     </section>
 
     <!-- Pestañas que llegan en otras sesiones -->
@@ -1480,7 +1493,7 @@ const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
 // Versión de la app: súbela en cada cambio (se ve debajo del banner de Papá Noel)
-const VERSION = "1.59";
+const VERSION = "1.60";
 const VERSION_FECHA = "20 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
@@ -1920,6 +1933,11 @@ function completar(d) {
   for (const p of d.quiz.preguntas) if (![0, 1, 2, 3].includes(p.correcta)) p.correcta = 0;
   d.quiz.ronda = ronda(d.quiz.ronda);
   d.quiz.hechas = (Array.isArray(d.quiz.hechas) ? d.quiz.hechas : []).map(ronda).filter(Boolean);
+  // Temas de la nueva fiesta: lista [{id, texto, autor}] y votos { idTema: [nombres] } (se pueden marcar varios)
+  if (!esObjeto(d.temas)) d.temas = {};
+  d.temas.lista = lista(d.temas.lista, ["id", "texto", "autor"]);
+  if (!esObjeto(d.temas.votos)) d.temas.votos = {};
+  for (const k of Object.keys(d.temas.votos)) d.temas.votos[k] = (Array.isArray(d.temas.votos[k]) ? d.temas.votos[k] : []).filter((n) => typeof n === "string");
   if (!esObjeto(d.premios)) d.premios = {};
   d.premios.categorias = lista(d.premios.categorias, ["id", "texto"]);
   if (!esObjeto(d.premios.votos)) d.premios.votos = {};
@@ -2067,6 +2085,36 @@ function fechaVisible(id) {
   return Object.keys(datos.votos[id] || {}).length > 0 || datos.evento.fechaOficial === id;
 }
 
+// Temas de la fiesta: cualquiera propone y borra los suyos (Pablo, cualquiera); cada uno marca los que le gustan
+const TEMAS_INICIALES = [
+  { id: "t-carnaval", texto: "🎭 Carnaval Adoce" },
+  { id: "t-magia", texto: "🧙 Noche de magia" },
+  { id: "t-90", texto: "🎤 Noche noventera" },
+  { id: "t-oscar", texto: "🎬 Gala de los Oscar" }
+];
+// Una sola vez: los 4 temas de las ideas (se apunta en ajustes.temasIniciales)
+function sembrarTemas(d) {
+  if (d.ajustes.temasIniciales) return false;
+  for (const t of TEMAS_INICIALES) if (!d.temas.lista.some((x) => x.id === t.id)) d.temas.lista.push({ ...t, autor: ORGANIZADOR });
+  d.ajustes.temasIniciales = true;
+}
+function anadirTema(d, tema) {
+  if (d.temas.lista.some((t) => normalizar(t.texto) === normalizar(tema.texto))) return false;
+  d.temas.lista.push(tema);
+}
+function borrarTema(d, id, quien) {
+  const t = d.temas.lista.find((x) => x.id === id);
+  if (!t || !(t.autor === quien || normalizar(quien) === normalizar(ORGANIZADOR))) return false;
+  d.temas.lista = d.temas.lista.filter((x) => x.id !== id);
+  delete d.temas.votos[id];
+}
+function votarTema(d, id, nombre, marcar) {
+  if (!d.temas.lista.some((t) => t.id === id)) return false;
+  const v = (d.temas.votos[id] || []).filter((n) => n !== nombre);
+  if (marcar) v.push(nombre);
+  d.temas.votos[id] = v;
+}
+
 // Pablo abre el regalo: desde ese momento se ven todos los votos y la fecha ganadora
 function abrirRegalo(d, quien) {
   if (normalizar(quien) !== normalizar(ORGANIZADOR) || d.evento.abierto) return false;
@@ -2201,8 +2249,18 @@ function recuento(fechaId) {
 function votacionSecreta() { return !datos.evento.abierto && !datos.evento.fechaOficial; }
 // Quiénes cuentan para el regalo (sin Ammar) y si ya han votado algo (sí, si hace falta o no)
 function votantesRegalo() { return jugadores().filter((n) => !nombreOculto(n) && n !== TELE); }
-function haVotado(n) {
+function haVotadoDia(n) {
   return Object.values(datos.votos).some((v) => ["si", "quizas", "no"].includes(tipoVoto((v || {})[n])));
+}
+function haVotadoTema(n) { return Object.values(datos.temas.votos).some((v) => v.includes(n)); }
+// Cuenta como "ha votado" quien ha votado un día y ha marcado algún tema
+function haVotado(n) { return haVotadoDia(n) && haVotadoTema(n); }
+// Votos de un tema (sin los ocultos) y tema(s) ganador(es): los que más marcas tienen
+function votosTema(id) { return (datos.temas.votos[id] || []).filter((n) => !nombreOculto(n)); }
+function temaGanador() {
+  const con = datos.temas.lista.map((t) => ({ t, n: votosTema(t.id).length }));
+  const max = Math.max(0, ...con.map((x) => x.n));
+  return max > 0 ? con.filter((x) => x.n === max).map((x) => x.t) : [];
 }
 // Mientras es secreto, solo se ve tu propio voto
 function recuentoMio(fechaId) {
@@ -2226,23 +2284,55 @@ function pintarRegalo(secreto) {
   const ini = calcularIniciales(gente);
   const titulo = todos ? "🎁 ¡Todos han votado!" : casi ? "🎁 ¡Casi, casi…!" : "🎁 ¡Hay un regalo esperando!";
   const sub = todos ? (soyOrganizador() ? "Ya puedes abrirlo cuando quieras" : "Pablo lo abrirá cuando quiera")
-    : casi ? `Falta ${faltan.map(esc).join(" y ")} 👀` : "Dentro está la fecha de la próxima fiesta";
+    : casi ? `Falta ${faltan.map(esc).join(" y ")} 👀` : "Dentro están la fecha y el tema de la próxima fiesta";
   const cuenta = todos ? "🎉 ¡Listo para abrir!" : `Faltan ${faltan.length} ${faltan.length === 1 ? "voto" : "votos"} para abrirlo`;
-  const miEstado = haVotado(yo) ? "✅ Ya has votado. Puedes cambiar tus votos cuando quieras."
-    : "👉 Aún no has votado: toca un sábado o domingo del calendario.";
+  const miEstado = haVotado(yo) ? "✅ Ya has votado día y tema. Puedes cambiarlos cuando quieras."
+    : `👉 Te falta ${haVotadoDia(yo) ? "elegir tema" : haVotadoTema(yo) ? "votar un día" : "votar un día y elegir tema"}.`;
   cont.innerHTML = `
     <h2>${titulo}</h2>
     <p>${sub}</p>
     <div class="rg-caja${casi || todos ? " casi" : ""}" aria-hidden="true"><div class="rg-cuerpo"></div><div class="rg-cinta"></div><div class="rg-tapa"></div><div class="rg-lazo"><i></i><i></i></div><div class="rg-interr">?</div></div>
     <div class="rg-barra" role="progressbar" aria-valuemin="0" aria-valuemax="${gente.length}" aria-valuenow="${votaron}"><span style="width:${Math.max(pct, 8)}%">${votaron}/${gente.length}</span></div>
     <div class="rg-cuenta">${cuenta}</div>
-    <div class="rg-tema">🎭 Tema: ¡sorpresa! ❓</div>
+    <div class="rg-tema">🎭 Tema: ¡sorpresa! ❓ <span style="opacity:.8">(se vota junto con el día)</span></div>
     ${yo && !esTele() ? `<div class="rg-yo">${miEstado}</div>` : ""}
     <div class="puntos-fila" style="justify-content:center;margin-top:10px">${gente.map((n) => haVotado(n)
       ? `<span class="punto si" title="${esc(n)}: ya ha votado">${esc(ini[n] || n.charAt(0))}</span>`
       : `<span class="punto falta" title="${esc(n)}: aún no ha votado">${esc(ini[n] || n.charAt(0))}</span>`).join("")}</div>
-    <p style="font-size:12px;margin-top:6px;opacity:.8">🔒 Solo se ve quién ha votado, no lo que ha votado.</p>
+    <p style="font-size:12px;margin-top:6px;opacity:.8">🔒 Solo se ve quién ha votado (día y tema), no lo que ha votado.</p>
     ${soyOrganizador() ? `<button class="btn btn-rojo" data-abrir-regalo style="margin-top:10px">🎁 Abrir el regalo</button>` : ""}`;
+}
+
+function pintarTemas(secreto) {
+  const el = $("temas");
+  const gana = secreto ? [] : temaGanador();
+  const max = gana.length ? votosTema(gana[0].id).length : 0;
+  const filas = datos.temas.lista.map((t) => {
+    const mios = (datos.temas.votos[t.id] || []).includes(yo);
+    const n = votosTema(t.id).length;
+    const p = !secreto && max ? Math.round((n / max) * 100) : 0;
+    const esGana = gana.some((g) => g.id === t.id);
+    const puedeBorrar = t.autor === yo || soyOrganizador();
+    return `<div class="tema-fila">
+      <button class="tema-op${esGana ? " gana" : ""}" data-tema="${esc(t.id)}" aria-pressed="${mios}" ${esTele() ? "disabled" : ""}
+        style="${!secreto && n ? `background: linear-gradient(90deg, ${esGana ? "#F6E7A8" : "#CFE0D6"} ${p}%, #fff ${p}%)` : ""}">
+        <span class="tema-marca" aria-hidden="true">${mios ? "✓" : ""}</span>
+        <span class="tema-nombre">${esGana ? "👑 " : ""}${esc(t.texto)}</span>
+        ${secreto ? "" : `<span class="tema-num">${n}</span>`}
+      </button>
+      ${puedeBorrar ? `<button class="icono" data-tema-borrar="${esc(t.id)}" aria-label="Borrar ${esc(t.texto)}">🗑️</button>` : ""}
+    </div>`;
+  }).join("");
+  const nota = secreto ? "Marca todos los que te gusten. 🔒 Tus votos son secretos hasta que se abra el regalo." : "Así han quedado los temas (👑 = el que más gusta).";
+  ponerHtml(el, `<div class="tarjeta">
+      <h3>🎭 ¿Qué tema? <span class="suave">(elige varios)</span></h3>
+      <p class="suave" style="margin:-4px 0 4px">${nota}</p>
+      ${filas || `<p style="margin:0">Todavía no hay temas. ¡Propón el primero!</p>`}
+      ${esTele() ? "" : `<div class="resp-fila" style="margin-top:10px">
+        <input id="tema-texto" class="campo" maxlength="40" placeholder="Propón otro tema…">
+        <button id="tema-anadir" class="btn btn-rojo">Proponer</button>
+      </div>`}
+    </div>`);
 }
 
 let eraSecreto = null; // para saber cuándo se acaba de abrir el regalo
@@ -2257,6 +2347,7 @@ function pintarFechas() {
   pintarCalendario(fechas, ini, secreto);
   pintarDia();
   pintarRegalo(secreto);
+  pintarTemas(secreto);
   if (secreto) {
     // Nada de gráfica, ranking ni "faltan por votar": solo tus votos
     $("fechas-grafica").innerHTML = "";
@@ -2403,7 +2494,9 @@ function pintarPlanNoche() {
 // Banner grande encima del calendario: la fecha oficial; si no hay, "por decidir" y la que va ganando
 function pintarBannerFecha(ganando) {
   const oficial = datos.evento.fechaOficial;
-  const lugar = datos.evento.lugar ? `<span class="bf-lugar">📍 ${esc(datos.evento.lugar)}</span>` : "";
+  const gt = temaGanador();
+  const tema = gt.length ? `<span class="bf-lugar">🎭 Tema: ${gt.map((t) => esc(t.texto)).join(" / ")}</span>` : "";
+  const lugar = (datos.evento.lugar ? `<span class="bf-lugar">📍 ${esc(datos.evento.lugar)}</span>` : "") + tema;
   if (oficial) {
     const p = partesFecha(oficial);
     $("banner-fecha").innerHTML = `
@@ -2425,6 +2518,7 @@ function pintarBannerFecha(ganando) {
           <span class="bf-rotulo">${datos.evento.abierto ? "🎁 ¡Regalo abierto!" : "⏳ Fecha por decidir"}</span>
           <span class="bf-grande">${p ? `Va ganando el ${p.dia.toLowerCase()} ${p.num} de ${p.mes}` : "¡Vota en el calendario!"}</span>
           ${p ? `<span class="bf-lugar">👑 ${ganando.r.puntos} puntos</span>` : ""}
+          ${tema}
         </div>
       </div>`;
   }
@@ -4190,6 +4284,33 @@ $("banner-fecha").addEventListener("click", abrirFotoGatos);
 $("banner-fecha").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrirFotoGatos(); } });
 $("foto-gatos").addEventListener("click", () => cerrarCapa("foto"));
 
+// Temas: marcar/desmarcar, proponer y borrar
+function pulsarProponerTema() {
+  const caja = $("tema-texto");
+  const texto = caja.value.trim().slice(0, 40);
+  if (!texto) return;
+  caja.value = "";
+  const nuevo = { id: nuevoId(), texto, autor: yo };
+  guardar(`${yo} propone el tema ${texto}`, (d) => anadirTema(d, nuevo));
+}
+$("temas").addEventListener("click", (e) => {
+  if (e.target.closest("#tema-anadir")) { pulsarProponerTema(); return; }
+  const op = e.target.closest("[data-tema]");
+  if (op && !esTele()) {
+    const id = op.dataset.tema;
+    const marcar = op.getAttribute("aria-pressed") !== "true";
+    guardar(`${yo} ${marcar ? "marca" : "desmarca"} un tema`, (d) => votarTema(d, id, yo, marcar));
+    return;
+  }
+  const bo = e.target.closest("[data-tema-borrar]");
+  if (bo) {
+    const t = datos.temas.lista.find((x) => x.id === bo.dataset.temaBorrar);
+    if (!t || !confirm(`¿Borrar el tema "${t.texto}"? Se quitan también sus votos.`)) return;
+    guardar(`${yo} borra el tema ${t.texto}`, (d) => borrarTema(d, t.id, yo));
+  }
+});
+$("temas").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.id === "tema-texto") pulsarProponerTema(); });
+
 // Pablo abre el regalo (se ven los votos y la fecha ganadora)
 $("regalo").addEventListener("click", (e) => {
   if (!e.target.closest("[data-abrir-regalo]") || !soyOrganizador()) return;
@@ -4466,6 +4587,7 @@ async function arrancar() {
   if (hayVotosQuePasar(datos)) guardar("Los votos de Ammar pasan a Edu", pasarVotos);
   if (!datos.ajustes.limpiezaEdu) guardar("Se quitan los votos de Edu de lunes a jueves", limpiarVotosEdu);
   if (!datos.ajustes.rondaEnero) guardar("Empieza la votación de la nueva fiesta (lo de diciembre se guarda)", nuevaRonda);
+  if (!datos.ajustes.temasIniciales) guardar("Temas iniciales de la nueva fiesta", sembrarTemas);
   if (!datos.ajustes.limpiezaEdu31) guardar("Se quita el voto de Edu del 31 de diciembre", quitarVotoEdu31);
   document.body.classList.toggle("es-tele", esTele());
   ponerVista(vistaFiesta);
