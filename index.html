@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#B3261E">
+<meta name="theme-color" content="#4B4FB3">
 <title>NocheBuenFindeaño</title>
 <!-- Vista previa al compartir el enlace (WhatsApp, Telegram…): usan esta imagen y estos textos -->
 <meta name="description" content="Familia de Adoce · Elige fecha, apunta lo que traes, prepara tu charla y juega. ¡Nos vemos en la NocheBuenFindeaño!">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NocheBuenFindeaño">
-<meta property="og:title" content="NocheBuenFindeaño 2026-2027 🎄">
+<meta property="og:title" content="NocheBuenFindeaño 2027">
 <meta property="og:description" content="Familia de Adoce · Elige fecha, apunta lo que traes, prepara tu charla y juega.">
 <meta property="og:url" content="https://paniaguadediego-bit.github.io/NocheBuenFindea-o-/">
 <meta property="og:image" content="https://paniaguadediego-bit.github.io/NocheBuenFindea-o-/compartir.jpg">
@@ -17,19 +17,21 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Papá Noel brindando con cava junto al reloj de las campanadas">
+<meta property="og:image:alt" content="NocheBuenFindeaño · Familia de Adoce">
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="logo.jpg">
-<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="icon" href="icono.png">
+<link rel="apple-touch-icon" href="icono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Shrikhand&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   /* ===== Colores y tipos (ver CLAUDE.md → Diseño) ===== */
   :root {
-    --rojo: #B3261E;
-    --verde: #1F4D3A;
+    --rojo: #4B4FB3;        /* color de marca (índigo): cabecera, botones principales, títulos */
+    --verde: #1F2A55;       /* azul noche: barra inferior, títulos, fondos oscuros */
+    --peligro: #B3261E;     /* rojo de "No", errores y alarmas (no es de marca) */
+    --bien: #1F4D3A;        /* verde de "Sí" (no es de marca) */
     --crema: #F6EEDC;
     --dorado: #C9A227;      /* decoración */
     --dorado-texto: #F2C94C; /* texto sobre verde */
@@ -44,9 +46,6 @@
   html, body { margin: 0; }
   body {
     background: var(--crema);
-    /* Lunares suaves de fondo, estilo papel de regalo */
-    background-image: radial-gradient(rgba(201,162,39,.13) 1.5px, transparent 1.6px);
-    background-size: 22px 22px;
     color: var(--texto);
     font-family: var(--cuerpo);
     font-size: 15px;
@@ -139,7 +138,7 @@
   .fila { display: flex; gap: 8px; align-items: stretch; }
   .fila .campo { flex: 1; min-width: 0; }
   label { display: block; font-weight: 600; font-size: 14px; margin: 8px 0 4px; text-align: left; }
-  .error-texto { color: var(--rojo); font-weight: 600; font-size: 13px; min-height: 1em; margin-top: 4px; text-align: left; }
+  .error-texto { color: var(--peligro); font-weight: 600; font-size: 13px; min-height: 1em; margin-top: 4px; text-align: left; }
 
   /* ===== Fechas ===== */
   .fecha-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
@@ -150,35 +149,26 @@
     min-height: 40px; line-height: 1.05; border-radius: 10px; border: 2px solid var(--borde); background: #fff;
     color: var(--texto); font-weight: 600; font-size: 13px; padding: 2px;
   }
-  .voto[aria-pressed="true"].si { background: var(--verde); border-color: var(--verde); color: #fff; }
+  .voto[aria-pressed="true"].si { background: var(--bien); border-color: var(--bien); color: #fff; }
   .voto[aria-pressed="true"].quizas { background: var(--dorado-texto); border-color: var(--dorado); color: var(--texto); }
   .voto[aria-pressed="true"].no { background: #6B5A4E; border-color: #6B5A4E; color: #fff; }
-  .voto[aria-pressed="true"].veto { background: var(--rojo); border-color: var(--rojo); color: #fff; }
-  .veto-texto { color: var(--rojo); }
+  .voto[aria-pressed="true"].veto { background: var(--peligro); border-color: var(--peligro); color: #fff; }
+  .veto-texto { color: var(--peligro); }
 
   /* ===== Puntos con iniciales (verde = sí, amarillo = si hace falta, rojo = veto) ===== */
   .fecha-pie { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .fecha-pie .btn-peque { flex: none; min-height: 32px; }
-  /* ===== Bolas de Navidad con la inicial de quien vota (todas del mismo tamaño) ===== */
+  /* ===== Círculos con la inicial de quien vota (todos del mismo tamaño) ===== */
   .puntos-fila { display: flex; flex-wrap: wrap; gap: 6px 5px; margin-top: 8px; }
   .punto {
     position: relative; display: inline-flex; align-items: center; justify-content: center;
     width: 26px; height: 26px; border-radius: 50%; flex: none;
     font: 800 11px/1 var(--titulos); letter-spacing: -.03em; color: #fff;
-    text-shadow: 0 1px 1px rgba(0,0,0,.35);
-    /* brillo arriba a la izquierda y sombra abajo, como una bola de cristal */
-    box-shadow: inset 0 -3px 4px rgba(0,0,0,.22), inset 0 2px 3px rgba(255,255,255,.25), 0 2px 3px rgba(42,30,23,.25);
+    box-shadow: 0 1px 2px rgba(42,30,23,.25);
   }
-  .punto::before { /* gancho dorado de la bola */
-    content: ""; position: absolute; top: -4px; left: 50%; width: 7px; height: 4px; margin-left: -3.5px;
-    border-radius: 2px 2px 0 0; background: linear-gradient(180deg, #F2D27A, #A8861B);
-  }
-  .punto::after { /* reflejo */
-    content: ""; position: absolute; top: 4px; left: 6px; width: 6px; height: 4px; border-radius: 50%;
-    background: rgba(255,255,255,.45); transform: rotate(-30deg); pointer-events: none;
-  }
-  .punto.si { background: radial-gradient(circle at 35% 28%, #4E9A72 0%, #1F4D3A 60%, #133122 100%); }
-  .punto.quizas { background: radial-gradient(circle at 35% 28%, #FFF1B0 0%, #F2C94C 55%, #B8921F 100%); color: #3A2A10; text-shadow: 0 1px 0 rgba(255,255,255,.45); }
+  .punto::before, .punto::after { display: none; } /* círculos lisos, sin gancho ni reflejo */
+  .punto.si { background: #2E7D5B; }
+  .punto.quizas { background: #F2C94C; color: #3A2A10; }
   /* "En negativo": quien aún no ha votado esa fecha (bola hueca con borde discontinuo) */
   .punto.falta { background: #FFFDF7; color: #9A8A78; text-shadow: none; border: 1.5px dashed #B9A88C; box-shadow: none; }
   .punto.falta::after { display: none; }      /* sin reflejo */
@@ -193,23 +183,17 @@
   .punto.apagado::after { display: none; }
   .punto.apagado::before { opacity: .3; }
   /* ===== Banner de la fecha de la fiesta ===== */
-  /* Banner del día con la foto de los gatos y el árbol de fondo (fondo-gatos.jpg).
-     Un velo verde (o rojo con fecha confirmada) de abajo arriba deja leer el texto. */
+  /* Banner de la fecha: fondo liso (azul noche; índigo con fecha confirmada) */
   .banner-fecha {
-    display: flex; align-items: flex-end; gap: 12px; margin-bottom: 10px; padding: 10px 12px; border-radius: 16px;
-    min-height: 270px; color: var(--crema);
-    background:
-      linear-gradient(180deg, rgba(22,56,40,0) 48%, rgba(22,56,40,.78) 72%, rgba(22,56,40,.96) 100%),
-      url("fondo-gatos.jpg") center 100% / cover no-repeat, #163828;
-    box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.55), 0 3px 0 #0F271D;
+    display: flex; align-items: center; gap: 12px; margin-bottom: 10px; padding: 14px 14px; border-radius: 16px;
+    min-height: 120px; color: var(--crema);
+    background: linear-gradient(135deg, #33437F 0%, #1F2A55 100%);
+    box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.55), 0 3px 0 #12193A;
   }
   .banner-fecha.confirmada {
-    background:
-      linear-gradient(180deg, rgba(142,28,21,0) 48%, rgba(142,28,21,.75) 72%, rgba(142,28,21,.96) 100%),
-      url("fondo-gatos.jpg") center 100% / cover no-repeat, #8E1C15;
-    box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.65), 0 3px 0 #741510;
+    background: linear-gradient(135deg, #6A6FD6 0%, #363A8C 100%);
+    box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.65), 0 3px 0 #2A2D70;
   }
-  .banner-fecha { cursor: zoom-in; }
   /* Foto entera a pantalla completa */
   .foto-entera {
     position: fixed; inset: 0; z-index: 60; background: rgba(10,8,6,.92); display: grid; place-items: center; cursor: zoom-out;
@@ -221,21 +205,21 @@
   /* Ticket de un gasto: foto a pantalla completa con botón de quitar */
   .ticket-quitar { position: absolute; bottom: calc(14px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); }
   /* ===== Regalo de la nueva fiesta: votación en secreto hasta que Pablo lo abre ===== */
-  .regalo { background: linear-gradient(180deg,#2A6347,#1F4D3A); border-radius: 20px; padding: 16px 14px 14px; text-align: center; color: #fff;
-    box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.65), 0 3px 0 #123325; margin-bottom: 12px; }
+  .regalo { background: linear-gradient(180deg,#33437F,#1F2A55); border-radius: 20px; padding: 16px 14px 14px; text-align: center; color: #fff;
+    box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.65), 0 3px 0 #12193A; margin-bottom: 12px; }
   .regalo h2 { margin: 0 0 2px; font: 800 22px/1.15 var(--titulos); color: var(--dorado-texto); }
   .regalo h2::after { display: none; } /* sin la rayita dorada de los h2 */
   .regalo p { margin: 0; opacity: .92; }
   .rg-caja { position: relative; width: 150px; height: 134px; margin: 12px auto 4px; }
-  .rg-cuerpo { position: absolute; bottom: 0; left: 10px; right: 10px; height: 86px; background: linear-gradient(180deg,#d0352b,#a01f18); border-radius: 8px; box-shadow: 0 6px 0 #6e1410; }
+  .rg-cuerpo { position: absolute; bottom: 0; left: 10px; right: 10px; height: 86px; background: linear-gradient(180deg,#7A70E0,#5249B8); border-radius: 8px; box-shadow: 0 6px 0 #2B2570; }
   .rg-cinta { position: absolute; bottom: 0; left: 50%; width: 24px; margin-left: -12px; height: 86px; background: linear-gradient(90deg,#e6bd3a,#f6dc7a,#e6bd3a); }
-  .rg-tapa { position: absolute; bottom: 80px; left: 0; right: 0; height: 32px; background: linear-gradient(180deg,#e2463b,#b32920); border-radius: 8px; box-shadow: 0 4px 0 #6e1410; }
+  .rg-tapa { position: absolute; bottom: 80px; left: 0; right: 0; height: 32px; background: linear-gradient(180deg,#8F86EE,#6259C9); border-radius: 8px; box-shadow: 0 4px 0 #2B2570; }
   .rg-tapa::after { content: ""; position: absolute; left: 50%; width: 24px; margin-left: -12px; top: 0; bottom: 0; background: linear-gradient(90deg,#e6bd3a,#f6dc7a,#e6bd3a); }
   .rg-lazo { position: absolute; bottom: 106px; left: 50%; width: 64px; margin-left: -32px; height: 28px; }
   .rg-lazo i { position: absolute; top: 0; width: 30px; height: 24px; border: 6px solid #f2c94c; border-radius: 50% 50% 50% 0; }
   .rg-lazo i:first-child { left: 0; transform: rotate(-12deg); }
   .rg-lazo i:last-child { right: 0; transform: scaleX(-1) rotate(-12deg); }
-  .rg-interr { position: absolute; bottom: 22px; left: 0; right: 0; text-align: center; font: 800 42px var(--titulos); color: #f6dc7a; text-shadow: 0 2px 0 #6e1410; }
+  .rg-interr { position: absolute; bottom: 22px; left: 0; right: 0; text-align: center; font: 800 42px var(--titulos); color: #f6dc7a; text-shadow: 0 2px 0 #2B2570; }
   .rg-caja.casi { animation: rgTiembla 1.1s ease-in-out infinite; filter: drop-shadow(0 0 14px rgba(242,201,76,.9)); }
   @keyframes rgTiembla { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-2.5deg); } 75% { transform: rotate(2.5deg); } }
   .rg-barra { background: rgba(0,0,0,.28); border-radius: 999px; height: 22px; margin: 10px 0 4px; overflow: hidden; box-shadow: inset 0 2px 4px rgba(0,0,0,.35); }
@@ -295,8 +279,8 @@
     background:
       radial-gradient(circle at 0% 100%, rgba(242,201,76,.16) 0 26px, transparent 27px),
       radial-gradient(circle at 100% 0%, rgba(242,201,76,.14) 0 30px, transparent 31px),
-      linear-gradient(135deg, #2C664C 0%, #163828 100%);
-    box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.6), 0 3px 0 #0F271D;
+      linear-gradient(135deg, #33437F 0%, #1F2A55 100%);
+    box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.6), 0 3px 0 #12193A;
     color: var(--crema);
   }
   .banner-leyenda .cinta { /* cinta dorada con picos, por encima del borde */
@@ -323,7 +307,7 @@
   .plan-noche .cinta {
     position: absolute; top: -13px; left: 50%; transform: translateX(-50%); white-space: nowrap;
     padding: 4px 18px; font: 800 15px/1.2 var(--titulos); color: #fff;
-    background: linear-gradient(180deg, #CF3D31, #A3221A); box-shadow: 0 2px 4px rgba(0,0,0,.25);
+    background: linear-gradient(180deg, #6A6FD6, #4B4FB3); box-shadow: 0 2px 4px rgba(0,0,0,.25);
     clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%);
   }
   .plan-gancho { text-align: center; margin: 0 0 6px; font-weight: 700; color: var(--verde); font-size: 14px; }
@@ -348,21 +332,21 @@
   .votacion.con-oficial > summary::-webkit-details-marker { display: none; }
   .votacion.con-oficial > summary::after { content: "＋"; font-weight: 800; }
   .votacion.con-oficial[open] > summary::after { content: "−"; }
-  .punto.nsnc { background: radial-gradient(circle at 35% 28%, #B39DDB 0%, #7E57C2 60%, #4A2C8A 100%); }
-  .punto.no { background: radial-gradient(circle at 35% 28%, #F07A6E 0%, #B3261E 60%, #7A140E 100%); } /* el No es rojo (incluye los antiguos vetos) */
+  .punto.nsnc { background: #7E57C2; }
+  .punto.no { background: #C0392B; } /* el No es rojo (incluye los antiguos vetos) */
   /* Días anulados (2 o más No/Veto) */
   .tarjeta.anulada { opacity: .72; background: repeating-linear-gradient(135deg, #FFFDF7 0 10px, #F8EFE0 10px 20px); }
-  .tachado { text-decoration: line-through; text-decoration-color: var(--rojo); text-decoration-thickness: 2px; }
+  .tachado { text-decoration: line-through; text-decoration-color: var(--peligro); text-decoration-thickness: 2px; }
   .etiqueta-anulada { display: inline-block; background: #FBE3DF; color: #7A1A14; font: 700 12px/1 var(--cuerpo); border-radius: 999px; padding: 3px 8px; vertical-align: 2px; }
-  .graf-fila.anulada .graf-et { text-decoration: line-through; text-decoration-color: var(--rojo); color: #9A8A78; }
+  .graf-fila.anulada .graf-et { text-decoration: line-through; text-decoration-color: var(--peligro); color: #9A8A78; }
   .graf-fila.anulada .graf-barra { opacity: .35; }
   .cal-dia.anulada { background: #F4ECE0 !important; border-color: #D8C7A8 !important; }
-  .cal-dia.anulada .num { color: #9A8A78; text-decoration: line-through; text-decoration-color: var(--rojo); text-decoration-thickness: 2px; }
+  .cal-dia.anulada .num { color: #9A8A78; text-decoration: line-through; text-decoration-color: var(--peligro); text-decoration-thickness: 2px; }
   .cal-dia.anulada::after { /* raya roja en diagonal */
     content: ""; position: absolute; left: 4px; right: 4px; top: 50%; height: 2px; background: rgba(179,38,30,.75);
     transform: rotate(-35deg); border-radius: 2px; pointer-events: none;
   }
-  .punto.veto { background: radial-gradient(circle at 35% 28%, #F07A6E 0%, #B3261E 60%, #7A140E 100%); }
+  .punto.veto { background: #C0392B; }
   /* Iniciales que empiezan igual: aro de color por dentro (la bola mide lo mismo) */
   .punto.aro { box-shadow: inset 0 0 0 2.5px var(--color-aro), inset 0 -3px 4px rgba(0,0,0,.22), 0 2px 3px rgba(42,30,23,.25); }
   .aro1 { --color-aro: #F2C94C; } /* dorado */
@@ -411,20 +395,13 @@
   .cal-puntos .punto::after { top: 2px; left: 3px; width: 3px; height: 2px; }
   .tarjeta.resaltada { box-shadow: 0 0 0 4px var(--dorado); transition: box-shadow .3s; }
 
-  /* ===== Logo (logo.jpg: el cartel de la fiesta) ===== */
-  .logo-grande { display: block; width: 100%; max-width: 260px; margin: 0 auto 12px; border-radius: 16px; box-shadow: 0 6px 20px rgba(42,30,23,.25); }
   .cab-izq { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .btn-inicio { flex: none; width: 40px; height: 40px; padding: 0; border: 2px solid var(--dorado); border-radius: 12px; overflow: hidden; background: var(--crema); }
-  /* Se amplía el cartel para que se vea la cara de Papá Noel */
-  .btn-inicio img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(2.4); transform-origin: 45% 45%; }
   .cab-textos { min-width: 0; }
   header h1 { font-size: clamp(16px, 4.6vw, 22px); display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; }
   header h1 #cab-nombre { white-space: nowrap; }
   .anos { font-family: var(--cuerpo); font-weight: 700; font-size: 13px; color: var(--dorado-texto); white-space: nowrap; }
   .subtitulo { font-size: 13px; font-style: italic; color: #FFE9A8; }
-  /* Franja del cartel al final de cada pestaña */
   .version { text-align: center; font-size: 12px; color: #9A8A78; margin: 0 0 8px; letter-spacing: .02em; }
-  .banner { display: block; width: 100%; height: 110px; object-fit: cover; object-position: 50% 46%; border-radius: 16px; border: 2px solid var(--borde); margin: 4px 0 8px; }
 
   /* ===== Bote de la cena (tipo Tricount) ===== */
   .bote-cabecera { text-align: center; }
@@ -497,10 +474,10 @@
   .graf-barra { display: flex; height: 20px; border-radius: 999px; overflow: hidden; background: #EFE4CC; transform-origin: left; }
   .graf-barra.anima { animation: crecer .9s cubic-bezier(.2,.8,.2,1) both; }
   .graf-tramo { display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; min-width: 0; overflow: hidden; }
-  .graf-tramo.si { background: var(--verde); color: #fff; }
+  .graf-tramo.si { background: var(--bien); color: #fff; }
   .graf-tramo.quizas { background: var(--dorado-texto); color: var(--texto); }
-  .graf-tramo.no { background: var(--rojo); color: #fff; }
-  .graf-tramo.veto { background: var(--rojo); color: #fff; }
+  .graf-tramo.no { background: var(--peligro); color: #fff; }
+  .graf-tramo.veto { background: var(--peligro); color: #fff; }
   .graf-tramo.nsnc { background: #7E57C2; color: #fff; }
   .graf-pts { font-weight: 700; color: var(--rojo); text-align: right; font-size: 13px; }
   .leyenda { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 12px; margin-top: 4px; }
@@ -516,20 +493,10 @@
   .plegable[open] summary::after { transform: rotate(45deg); }
   .plegable[open] > :not(summary) { animation: aparecer .25s ease-out; }
 
-  /* ===== Botón y muro de sugerencias ===== */
+  /* ===== Predicciones (lista) y cajas de texto ===== */
   .sug { border-top: 1px dashed var(--borde); padding: 6px 0; display: flex; gap: 8px; align-items: flex-start; }
   .sug p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
   .campo-texto { min-height: 70px; resize: vertical; font-family: var(--cuerpo); font-size: 16px; line-height: 1.35; }
-
-  /* ===== Guirnalda de luces bajo la cabecera ===== */
-  .guirnalda {
-    position: absolute; left: 0; right: 0; bottom: -10px; height: 10px; pointer-events: none;
-    background:
-      radial-gradient(circle, #F2C94C 0 3px, transparent 3.5px) 0 0 / 48px 10px repeat-x,
-      radial-gradient(circle, #7BD389 0 3px, transparent 3.5px) 16px 0 / 48px 10px repeat-x,
-      radial-gradient(circle, #FF8A80 0 3px, transparent 3.5px) 32px 0 / 48px 10px repeat-x;
-    animation: parpadeo 1.6s ease-in-out infinite alternate;
-  }
 
   /* ===== Animaciones básicas ===== */
   @keyframes aparecer { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -545,8 +512,8 @@
   .modal-fondo:not([hidden]) .modal { animation: subir .3s cubic-bezier(.2,.8,.2,1); }
   @keyframes subir { from { transform: translateY(40px); } to { transform: none; } }
   #aviso:not([hidden]) { animation: aparecer .25s ease-out; }
-  .btn, .voto, .icono, .cal-dia, .cal-flecha, nav button, .btn-cambiar, .btn-inicio { transition: transform .1s, background-color .2s; }
-  .btn:active, .voto:active, .icono:active, .cal-dia:active, .cal-flecha:active, nav button:active, .btn-cambiar:active, .btn-inicio:active { transform: scale(.94); }
+  .btn, .voto, .icono, .cal-dia, .cal-flecha, nav button, .btn-cambiar { transition: transform .1s, background-color .2s; }
+  .btn:active, .voto:active, .icono:active, .cal-dia:active, .cal-flecha:active, nav button:active, .btn-cambiar:active { transform: scale(.94); }
   .cal-dia.candidata:not(.oficial) { box-shadow: inset 0 0 0 1px #fff; }
   /* Quien prefiera menos movimiento en su móvil, no ve animaciones */
   @media (prefers-reduced-motion: reduce) {
@@ -562,8 +529,8 @@
     font-family: var(--titulos); font-size: 64px; line-height: 1; color: var(--verde); text-align: center;
     margin: 8px 0; font-variant-numeric: tabular-nums;
   }
-  .crono.ultimos { color: var(--rojo); animation: latido 1s ease-in-out infinite; }
-  .crono.fin { color: var(--rojo); }
+  .crono.ultimos { color: var(--peligro); animation: latido 1s ease-in-out infinite; }
+  .crono.fin { color: var(--peligro); }
   .tiempo-fuera { animation: alarma .5s ease-in-out 6; }
   .controles { display: grid; grid-template-columns: 48px 1fr 48px 1fr; gap: 6px; }
   .controles .btn { padding: 6px 4px; font-size: 14px; white-space: nowrap; }
@@ -628,8 +595,8 @@
   .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 6px; }
   .opcion { text-align: left; padding: 6px 8px; }
   .opcion .letra { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--dorado-texto); color: var(--texto); text-align: center; line-height: 22px; font-weight: 700; margin-right: 4px; font-size: 12px; }
-  .opcion.correcta { background: #DDEBE3; border-color: var(--verde); }
-  .opcion.fallo { background: #FBE3DF; border-color: var(--rojo); }
+  .opcion.correcta { background: #DDEBE3; border-color: var(--bien); }
+  .opcion.fallo { background: #FBE3DF; border-color: var(--peligro); }
   .resp-fila { display: flex; gap: 4px; margin-top: 4px; align-items: flex-start; }
   .resp-fila .campo { flex: 1; min-width: 0; }
   .marcador { margin: 4px 0 0; padding-left: 22px; }
@@ -669,7 +636,7 @@
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
     background: var(--verde);
     border-top: 4px dotted var(--dorado);
-    display: grid; grid-template-columns: repeat(5, 1fr); /* 5 pestañas (Cartas oculta) */
+    display: grid; grid-template-columns: repeat(5, 1fr); /* 5 pestañas */
     padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
   nav button {
@@ -691,37 +658,18 @@
   }
 
   /* =====================================================================
-     DECORACIÓN NAVIDEÑA (capa final: retoca el aspecto de todo lo anterior)
+     RETOQUES DE ASPECTO (capa final: retoca el aspecto de todo lo anterior)
      ===================================================================== */
 
-  /* Nieve dorada que cae despacio por el fondo */
-  #nieve { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-  #nieve span { position: absolute; top: -20px; color: var(--dorado); opacity: .28; animation: nevar linear infinite; }
-  @keyframes nevar { to { transform: translateY(110vh) translateX(30px) rotate(200deg); } }
-  #p-app, .pantalla { position: relative; z-index: 1; }
-
-  /* Cabecera: rojo con profundidad y filo dorado */
+  /* Cabecera: índigo con profundidad y filo dorado */
   header {
-    background: radial-gradient(130% 160% at 50% -30%, #CC3A2F 0%, #A8231B 55%, #8E1C15 100%);
+    background: radial-gradient(130% 160% at 50% -30%, #6A6FD6 0%, #4B4FB3 55%, #363A8C 100%);
     border-bottom: 3px solid var(--dorado);
     box-shadow: 0 4px 14px rgba(42,30,23,.25);
     margin-bottom: 16px;
   }
   header h1 #cab-nombre { text-shadow: 0 2px 0 rgba(0,0,0,.25); }
-  .btn-inicio { border-color: var(--dorado-texto); box-shadow: 0 0 0 2px rgba(0,0,0,.15), 0 2px 6px rgba(0,0,0,.3); }
   .btn-cambiar { border: 1.5px solid rgba(246,238,220,.85); background: rgba(0,0,0,.12); }
-
-  /* Guirnalda: cable ondulado con bombillas que cuelgan y parpadean a su ritmo */
-  .guirnalda {
-    position: absolute; left: 0; right: 0; bottom: -16px; height: 16px; pointer-events: none; animation: none;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16'%3E%3Cpath d='M0 1 Q14 11 28 1' fill='none' stroke='%231F4D3A' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x 0 0 / 28px 16px;
-  }
-  .bombilla {
-    position: absolute; top: 5px; width: 7px; height: 10px; margin-left: -3.5px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
-    animation: encender 2.4s ease-in-out infinite alternate;
-  }
-  .bombilla::before { content: ""; position: absolute; top: -2px; left: 1.5px; width: 4px; height: 3px; background: #8A7A6E; border-radius: 1px; }
-  @keyframes encender { 0% { opacity: .45; filter: none; } 100% { opacity: 1; filter: drop-shadow(0 0 4px currentColor); } }
 
   /* Tarjetas: papel de carta con sombra suave */
   .tarjeta {
@@ -741,20 +689,20 @@
   /* Botones con relieve: brillo, filo dorado y "se hunden" al pulsar */
   .btn { position: relative; overflow: hidden; letter-spacing: .01em; transition: transform .08s, box-shadow .08s, filter .2s; }
   .btn-rojo {
-    background: linear-gradient(180deg, #CF3D31 0%, #A3221A 100%); color: #FFF6E0;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.25), inset 0 0 0 1.5px rgba(242,201,76,.5), 0 3px 0 #741510;
+    background: linear-gradient(180deg, #6A6FD6 0%, #4B4FB3 100%); color: #FFF6E0;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.25), inset 0 0 0 1.5px rgba(242,201,76,.5), 0 3px 0 #2A2D70;
   }
   .btn-verde {
-    background: linear-gradient(180deg, #2C664C 0%, #1A4232 100%); color: var(--dorado-texto);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 0 0 1.5px rgba(242,201,76,.45), 0 3px 0 #0F271D;
+    background: linear-gradient(180deg, #33437F 0%, #1A4232 100%); color: var(--dorado-texto);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 0 0 1.5px rgba(242,201,76,.45), 0 3px 0 #12193A;
   }
   .btn-borde {
     background: linear-gradient(180deg, #FFFFFF 0%, #FBF4E4 100%); border: 1.5px solid var(--verde);
     box-shadow: 0 3px 0 #BFAE86;
   }
   .btn:active:not(:disabled) { transform: translateY(2px); }
-  .btn-rojo:active:not(:disabled) { box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.5), 0 1px 0 #741510; }
-  .btn-verde:active:not(:disabled) { box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.45), 0 1px 0 #0F271D; }
+  .btn-rojo:active:not(:disabled) { box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.5), 0 1px 0 #2A2D70; }
+  .btn-verde:active:not(:disabled) { box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.45), 0 1px 0 #12193A; }
   .btn-borde:active:not(:disabled) { box-shadow: 0 1px 0 #BFAE86; }
   @media (hover: hover) { .btn:hover:not(:disabled) { filter: brightness(1.07); } }
 
@@ -764,7 +712,7 @@
   }
   .voto:active, .icono:active, .opcion:active, .rejilla-nombres button:active, .cal-flecha:active { transform: translateY(1px); box-shadow: 0 1px 0 #E2D3B5; }
   .voto[aria-pressed="true"].si, .opcion[aria-pressed="true"], .rejilla-nombres button[aria-pressed="true"] {
-    background: linear-gradient(180deg, #2C664C, #1A4232); border-color: #1A4232; box-shadow: 0 2px 0 #0F271D, 0 0 0 3px rgba(31,77,58,.15);
+    background: linear-gradient(180deg, #33437F, #1A4232); border-color: #1A4232; box-shadow: 0 2px 0 #12193A, 0 0 0 3px rgba(31,77,58,.15);
   }
   .voto[aria-pressed="true"].quizas { background: linear-gradient(180deg, #FFDB6E, #F2C94C); border-color: var(--dorado); box-shadow: 0 2px 0 #A8861B, 0 0 0 3px rgba(242,201,76,.25); }
   .voto[aria-pressed="true"].no { background: linear-gradient(180deg, #CF3D31, #A3221A); border-color: #A3221A; color: #fff; box-shadow: 0 2px 0 #741510, 0 0 0 3px rgba(179,38,30,.18); }
@@ -772,12 +720,12 @@
   .voto[aria-pressed="true"].veto { background: linear-gradient(180deg, #CF3D31, #A3221A); border-color: #A3221A; box-shadow: 0 2px 0 #741510, 0 0 0 3px rgba(179,38,30,.18); }
   .cal-dia { box-shadow: 0 1px 0 #EADFC8; }
   .cal-dia.candidata { background: linear-gradient(180deg, #FFF8E0, #FFEFC2); }
-  .cal-dia.oficial { background: linear-gradient(180deg, #2C664C, #1A4232); }
+  .cal-dia.oficial { background: linear-gradient(180deg, #33437F, #1A4232); }
 
   /* Segmentos y selector de la tele */
   .segmentos, .vistas { background: #EADFC8; box-shadow: inset 0 1px 3px rgba(42,30,23,.15); }
   .segmentos button[aria-pressed="true"], .vistas button[aria-pressed="true"] {
-    background: linear-gradient(180deg, #2C664C, #1A4232); box-shadow: 0 2px 4px rgba(0,0,0,.2), inset 0 0 0 1px rgba(242,201,76,.4);
+    background: linear-gradient(180deg, #33437F, #1A4232); box-shadow: 0 2px 4px rgba(0,0,0,.2), inset 0 0 0 1px rgba(242,201,76,.4);
   }
 
   /* Tarjetas-botón grandes (Modo tele, Campanadas, Copiar prompt, Ver la guía) */
@@ -795,8 +743,8 @@
     background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.35), rgba(255,255,255,.08));
     box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.6);
   }
-  .hero-verde { background: linear-gradient(135deg, #2C664C 0%, #163828 100%); box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.55), 0 3px 0 #0F271D; }
-  .hero-rojo { background: linear-gradient(135deg, #CF3D31 0%, #8E1C15 100%); box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.6), 0 3px 0 #741510; }
+  .hero-verde { background: linear-gradient(135deg, #33437F 0%, #1F2A55 100%); box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.55), 0 3px 0 #12193A; }
+  .hero-rojo { background: linear-gradient(135deg, #6A6FD6 0%, #363A8C 100%); box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.6), 0 3px 0 #2A2D70; }
   .hero-crema { background: linear-gradient(135deg, #FFFFFF 0%, #F6EEDC 100%); color: var(--texto); box-shadow: inset 0 0 0 1.5px var(--dorado), 0 3px 0 #BFAE86; }
   .hero-crema b { color: var(--rojo); }
   .hero:active { transform: translateY(2px); }
@@ -819,9 +767,9 @@
   body.modo-tele .hero { min-height: 80px; }
   body.modo-tele .hero b { font-size: 22px; }
 
-  /* Barra inferior: sin rayita; la pestaña activa lleva el icono en una bola de Navidad */
+  /* Barra inferior: la pestaña activa lleva el icono en un círculo dorado liso */
   nav {
-    background: linear-gradient(180deg, #24573F 0%, #163828 100%);
+    background: linear-gradient(180deg, #2B3A72 0%, #1F2A55 100%);
     border-top: 2px solid var(--dorado);
     box-shadow: 0 -6px 16px rgba(42,30,23,.18);
   }
@@ -833,13 +781,8 @@
   }
   nav button[aria-current="page"] .ico {
     transform: translateY(-5px);
-    background: radial-gradient(circle at 35% 30%, #FFF0B8 0%, #E9B93A 45%, #A8861B 100%);
-    box-shadow: 0 3px 8px rgba(0,0,0,.35), inset 0 -2px 3px rgba(0,0,0,.18);
-  }
-  /* El "gancho" dorado de la bola */
-  nav button[aria-current="page"] .ico::before {
-    content: ""; position: absolute; top: -4px; left: 50%; width: 8px; height: 5px; margin-left: -4px;
-    background: #C9A227; border-radius: 2px 2px 0 0;
+    background: var(--dorado-texto);
+    box-shadow: 0 3px 8px rgba(0,0,0,.35);
   }
 
   /* Campanadas: cielo de noche con estrellas */
@@ -850,88 +793,16 @@
       radial-gradient(1px 1px at 40% 70%, #fff 50%, transparent 51%),
       radial-gradient(1px 1px at 85% 60%, #fff 50%, transparent 51%),
       radial-gradient(1.5px 1.5px at 10% 85%, #FFE9A8 50%, transparent 51%),
-      radial-gradient(120% 90% at 50% 0%, #2C664C 0%, #163828 60%, #0E2419 100%);
+      radial-gradient(120% 90% at 50% 0%, #33437F 0%, #1F2A55 60%, #0E2419 100%);
   }
   .campanadas .numero { text-shadow: 0 6px 0 rgba(0,0,0,.25), 0 0 40px rgba(242,201,76,.35); }
 
-  @media (prefers-reduced-motion: reduce) { #nieve { display: none; } }
-
-  /* =====================================================================
-     REYES MAGOS Y CARTAS
-     ===================================================================== */
-  /* Estrella de Oriente que cruza la cabecera */
-  .cielo { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-  .cometa { position: absolute; top: 8px; left: -40px; font-size: 13px; animation: cometa 24s linear infinite; filter: drop-shadow(0 0 4px #FFE9A8); }
-  .cometa::before {
-    content: ""; position: absolute; right: 100%; top: 50%; width: 70px; height: 2px; margin-top: -1px; border-radius: 2px;
-    background: linear-gradient(90deg, rgba(255,233,168,0), rgba(255,233,168,.9));
-  }
-  @keyframes cometa { 0% { transform: translate(0, 0); } 22% { transform: translate(calc(100vw + 120px), 14px); } 100% { transform: translate(calc(100vw + 120px), 14px); } }
-
-  /* Caravana de los Reyes en la pantalla de entrada */
-  .caravana { position: relative; height: 40px; overflow: hidden; margin-top: 14px; }
-  .caravana .fila-reyes { position: absolute; top: 4px; white-space: nowrap; font-size: 24px; animation: caravana 26s linear -9s infinite; }
-  .caravana .fila-reyes span { display: inline-block; animation: paso .9s ease-in-out infinite alternate; margin-right: 10px; }
-  .caravana .fila-reyes span:nth-child(2n) { animation-delay: .45s; }
-  /* Van hacia la derecha, siguiendo a la estrella */
-  @keyframes caravana { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
-  @keyframes paso { from { transform: translateY(0); } to { transform: translateY(-3px); } }
-  .caravana .fila-reyes { left: 0; width: 100%; }
-
-  /* Carta en papel antiguo */
-  .carta {
-    position: relative; margin: 4px 2px 18px; padding: 16px 14px 16px;
-    background: linear-gradient(180deg, #FDF7E6 0%, #F8EDD0 100%);
-    border: 1px solid #E0CFA6; border-radius: 4px 4px 10px 10px;
-    box-shadow: 0 1px 0 #E0CFA6, 0 14px 26px -16px rgba(42,30,23,.45);
-    transform: rotate(-.4deg);
-  }
-  .carta::after { /* esquina doblada */
-    content: ""; position: absolute; right: 0; bottom: 0; width: 26px; height: 26px;
-    background: linear-gradient(315deg, var(--crema) 50%, #E8D7AE 50%); border-radius: 0 0 10px 0;
-  }
-  .carta-sello {
-    position: absolute; top: 12px; right: 12px; width: 44px; height: 52px; display: grid; place-items: center; font-size: 24px;
-    background: #fff; border: 2px dashed var(--rojo); outline: 3px solid #fff; transform: rotate(6deg); box-shadow: 0 2px 4px rgba(0,0,0,.15);
-  }
-  .para-selector { margin-right: 60px; }
-  .carta-saludo { font-family: var(--titulos); color: var(--rojo); font-size: 20px; margin: 10px 0 2px; }
-  .carta textarea {
-    display: block; width: 100%; min-height: 140px; resize: vertical; border: 0; outline: none; padding: 2px 2px 0;
-    background: repeating-linear-gradient(transparent 0 27px, #D9C7A0 27px 28px); line-height: 28px;
-    font: italic 16px var(--cuerpo); color: var(--texto);
-  }
-  .carta-firma { text-align: right; font-style: italic; margin: 6px 4px 10px; color: #5A4A3E; }
-
-  /* Sobres del buzón */
-  .sobre {
-    position: relative; margin: 0 0 22px; padding: 30px 14px 22px;
-    background: linear-gradient(180deg, #F6EACB, #EFDFB8); border: 1px solid #DCC79A; border-radius: 6px;
-    box-shadow: 0 10px 20px -14px rgba(42,30,23,.45);
-  }
-  .sobre::before { /* solapa */
-    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 26px; background: #E6D2A2;
-    clip-path: polygon(0 0, 100% 0, 50% 100%); border-radius: 6px 6px 0 0;
-  }
-  .sobre-sello { position: absolute; top: 6px; right: 10px; font-size: 18px; background: #fff; border: 1.5px dashed var(--rojo); padding: 2px 4px; transform: rotate(5deg); }
-  .sobre-para { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--verde); }
-  .sobre-texto { margin: 6px 0; font-style: italic; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .lacre {
-    position: absolute; left: 50%; bottom: -14px; margin-left: -17px; width: 34px; height: 34px; border-radius: 50%;
-    display: grid; place-items: center; font-size: 15px; color: #FFE9A8;
-    background: radial-gradient(circle at 35% 30%, #E0584C, #9E1F18 70%); box-shadow: 0 2px 5px rgba(0,0,0,.3);
-  }
-  .sobre .icono { position: absolute; right: 8px; bottom: 8px; }
-
-
-
-  @media (prefers-reduced-motion: reduce) { .cometa, .caravana { display: none; } }
 
   /* =====================================================================
      LETRA, ICONO DEL CALENDARIO, MODO TELE EN MÓVIL Y ADVIENTO
      ===================================================================== */
   /* Títulos en Fraunces (serif retro, legible). El nombre de la fiesta sigue en Shrikhand */
-  h1, h2, h3, .hero b, .grande, .crono, .cuenta, .ganador, .carta-saludo, .cita,
+  h1, h2, h3, .hero b, .grande, .crono, .cuenta, .ganador, .cita,
   .presenta .quien, .plegable summary, .campanadas .numero, .campanadas .feliz, .campanadas .titulo-camp {
     font-weight: 800; letter-spacing: -.01em;
   }
@@ -1013,7 +884,7 @@
   .furor-pulsador {
     display: block; width: 100%; margin-top: 10px; min-height: 90px; border-radius: 50px; border: 0;
     font: 800 30px/1 var(--titulos); color: #fff; letter-spacing: .04em;
-    background: radial-gradient(circle at 50% 35%, #FF6B5E, #B3261E 70%); box-shadow: 0 6px 0 #741510, 0 10px 20px rgba(0,0,0,.25);
+    background: radial-gradient(circle at 50% 35%, #FF6B5E, #B3261E 70%); box-shadow: 0 6px 0 #2A2D70, 0 10px 20px rgba(0,0,0,.25);
     animation: latido 1.2s ease-in-out infinite;
   }
   .furor-pulsador:active { transform: translateY(4px); box-shadow: 0 2px 0 #741510; }
@@ -1033,11 +904,10 @@
 <!-- Pantalla: no hay clave guardada -->
 <section id="p-sin-clave" class="pantalla" hidden>
   <div class="caja">
-    <div class="emoji-grande">🎄</div>
+    <div class="emoji-grande">🎉</div>
     <h1>NocheBuenFindeaño</h1>
     <p>Abre el enlace que se ha compartido en el grupo de WhatsApp.</p>
     <p class="suave">Es la llave para entrar. Solo hace falta abrirlo una vez en cada móvil.</p>
-    <div class="caravana" aria-hidden="true"><div class="fila-reyes"><span>🤴🏿</span><span>🐪</span> <span>🤴🏼</span><span>🐪</span> <span>🤴🏻</span><span>🐪</span> <span>⭐</span></div></div>
   </div>
 </section>
 
@@ -1063,7 +933,7 @@
 <!-- Pantalla: ¿quién eres? -->
 <section id="p-nombre" class="pantalla" hidden>
   <div class="caja">
-    <img src="logo.jpg" alt="Cartel de la NocheBuenFindeaño" class="logo-grande">
+    <div class="emoji-grande">🎁</div>
     <h1>¿Quién eres?</h1>
     <label for="sel-nombre">Elige tu nombre</label>
     <select id="sel-nombre" class="campo"></select>
@@ -1074,7 +944,6 @@
     </div>
     <div id="nombre-error" class="error-texto"></div>
     <button id="btn-entrar" class="btn btn-rojo ancho" style="margin-top:8px">Entrar</button>
-    <div class="caravana" aria-hidden="true"><div class="fila-reyes"><span>🤴🏿</span><span>🐪</span> <span>🤴🏼</span><span>🐪</span> <span>🤴🏻</span><span>🐪</span> <span>⭐</span></div></div>
   </div>
 </section>
 
@@ -1083,7 +952,6 @@
   <header>
     <div class="cab-fila">
       <div class="cab-izq">
-        <button id="btn-inicio" class="btn-inicio" aria-label="Volver al inicio"><img src="logo.jpg" alt=""></button>
         <div class="cab-textos">
           <h1><span id="cab-nombre">NocheBuenFindeaño</span><span class="anos" id="cab-anos"></span></h1>
           <div class="subtitulo" id="cab-subtitulo"></div>
@@ -1095,8 +963,6 @@
       </div>
     </div>
     <div id="cab-oficial" class="cab-oficial" hidden></div>
-    <div class="guirnalda"></div>
-    <div class="cielo" aria-hidden="true"><span class="cometa">⭐</span></div>
   </header>
   <div id="estado" class="estado-guardado" aria-live="polite"></div>
 
@@ -1106,7 +972,7 @@
       <!-- Banner con la fecha de la fiesta (la oficial, o la que va ganando) -->
       <!-- Regalo con la fecha y el tema por descubrir (mientras los votos son secretos) -->
       <div id="regalo" class="regalo" hidden></div>
-      <div id="banner-fecha" role="button" tabindex="0" aria-label="Ver la foto entera"></div>
+      <div id="banner-fecha"></div>
 
       <!-- Gancho: el plan de la noche (lo que se va a hacer y los juegos) -->
       <div id="plan-noche"></div>
@@ -1315,28 +1181,6 @@
       <!-- Juego que se enseña en la tele -->
       <div class="tarjeta" id="fie-juego"></div>
     </section>
-    <!-- Pestaña CARTAS (tablón con forma de carta a los Reyes o a Papá Noel) -->
-    <section id="t-cartas" data-tab hidden>
-      <div class="carta solo-jugador">
-        <div class="carta-sello" id="carta-sello" aria-hidden="true">👑</div>
-        <div class="segmentos para-selector" role="group" aria-label="¿A quién escribes?">
-          <button data-para="reyes" aria-pressed="true">👑 Reyes</button>
-          <button data-para="noel" aria-pressed="false">🎅 Papá Noel</button>
-        </div>
-        <div class="carta-saludo" id="carta-saludo">Queridos Reyes Magos:</div>
-        <textarea id="sug-texto" maxlength="400" aria-label="Tu carta" placeholder="Este año me he portado muy bien y os pido…"></textarea>
-        <div class="carta-firma" id="carta-firma"></div>
-        <div id="sug-error" class="error-texto"></div>
-        <button id="sug-enviar" class="btn btn-rojo ancho">✉️ Echar al buzón</button>
-      </div>
-      <p class="suave" style="margin:-6px 4px 10px">Deseos, ideas para la fiesta o peticiones para la app: todas las cartas se ven en el buzón.</p>
-
-      <h2>📬 El buzón</h2>
-      <div id="sug-lista"></div>
-
-    </section>
-
-    <img src="logo.jpg" alt="" class="banner" loading="lazy">
     <p class="version" id="version"></p>
   </main>
 
@@ -1346,12 +1190,10 @@
     <button data-ir="charlas"><span class="ico">📺</span>Charlas</button>
     <button data-ir="juegos"><span class="ico">🎲</span>Juegos</button>
     <button data-ir="fiesta"><span class="ico">🥂</span>Fiesta</button>
-    <button data-ir="cartas" hidden><span class="ico">💌</span>Cartas</button><!-- Cartas oculta por ahora -->
   </nav>
 </div>
 
 <div id="aviso" role="status" hidden></div>
-<div id="nieve" aria-hidden="true"></div>
 
 <!-- Visor de presentaciones (pantalla entera). sandbox sin allow-same-origin: la presentación no puede leer la clave -->
 <div id="visor" class="visor" hidden>
@@ -1366,12 +1208,6 @@
   <div id="camp-numero" class="numero"></div>
   <div id="camp-uvas" class="uvas"></div>
   <button id="camp-cerrar" class="btn btn-borde">Cerrar</button>
-</div>
-
-<!-- Foto entera de los gatos (se abre al tocar el banner del día) -->
-<div id="foto-gatos" class="foto-entera" hidden>
-  <button id="foto-gatos-cerrar" class="visor-cerrar" aria-label="Cerrar foto">✕</button>
-  <img src="gatos-completa.jpg" alt="Dos gatos junto al árbol de Navidad" loading="lazy">
 </div>
 
 <!-- Foto del ticket de un gasto (se abre desde la lista de gastos) -->
@@ -1480,8 +1316,8 @@ const USUARIO = "paniaguadediego-bit";
 const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
-// Versión de la app: súbela en cada cambio (se ve debajo del banner de Papá Noel)
-const VERSION = "1.61";
+// Versión de la app: súbela en cada cambio (se ve al final de cada pestaña)
+const VERSION = "1.62";
 const VERSION_FECHA = "20 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
@@ -1489,7 +1325,7 @@ const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/content
 const ORGANIZADOR = "Pablo";
 
 // Lo que se ve en la cabecera
-const ANOS = "2026-2027";
+const ANOS = "2027";
 const SUBTITULO = "Familia de Adoce";
 
 // Un día queda anulado (tachado, fuera del ranking) si suma estos "No" entre todos
@@ -1767,7 +1603,6 @@ function estado(texto, borrarLuego) {
 
 // Muestra solo una pantalla
 function mostrar(id) {
-  if (id === "p-app") setTimeout(colgarBombillas, 0);
   for (const p of ["p-sin-clave", "p-clave-mala", "p-cargando", "p-nombre", "p-app"]) $(p).hidden = p !== id;
 }
 
@@ -2178,7 +2013,6 @@ function pintar() {
   pintarFechas();
   pintarComida();
   pintarCharlas();
-  pintarSugerencias();
   pintarMusica();
   pintarFiesta();
   pintarVivo();
@@ -2519,9 +2353,9 @@ function pintarGrafica(fechas) {
       <h3>📊 Así van los votos</h3>
       ${filas}
       <div class="leyenda">
-        <span><i style="background:var(--verde)"></i>Sí</span>
+        <span><i style="background:var(--bien)"></i>Sí</span>
         <span><i style="background:var(--dorado-texto)"></i>Si hace falta</span>
-        <span><i style="background:var(--rojo)"></i>No</span>
+        <span><i style="background:var(--peligro)"></i>No</span>
         <span><i style="background:#7E57C2"></i>NS/NC</span>
         <span class="suave">· número = puntos · ❌ anulado</span>
       </div>
@@ -3724,64 +3558,6 @@ async function ocultarPresentacion() {
 }
 
 /* =====================================================================
-   CARTAS (el tablón: cartas a los Reyes Magos o a Papá Noel)
-   ===================================================================== */
-const DESTINOS = {
-  reyes: { saludo: "Queridos Reyes Magos:", para: "SS. MM. los Reyes Magos de Oriente", sello: "👑", lacre: "✦", placeholder: "Este año me he portado muy bien y os pido…" },
-  noel: { saludo: "Querido Papá Noel:", para: "Papá Noel · Polo Norte", sello: "🎅", lacre: "🎄", placeholder: "Querido Papá Noel, este año me gustaría…" }
-};
-let cartaPara = "reyes";
-
-function anadirSugerencia(d, sug) { d.sugerencias.push(sug); }
-function borrarSugerencia(d, id, nombre) {
-  const antes = d.sugerencias.length;
-  d.sugerencias = d.sugerencias.filter((x) => !(x.id === id && x.nombre === nombre));
-  if (d.sugerencias.length === antes) return false;
-}
-
-function ponerDestino(para) {
-  cartaPara = DESTINOS[para] ? para : "reyes";
-  const dest = DESTINOS[cartaPara];
-  document.querySelectorAll("[data-para]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.para === cartaPara));
-  $("carta-saludo").textContent = dest.saludo;
-  $("carta-sello").textContent = dest.sello;
-  $("sug-texto").placeholder = dest.placeholder;
-}
-
-function fechaCorta(iso) {
-  const f = iso ? new Date(iso) : null;
-  return f && !isNaN(f) ? `${f.getDate()} ${MESES[f.getMonth()]}` : "";
-}
-
-function pintarSugerencias() {
-  $("carta-firma").textContent = yo ? `Con cariño, ${yo}` : "";
-  const lista = [...datos.sugerencias].reverse().map((x) => {
-    const dest = DESTINOS[x.para] || DESTINOS.reyes;
-    const cuando = fechaCorta(x.fecha);
-    return `
-      <div class="sobre">
-        <span class="sobre-sello" aria-hidden="true">${dest.sello}</span>
-        <div class="sobre-para">Para: ${dest.para}</div>
-        <p class="sobre-texto">${esc(x.texto)}</p>
-        <div class="suave">De: ${esc(x.nombre)}${cuando ? " · " + cuando : ""}</div>
-        ${x.nombre === yo ? `<button class="icono" data-sug-borrar="${esc(x.id)}" aria-label="Borrar carta">🗑️</button>` : ""}
-        <span class="lacre" aria-hidden="true">${dest.lacre}</span>
-      </div>`;
-  }).join("");
-  $("sug-lista").innerHTML = lista || `<p class="suave">El buzón está vacío. ¡Escribe la primera carta!</p>`;
-}
-
-function pulsarEnviarSugerencia() {
-  const texto = $("sug-texto").value.trim();
-  if (!texto) { $("sug-error").textContent = "Escribe tu carta antes de echarla al buzón."; return; }
-  $("sug-error").textContent = "";
-  $("sug-texto").value = "";
-  const sug = { id: nuevoId(), nombre: yo, para: cartaPara, texto, fecha: new Date().toISOString() };
-  guardar(`${yo} escribe una carta`, (d) => anadirSugerencia(d, sug));
-  aviso(cartaPara === "noel" ? "Carta enviada al Polo Norte 🎅" : "Carta enviada a Oriente 🐪✨");
-}
-
-/* =====================================================================
    MÚSICA Y VÍDEOS (YouTube)
    Lista compartida en datos.json (`videos`) y mini-reproductor flotante.
    El reproductor de YouTube (versión sin cookies) solo se carga al pulsar un vídeo.
@@ -4065,7 +3841,7 @@ function pintarFurorMovil() {
    PESTAÑAS
    ===================================================================== */
 function irA(tab) {
-  if (!$("t-" + tab) || tab === "cartas") tab = "fechas"; // Cartas está oculta
+  if (!$("t-" + tab)) tab = "fechas"; // pestaña que ya no existe (p. ej. Cartas): abre Fechas
   document.querySelectorAll("[data-tab]").forEach((s) => { s.hidden = s.id !== "t-" + tab; });
   document.querySelectorAll("nav button").forEach((b) => {
     if (b.dataset.ir === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
@@ -4171,7 +3947,6 @@ function ajustarRelectura() {
 programarRelectura();
 
 // Botón del logo (arriba a la izquierda): volver a Fechas, arriba del todo
-$("btn-inicio").addEventListener("click", () => irA("fechas"));
 
 // --- Música y vídeos ---
 $("btn-musica").addEventListener("click", abrirMusica);
@@ -4241,15 +4016,6 @@ function controlesFuror(e) {
   if (acc === "reiniciar" && confirm("¿Poner el Furor a cero (marcador incluido)?")) guardar("Furor: a cero", reiniciarFuror);
   return true;
 }
-
-// Banner del día: al tocarlo se ve la foto entera de los gatos (se cierra tocándola, con ✕ o con atrás)
-function abrirFotoGatos() {
-  $("foto-gatos").hidden = false;
-  abrirCapa("foto", () => { $("foto-gatos").hidden = true; });
-}
-$("banner-fecha").addEventListener("click", abrirFotoGatos);
-$("banner-fecha").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrirFotoGatos(); } });
-$("foto-gatos").addEventListener("click", () => cerrarCapa("foto"));
 
 // Temas: marcar/desmarcar, proponer y borrar
 function pulsarProponerTema() {
@@ -4424,22 +4190,6 @@ $("fie-presenta-info").addEventListener("click", (e) => {
 $("visor-cerrar").addEventListener("click", cerrarPresentacion);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("visor").hidden) cerrarPresentacion(); });
 
-// --- Sugerencias ---
-document.querySelector(".para-selector").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-para]");
-  if (b) ponerDestino(b.dataset.para);
-});
-ponerDestino("reyes");
-$("sug-enviar").addEventListener("click", pulsarEnviarSugerencia);
-$("sug-lista").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-sug-borrar]");
-  if (!b || !confirm("¿Borrar tu carta?")) return;
-  const id = b.dataset.sugBorrar;
-  guardar(`${yo} borra una carta`, (d) => borrarSugerencia(d, id, yo));
-});
-
-
-
 // --- Bote de la cena ---
 $("bote-guardar").addEventListener("click", pulsarGuardarGasto);
 $("bote-cancelar").addEventListener("click", limpiarFormBote);
@@ -4562,38 +4312,7 @@ async function arrancar() {
   else { mostrar("p-nombre"); pintarSelectorNombre(); }
 }
 
-/* =====================================================================
-   DECORACIÓN: bombillas de la guirnalda y nieve
-   ===================================================================== */
-const COLORES_BOMBILLAS = ["#FF5A4E", "#F2C94C", "#7BD389", "#6EC1FF", "#FFB4E6"];
-
-function colgarBombillas() {
-  const g = document.querySelector(".guirnalda");
-  if (!g) return;
-  const ancho = g.offsetWidth || window.innerWidth;
-  let html = "";
-  // Una bombilla en cada curva del cable (cada 28 px)
-  for (let i = 0, x = 14; x < ancho; i++, x += 28) {
-    const color = COLORES_BOMBILLAS[i % COLORES_BOMBILLAS.length];
-    html += `<span class="bombilla" style="left:${x}px;background:${color};color:${color};animation-delay:${(Math.random() * 2.4).toFixed(2)}s;animation-duration:${(1.8 + Math.random() * 1.4).toFixed(2)}s"></span>`;
-  }
-  g.innerHTML = html;
-}
-
-function nevar() {
-  const n = $("nieve");
-  let html = "";
-  for (let i = 0; i < 22; i++) {
-    const tam = 8 + Math.random() * 10;
-    const dur = 14 + Math.random() * 14;
-    html += `<span style="left:${(Math.random() * 100).toFixed(1)}%;font-size:${tam.toFixed(0)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:-${(Math.random() * dur).toFixed(1)}s">❄</span>`;
-  }
-  n.innerHTML = html;
-}
-
-nevar();
 $("version").textContent = `Versión ${VERSION} · ${VERSION_FECHA}`;
-window.addEventListener("resize", colgarBombillas);
 
 arrancar();
 </script>
