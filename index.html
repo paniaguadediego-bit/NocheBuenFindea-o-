@@ -218,6 +218,8 @@
   }
   .foto-entera img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 14px; box-shadow: 0 10px 40px rgba(0,0,0,.6); border: 2px solid var(--dorado); }
   .foto-entera .visor-cerrar { opacity: .85; }
+  /* Ticket de un gasto: foto a pantalla completa con botón de quitar */
+  .ticket-quitar { position: absolute; bottom: calc(14px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); }
   .banner-fecha .bf-texto { text-shadow: 0 1px 3px rgba(0,0,0,.45); }
   body.modo-tele .banner-fecha { min-height: 300px; }
   .bf-hoja {
@@ -1147,6 +1149,8 @@
           <button type="button" class="btn btn-borde btn-peque" id="bote-nadie">Nadie</button>
         </div>
         <div id="bote-entre" class="bote-entre"></div>
+        <label for="bote-ticket">📷 Foto del ticket <span class="suave">(opcional, de la galería)</span></label>
+        <input id="bote-ticket" type="file" accept="image/*" class="campo">
         <div id="bote-error" class="error-texto"></div>
         <div class="acciones">
           <button id="bote-guardar" class="btn btn-rojo">Apuntar</button>
@@ -1367,6 +1371,14 @@
   <img src="gatos-completa.jpg" alt="Dos gatos junto al árbol de Navidad" loading="lazy">
 </div>
 
+<!-- Foto del ticket de un gasto (se abre desde la lista de gastos) -->
+<div id="foto-ticket" class="foto-entera" hidden>
+  <button id="foto-ticket-cerrar" class="visor-cerrar" aria-label="Cerrar ticket">✕</button>
+  <img id="foto-ticket-img" alt="Ticket de la compra">
+  <button id="foto-ticket-quitar" class="btn btn-rojo ticket-quitar" hidden>🗑️ Quitar ticket</button>
+</div>
+<input id="bote-ticket-suelto" type="file" accept="image/*" hidden>
+
 <button id="salir-tele" class="salir-tele">✕ Salir del modo tele</button>
 
 <!-- Música y vídeos: lista compartida de YouTube -->
@@ -1466,8 +1478,8 @@ const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
 // Versión de la app: súbela en cada cambio (se ve debajo del banner de Papá Noel)
-const VERSION = "1.56";
-const VERSION_FECHA = "19 dic 2026";
+const VERSION = "1.57";
+const VERSION_FECHA = "20 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
 // Solo esta persona puede marcar la fecha oficial
@@ -1833,7 +1845,7 @@ function completar(d) {
   const centimos = (x) => Number.isInteger(x.importe) && x.importe > 0;
   d.gastos = (Array.isArray(d.gastos) ? d.gastos : []).filter((g) => esObjeto(g) && typeof g.id === "string" && typeof g.nombre === "string" && centimos(g));
   for (const g of d.gastos) {
-    texto(g, "concepto"); g.entre = (Array.isArray(g.entre) ? g.entre : []).filter((n) => typeof n === "string");
+    texto(g, "concepto"); texto(g, "ticket"); g.entre = (Array.isArray(g.entre) ? g.entre : []).filter((n) => typeof n === "string");
     // pagan: quienes pusieron el dinero (a partes iguales); en los gastos antiguos es solo `nombre`
     g.pagan = (Array.isArray(g.pagan) ? g.pagan : []).filter((n) => typeof n === "string" && n);
     if (!g.pagan.length) g.pagan = [g.nombre];
@@ -2445,6 +2457,12 @@ function borrarGasto(d, id, quien) {
   d.gastos = d.gastos.filter((x) => !(x.id === id && puedeTocar(x, quien)));
   if (d.gastos.length === antes) return false;
 }
+// Ticket de un gasto: ruta de la foto en nochebuen-datos ("" = sin ticket)
+function ponerTicket(d, id, quien, ruta) {
+  const g = d.gastos.find((x) => x.id === id);
+  if (!g || !puedeTocar(g, quien)) return false;
+  g.ticket = ruta;
+}
 function anadirPago(d, pago) { d.pagos.push(pago); }
 function borrarPago(d, id) {
   const antes = d.pagos.length;
@@ -2538,7 +2556,9 @@ function pintarComida() {
     return `<div class="item">
       <div class="item-texto"><span class="item-titulo">${esc(g.concepto)}</span> <span class="bote-importe">${euros(g.importe)}</span><br>
         <span class="suave">Pagó ${g.pagan.map(esc).join(" y ")} · ${todos ? "entre todos" : `entre ${g.entre.length}: ${g.entre.map(esc).join(", ")}`}</span></div>
+      ${g.ticket ? `<button class="icono" data-bote-ver-ticket="${esc(g.id)}" aria-label="Ver el ticket de ${esc(g.concepto)}">🧾</button>` : ""}
       ${puedoTocarGasto(g) ? `<div class="item-botones">
+        <button class="icono" data-bote-subir-ticket="${esc(g.id)}" aria-label="${g.ticket ? "Cambiar" : "Añadir"} el ticket de ${esc(g.concepto)}">📷</button>
         <button class="icono" data-bote-editar="${esc(g.id)}" aria-label="Editar ${esc(g.concepto)}">✏️</button>
         <button class="icono" data-bote-borrar="${esc(g.id)}" aria-label="Borrar ${esc(g.concepto)}">🗑️</button></div>` : ""}
     </div>`;
@@ -2608,6 +2628,7 @@ function limpiarFormBote() {
   $("bote-concepto").value = "";
   $("bote-importe").value = "";
   $("bote-error").textContent = "";
+  $("bote-ticket").value = "";
   $("bote-entre").querySelectorAll("input").forEach((i) => { i.checked = true; });
   $("bote-pagan").querySelectorAll("input").forEach((i) => { i.checked = i.value === yo; });
   $("bote-form-titulo").textContent = "➕ Apuntar un gasto";
@@ -2616,7 +2637,44 @@ function limpiarFormBote() {
   $("bote-cancelar").hidden = true;
 }
 
-function pulsarGuardarGasto() {
+// Foto del ticket: se reduce y se comprime (JPEG) para que pese poco, y se guarda en nochebuen-datos/tickets/
+const LADO_TICKET = 1400; // píxeles del lado más largo
+function comprimirFoto(archivo) {
+  return new Promise((ok, mal) => {
+    const url = URL.createObjectURL(archivo);
+    const img = new Image();
+    img.onload = () => {
+      const factor = Math.min(1, LADO_TICKET / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(img.width * factor));
+      c.height = Math.max(1, Math.round(img.height * factor));
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      ok(c.toDataURL("image/jpeg", 0.72).split(",")[1]); // solo la parte base64
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); mal(new Error("No se puede leer la foto")); };
+    img.src = url;
+  });
+}
+// Sube la foto del gasto `id`; devuelve la ruta o null si falla (y avisa)
+async function subirTicket(id, archivo, errorEl) {
+  try {
+    if (!/^image\//.test(archivo.type || "image/")) throw new Error("no es imagen");
+    const base64 = await comprimirFoto(archivo);
+    const ruta = `tickets/${id}.jpg`;
+    estado("Subiendo ticket…");
+    await escribirArchivo(ruta, { base64 }, `${yo} sube un ticket`);
+    return ruta;
+  } catch (e) {
+    estado("");
+    if (e instanceof ErrorClave) claveMala();
+    else if (errorEl) errorEl.textContent = "No se pudo subir la foto, inténtalo otra vez.";
+    else aviso("No se pudo subir la foto, inténtalo otra vez.");
+    return null;
+  }
+}
+
+async function pulsarGuardarGasto() {
   const concepto = $("bote-concepto").value.trim();
   const importe = leerImporte($("bote-importe").value);
   const entre = [...$("bote-entre").querySelectorAll("input:checked")].map((i) => i.value);
@@ -2628,14 +2686,62 @@ function pulsarGuardarGasto() {
   if (!pagan.length) return (err.textContent = "Marca quién pagó.");
   if (!pagan.includes(yo) && !soyOrganizador()) return (err.textContent = "Tú tienes que estar entre quienes pagaron.");
   const nombre = pagan.includes(yo) ? yo : pagan[0];
+  const id = editandoGasto || nuevoId();
+  const archivo = $("bote-ticket").files[0];
+  let ticket = "";
+  if (archivo) {
+    $("bote-guardar").disabled = true;
+    ticket = await subirTicket(id, archivo, err);
+    $("bote-guardar").disabled = false;
+    if (ticket === null) return; // falló la foto: el formulario se queda como estaba
+  }
   if (editandoGasto) {
-    const id = editandoGasto;
-    guardar(`${yo} cambia un gasto: ${concepto}`, (d) => editarGasto(d, id, yo, { pagan, concepto, importe, entre }));
+    guardar(`${yo} cambia un gasto: ${concepto}`, (d) => editarGasto(d, id, yo, { pagan, concepto, importe, entre, ...(ticket ? { ticket } : {}) }));
   } else {
-    const nuevo = { id: nuevoId(), nombre, pagan, concepto, importe, entre, fecha: new Date().toISOString() };
+    const nuevo = { id, nombre, pagan, concepto, importe, entre, ticket, fecha: new Date().toISOString() };
     guardar(`${pagan.join(" y ")} pagó ${concepto}`, (d) => anadirGasto(d, nuevo));
   }
   limpiarFormBote();
+}
+
+// Ver el ticket de un gasto (a pantalla completa; se cierra tocando, con ✕ o con atrás)
+let ticketAbierto = null; // id del gasto cuyo ticket se está viendo
+async function verTicket(id) {
+  const g = datos.gastos.find((x) => x.id === id);
+  if (!g || !g.ticket) return;
+  estado("Cargando ticket…");
+  try {
+    const a = await leerArchivo(g.ticket);
+    estado("");
+    if (!a) { aviso("No encuentro la foto del ticket."); return; }
+    ticketAbierto = id;
+    $("foto-ticket-img").src = "data:image/jpeg;base64," + a.base64;
+    $("foto-ticket-quitar").hidden = !puedoTocarGasto(g);
+    $("foto-ticket").hidden = false;
+    abrirCapa("ticket", () => { $("foto-ticket").hidden = true; $("foto-ticket-img").removeAttribute("src"); ticketAbierto = null; });
+  } catch (e) {
+    estado("");
+    if (e instanceof ErrorClave) claveMala(); else aviso("No se pudo cargar el ticket.");
+  }
+}
+async function quitarTicket() {
+  const id = ticketAbierto;
+  const g = datos.gastos.find((x) => x.id === id);
+  if (!g || !g.ticket || !confirm("¿Quitar el ticket de este gasto?")) return;
+  const ruta = g.ticket;
+  cerrarCapa("ticket");
+  await guardar(`${yo} quita un ticket`, (d) => ponerTicket(d, id, yo, ""));
+  try { await borrarArchivo(ruta, `${yo} borra un ticket`); } catch (e) {}
+}
+// Añadir o cambiar el ticket de un gasto ya apuntado (📷 en la lista)
+let ticketPara = null;
+async function subirTicketSuelto(archivo) {
+  const id = ticketPara;
+  ticketPara = null;
+  if (!id || !archivo) return;
+  const ruta = await subirTicket(id, archivo, null);
+  if (ruta === null) return;
+  guardar(`${yo} añade un ticket`, (d) => ponerTicket(d, id, yo, ruta));
 }
 
 /* =====================================================================
@@ -4197,7 +4303,14 @@ $("bote-guardar").addEventListener("click", pulsarGuardarGasto);
 $("bote-cancelar").addEventListener("click", limpiarFormBote);
 $("bote-todos").addEventListener("click", () => $("bote-entre").querySelectorAll("input").forEach((i) => { i.checked = true; }));
 $("bote-nadie").addEventListener("click", () => $("bote-entre").querySelectorAll("input").forEach((i) => { i.checked = false; }));
+$("foto-ticket").addEventListener("click", (e) => { if (!e.target.closest("#foto-ticket-quitar")) cerrarCapa("ticket"); });
+$("foto-ticket-quitar").addEventListener("click", quitarTicket);
+$("bote-ticket-suelto").addEventListener("change", (e) => { const f = e.target.files[0]; e.target.value = ""; subirTicketSuelto(f); });
 $("bote-lista").addEventListener("click", (e) => {
+  const vt = e.target.closest("[data-bote-ver-ticket]");
+  if (vt) { verTicket(vt.dataset.boteVerTicket); return; }
+  const st = e.target.closest("[data-bote-subir-ticket]");
+  if (st) { ticketPara = st.dataset.boteSubirTicket; $("bote-ticket-suelto").click(); return; }
   const ed = e.target.closest("[data-bote-editar]");
   if (ed) {
     const g = datos.gastos.find((x) => x.id === ed.dataset.boteEditar);
@@ -4220,6 +4333,7 @@ $("bote-lista").addEventListener("click", (e) => {
     if (!g || !confirm(`¿Borrar "${g.concepto}" (${euros(g.importe)})?`)) return;
     if (editandoGasto === g.id) limpiarFormBote();
     guardar(`${yo} borra el gasto ${g.concepto}`, (d) => borrarGasto(d, g.id, yo));
+    if (g.ticket) borrarArchivo(g.ticket, `${yo} borra un ticket`).catch(() => {});
     return;
   }
   const he = e.target.closest("[data-bote-hecho]");
