@@ -901,11 +901,11 @@
         <div class="leyenda-bolas">
           <div><span class="punto si">Sí</span><b>+2</b></div>
           <div><span class="punto quizas">🤷</span><b>+1</b><small>Si hace falta</small></div>
-          <div><span class="punto no">No</span><b class="anula">✕</b><small>Anula</small></div>
+          <div><span class="punto no">No</span><b>0</b><small>No puede</small></div>
           <div><span class="punto nsnc">?</span><b>0</b><small>NS/NC</small></div>
           <div><span class="punto falta">·</span><b>—</b><small>Falta</small></div>
         </div>
-        <p class="leyenda-nota">❌ Un solo "No" anula el día · 👑 gana el que más suma</p>
+        <p class="leyenda-nota">👑 gana el que más suma · un "No" no suma, pero no tacha el día</p>
       </div>
       <div id="fechas-grafica"></div>
 
@@ -1100,7 +1100,7 @@ const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
 // Versión de la app: súbela en cada cambio (se ve al final de cada pestaña)
-const VERSION = "1.67";
+const VERSION = "1.68";
 const VERSION_FECHA = "20 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
@@ -1111,8 +1111,9 @@ const ORGANIZADOR = "Pablo";
 const ANOS = "2027";
 const SUBTITULO = "Familia de Adoce";
 
-// Un día queda anulado (tachado, fuera del ranking) si suma estos "No" entre todos
-const NOS_PARA_ANULAR = 1; // un solo "No" anula el día
+// Desde la v1.68 un "No" ya no anula el día (no se tacha ni sale del ranking): solo vale 0 puntos.
+// Si algún día se quiere volver a anular, pon aquí cuántos "No" hacen falta (por ejemplo 1).
+const NOS_PARA_ANULAR = Infinity;
 function tipoVoto(v) { return v === "veto" ? "no" : v; }
 // Mi voto (o el de otro) en una fecha, ya con el veto convertido en No
 function votoDe(fechaId, nombre) { return tipoVoto((datos.votos[fechaId] || {})[nombre]); }
@@ -2135,7 +2136,7 @@ function pintarGrafica(fechas) {
         <span><i style="background:var(--dorado-texto)"></i>Si hace falta</span>
         <span><i style="background:var(--peligro)"></i>No</span>
         <span><i style="background:#7E57C2"></i>NS/NC</span>
-        <span class="suave">· número = puntos · ❌ anulado</span>
+        <span class="suave">· número = puntos</span>
       </div>
     </div>`;
   graficaAnimada = true;
