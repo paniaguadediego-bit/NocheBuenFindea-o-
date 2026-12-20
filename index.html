@@ -391,19 +391,7 @@
   .cal-cab h3 { margin: 0; text-transform: capitalize; }
   .cal-flecha { min-width: 40px; min-height: 36px; border-radius: 10px; border: 2px solid var(--borde); background: #fff; color: var(--verde); font-size: 20px; font-weight: 700; }
   .cal-rejilla { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; position: relative; }
-  /* Sello de broma sobre lunes-jueves: "AQUÍ NO SE VOTA, EDU" */
-  .sello-edu { /* flota encima de las 4 primeras columnas, sin ocupar huecos de la rejilla */
-    position: absolute; z-index: 2; pointer-events: none; top: 24px; bottom: 0; left: 0;
-    width: calc((100% - 18px) * 4 / 7 + 9px);
-    display: flex; align-items: center; justify-content: center; overflow: hidden;
-  }
   .cal-dia.laborable { background: #F4ECE0 !important; color: #B9A88C; box-shadow: none; cursor: default; }
-  .sello-edu span {
-    white-space: nowrap; /* el giro y el tamaño los pone ajustarSello() */
-    font: 400 clamp(30px, 10vw, 46px)/1 var(--logo); letter-spacing: .06em; color: rgba(179,38,30,.4);
-    border: 4px solid rgba(179,38,30,.32); border-radius: 10px; padding: 6px 14px;
-    text-shadow: 0 0 1px rgba(255,255,255,.6);
-  }
   .cal-dia-semana { text-align: center; font-size: 13px; font-weight: 700; color: #5A4A3E; padding: 2px 0; }
   .cal-dia {
     min-height: 38px; border-radius: 8px; border: 2px solid transparent; background: #fff;
@@ -1493,7 +1481,7 @@ const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
 // Versión de la app: súbela en cada cambio (se ve debajo del banner de Papá Noel)
-const VERSION = "1.60";
+const VERSION = "1.61";
 const VERSION_FECHA = "20 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
@@ -1532,23 +1520,6 @@ function hayVotosQuePasar(d) {
 // Cambio: los votos de Ammar pasan a Edu (si Edu ya votó ese día, se respeta su voto)
 // Limpieza de una sola vez: quitar los votos de Edu de lunes a jueves (solo vale para viernes-domingo).
 // Queda apuntada en ajustes.limpiezaEdu para no repetirla nunca más.
-// Ajusta el sello de Edu al hueco de lunes a jueves: lo inclina en la diagonal y elige el tamaño de letra
-function ajustarSello() {
-  const caja = document.querySelector(".sello-edu");
-  const texto = caja && caja.querySelector("span");
-  if (!caja || !texto || !caja.offsetWidth) return;
-  const w = caja.offsetWidth, h = caja.offsetHeight;
-  const angulo = Math.atan2(h, w);                    // la diagonal del hueco
-  const largo = Math.hypot(w, h) * 0.82;              // lo que puede medir el sello
-  texto.style.transform = "none";
-  texto.style.fontSize = "40px";
-  const escala = largo / texto.offsetWidth;
-  texto.style.fontSize = Math.max(14, Math.min(60, 40 * escala)) + "px";
-  texto.style.transform = `rotate(${-angulo}rad)`;
-}
-window.addEventListener("resize", ajustarSello);
-
-// De lunes a viernes no se vota (solo sábados y domingos)
 function esEntreSemana(id) {
   const [a, m, dia] = id.split("-").map(Number);
   const semana = new Date(a, m - 1, dia).getDay();
@@ -2606,11 +2577,7 @@ function pintarCalendario(fechas, ini, secreto) {
               ${f ? `<span class="cal-puntos">${puntosHtml(f.r, ini, secreto ? null : f.id)}</span>` : ""}
             </button>`;
   }
-  // Broma para Edu: sello encima de los días laborables (lunes a jueves) de todas las semanas.
-  // Es solo un dibujo: no impide tocar los días.
-  html += `<div class="sello-edu" aria-hidden="true"><span>AQUÍ NO SE VOTA, EDU</span></div>`;
   $("cal-rejilla").innerHTML = html;
-  ajustarSello();
 }
 
 /* =====================================================================
