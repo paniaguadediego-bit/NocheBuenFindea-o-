@@ -240,7 +240,6 @@
   .tema-fila .icono { flex: none; margin-top: 6px; }
   .tema-op.gana { border-color: var(--dorado); box-shadow: 0 0 0 2px rgba(201,162,39,.45); }
   .banner-fecha .bf-texto { text-shadow: 0 1px 3px rgba(0,0,0,.45); }
-  body.modo-tele .banner-fecha { min-height: 300px; }
   .bf-hoja {
     flex: none; width: 58px; border-radius: 10px; overflow: hidden; background: #FFFDF7; text-align: center;
     box-shadow: 0 3px 6px rgba(0,0,0,.3); color: var(--texto);
@@ -519,53 +518,12 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
-
-  /* ===== Pestaña FIESTA (para la tele) ===== */
-  .presenta { text-align: center; }
-  .presenta .turno { font-size: 13px; font-weight: 700; color: var(--rojo); text-transform: uppercase; letter-spacing: .06em; }
-  .presenta .quien { font-family: var(--titulos); font-size: 30px; color: var(--verde); line-height: 1.1; margin: 2px 0; }
-  .presenta .tema { font-size: 17px; font-weight: 600; }
-  .crono {
-    font-family: var(--titulos); font-size: 64px; line-height: 1; color: var(--verde); text-align: center;
-    margin: 8px 0; font-variant-numeric: tabular-nums;
-  }
-  .crono.ultimos { color: var(--peligro); animation: latido 1s ease-in-out infinite; }
-  .crono.fin { color: var(--peligro); }
   .tiempo-fuera { animation: alarma .5s ease-in-out 6; }
   .controles { display: grid; grid-template-columns: 48px 1fr 48px 1fr; gap: 6px; }
   .controles .btn { padding: 6px 4px; font-size: 14px; white-space: nowrap; }
-  .orden-lista { margin: 0; padding-left: 26px; }
-  .orden-lista li { padding: 3px 0; }
-  .orden-lista li.actual { font-weight: 700; color: var(--rojo); }
-  .orden-lista li.hecha { color: #8A7A6E; text-decoration: line-through; }
   @keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
   @keyframes alarma { 0%, 100% { background: var(--tarjeta); } 50% { background: #F8C9C4; } }
-
-  /* Modo tele: solo la pestaña Fiesta, a lo grande */
-  body.modo-tele header, body.modo-tele nav, body.modo-tele .banner,
-  body.modo-tele .estado-guardado, body.modo-tele .solo-movil { display: none !important; }
-  body.modo-tele main { max-width: 1100px; padding-top: calc(16px + env(safe-area-inset-top)); padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
-  body.modo-tele #t-fiesta { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; align-items: start; }
-  body.modo-tele #t-fiesta > .tarjeta { margin: 0; }
-  body.modo-tele #fie-barra { grid-column: 1 / -1; }
-  body.modo-tele .presenta .quien { font-size: clamp(40px, 7vw, 90px); }
-  body.modo-tele .presenta .tema { font-size: clamp(20px, 3vw, 36px); }
-  body.modo-tele .crono { font-size: clamp(90px, 16vw, 220px); }
-  body.modo-tele .orden-lista { font-size: clamp(16px, 1.8vw, 24px); }
-  @media (max-width: 700px) { body.modo-tele #t-fiesta { grid-template-columns: 1fr; } }
-
-  /* Campanadas: pantalla entera */
-  .campanadas {
-    position: fixed; inset: 0; z-index: 50; background: var(--verde); color: var(--dorado-texto);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-    overflow: hidden;
-  }
-  .campanadas .titulo-camp { font-family: var(--titulos); font-size: clamp(22px, 4vw, 44px); color: var(--crema); }
-  .campanadas .numero { font-family: var(--titulos); font-size: clamp(120px, 30vw, 360px); line-height: 1; }
-  .campanadas .uvas { font-size: clamp(28px, 5vw, 56px); letter-spacing: 2px; min-height: 1.2em; }
-  .campanadas .feliz { font-family: var(--titulos); font-size: clamp(48px, 12vw, 160px); color: var(--dorado-texto); animation: aparecer .6s ease-out; }
-  .campanadas .btn { margin-top: 16px; position: relative; z-index: 2; }
+  @media (max-width: 700px) { }
   .destello { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
   .destello.on { animation: destello .7s ease-out; }
   @keyframes destello { 0% { opacity: .9; } 100% { opacity: 0; } }
@@ -605,38 +563,20 @@
   .ganador { font-family: var(--titulos); font-size: 22px; color: var(--verde); animation: aparecer .6s ease-out; }
   .redoble { animation: latido .4s ease-in-out infinite; display: inline-block; }
 
-  /* Juegos en la tele */
-  body.modo-tele #fie-juego .caja-ronda .cita { font-size: clamp(28px, 5vw, 64px); }
-  body.modo-tele #fie-juego .caja-ronda .cita.larga { font-size: clamp(22px, 3vw, 40px); }
-  body.modo-tele #fie-juego .caja-ronda .pregunta { font-size: clamp(18px, 2.6vw, 32px); }
-  body.modo-tele #fie-juego .opcion { font-size: clamp(16px, 2.4vw, 30px); min-height: 70px; }
-  body.modo-tele #fie-juego .cuenta { font-size: clamp(40px, 8vw, 110px); }
-  body.modo-tele #fie-juego .ganador { font-size: clamp(30px, 5vw, 70px); }
-  body.modo-tele #fie-juego, body.modo-tele #fie-juego .marcador { font-size: clamp(15px, 1.8vw, 24px); }
-  body.modo-tele #t-fiesta.vista-juego { grid-template-columns: 1fr; }
-  #t-fiesta.vista-juego #fie-presenta, #t-fiesta.vista-juego #fie-orden-tarjeta { display: none; }
-  #t-fiesta:not(.vista-juego) #fie-juego { display: none; }
-
   /* La tele no vota */
   body.es-tele .votos, body.es-tele .solo-jugador { display: none !important; }
-
-  /* Visor de presentaciones */
-  .visor { position: fixed; inset: 0; z-index: 60; background: #000; }
-  .visor iframe { width: 100%; height: 100%; border: 0; background: #fff; }
   .visor-cerrar {
     position: absolute; top: calc(8px + env(safe-area-inset-top)); right: calc(8px + env(safe-area-inset-right)); z-index: 2;
     width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(0,0,0,.45); color: #fff; font-size: 18px; opacity: .5;
   }
   .visor-cerrar:hover, .visor-cerrar:focus { opacity: 1; }
 
-  body.modo-tele #fie-juego { grid-column: 1 / -1; }
-
   /* ===== Pestañas inferiores verdes, activa en dorado ===== */
   nav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
     background: var(--verde);
     border-top: 4px dotted var(--dorado);
-    display: grid; grid-template-columns: repeat(5, 1fr); /* 5 pestañas */
+    display: grid; grid-template-columns: repeat(4, 1fr); /* 4 pestañas */
     padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
   nav button {
@@ -764,8 +704,6 @@
   @keyframes brillo { 0%, 80% { left: -40%; } 100% { left: 130%; } }
   .campana { display: inline-block; transform-origin: 50% 10%; animation: campaneo 2.2s ease-in-out infinite; }
   @keyframes campaneo { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(16deg); } 80% { transform: rotate(-14deg); } 90% { transform: rotate(8deg); } }
-  body.modo-tele .hero { min-height: 80px; }
-  body.modo-tele .hero b { font-size: 22px; }
 
   /* Barra inferior: la pestaña activa lleva el icono en un círculo dorado liso */
   nav {
@@ -785,18 +723,6 @@
     box-shadow: 0 3px 8px rgba(0,0,0,.35);
   }
 
-  /* Campanadas: cielo de noche con estrellas */
-  .campanadas {
-    background:
-      radial-gradient(1.5px 1.5px at 20% 30%, #FFE9A8 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 70% 20%, #FFE9A8 50%, transparent 51%),
-      radial-gradient(1px 1px at 40% 70%, #fff 50%, transparent 51%),
-      radial-gradient(1px 1px at 85% 60%, #fff 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 10% 85%, #FFE9A8 50%, transparent 51%),
-      radial-gradient(120% 90% at 50% 0%, #33437F 0%, #1F2A55 60%, #0E2419 100%);
-  }
-  .campanadas .numero { text-shadow: 0 6px 0 rgba(0,0,0,.25), 0 0 40px rgba(242,201,76,.35); }
-
 
   /* =====================================================================
      LETRA, ICONO DEL CALENDARIO, MODO TELE EN MÓVIL Y ADVIENTO
@@ -815,24 +741,7 @@
   }
   .ico-cal b { background: var(--rojo); color: #fff; font: 700 7px/8px var(--cuerpo); letter-spacing: .04em; }
   .ico-cal span { font-size: 13px; font-weight: 800; line-height: 15px; }
-
-  /* Modo tele: que nada se salga por los lados y botón de salir siempre visible */
-  #t-fiesta > * { min-width: 0; }
-  body.modo-tele #t-fiesta { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
-  .salir-tele {
-    position: fixed; z-index: 55; top: calc(10px + env(safe-area-inset-top)); right: calc(10px + env(safe-area-inset-right));
-    min-height: 36px; padding: 4px 12px; border-radius: 999px; border: 1.5px solid var(--dorado);
-    background: rgba(31,77,58,.92); color: var(--dorado-texto); font-weight: 700; font-size: 14px; box-shadow: 0 3px 10px rgba(0,0,0,.3);
-  }
-  body:not(.modo-tele) .salir-tele { display: none; }
   @media (max-width: 700px) {
-    body.modo-tele #t-fiesta, body.modo-tele #t-fiesta.vista-juego { grid-template-columns: minmax(0, 1fr); }
-    body.modo-tele main { padding-top: calc(54px + env(safe-area-inset-top)); }
-    body.modo-tele .presenta .quien { font-size: 36px; }
-    body.modo-tele .presenta .tema { font-size: 18px; }
-    body.modo-tele .crono { font-size: 88px; }
-    body.modo-tele #fie-tele { display: none; } /* ya está el botón flotante de salir */
-    body.modo-tele .heroes { grid-template-columns: 1fr; }
   }
 
   /* =====================================================================
@@ -863,7 +772,6 @@
   .reproductor-barra { display: flex; align-items: center; gap: 4px; padding: 3px 4px 3px 8px; background: var(--verde); color: var(--dorado-texto); }
   .reproductor-barra span { flex: 1; min-width: 0; font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .reproductor-barra button { flex: none; width: 30px; height: 28px; border-radius: 8px; border: 0; background: rgba(255,255,255,.12); color: var(--crema); font-size: 14px; padding: 0; }
-  body.modo-tele .reproductor { bottom: calc(12px + env(safe-area-inset-bottom)); }
   /* ===== FUROR ===== */
   .furor-titulo { justify-content: center; text-align: center; font-family: var(--logo); font-weight: 400; color: var(--rojo); letter-spacing: .06em; }
   .furor-titulo::after { display: none !important; }
@@ -892,10 +800,6 @@
   .furor-secreto .pregunta { color: var(--dorado-texto); }
   .furor-secreto .furor-grande { color: #fff; }
   .furor-secreto .suave { color: #E9DFC6; }
-  body.modo-tele .furor-puntos { font-size: clamp(60px, 10vw, 140px); }
-  body.modo-tele .furor-nombre { font-size: clamp(18px, 2.4vw, 30px); }
-  body.modo-tele .furor-grande { font-size: clamp(40px, 7vw, 100px); }
-  body.modo-tele .furor-letra { font-size: clamp(28px, 4.5vw, 60px); }
 
 </style>
 </head>
@@ -1069,20 +973,6 @@
           <button id="cha-cancelar" class="btn btn-borde" hidden>Cancelar</button>
         </div>
       </details>
-      <details class="tarjeta plegable" id="cha-pres" hidden>
-        <summary>📎 Mi presentación</summary>
-        <div id="cha-pres-estado" class="suave"></div>
-        <label for="cha-pres-archivo">Elige el archivo presentacion.html</label>
-        <input id="cha-pres-archivo" class="campo" type="file" accept=".html,.htm,text/html">
-        <label for="cha-pres-codigo">…o pega aquí el código que te dio la IA</label>
-        <textarea id="cha-pres-codigo" class="campo campo-texto" placeholder="<!DOCTYPE html>…"></textarea>
-        <div id="cha-pres-error" class="error-texto"></div>
-        <div class="acciones">
-          <button id="cha-pres-subir" class="btn btn-rojo">⬆️ Subir</button>
-          <button id="cha-pres-ver" class="btn btn-borde" hidden>👀 Ver</button>
-          <button id="cha-pres-quitar" class="btn btn-borde" hidden>🗑️ Quitar</button>
-        </div>
-      </details>
       <div id="charlas-lista"></div>
     </section>
 
@@ -1090,97 +980,15 @@
     <section id="t-juegos" data-tab hidden>
       <!-- Juegos en vivo: cada uno participa desde su móvil -->
       <div id="jue-vivo">
-        <p class="suave solo-tele-aviso" id="vivo-tele-aviso" hidden>📺 Este es el PC de la tele: los juegos se enseñan y se controlan desde la pestaña 🥂 Fiesta.</p>
-
         <details class="tarjeta plegable furor-tarjeta" id="jue-furor">
           <summary>🎶 Furor · chicos contra chicas</summary>
           <div id="furor-juego"></div>
           <div id="furor-mios"></div>
         </details>
 
-        <details class="tarjeta plegable" id="jue-quien">
-          <summary>🗣️ Preguntas y respuestas de Familia de Adoce</summary>
-          <p class="suave" style="margin:0">Contesta las preguntas. En la fiesta saldrán tus respuestas en la tele y el resto tendrá que adivinar de quién son.</p>
-          <div id="quien-ronda"></div>
-          <div id="quien-preguntas"></div>
-          <details class="plegable solo-jugador" id="quien-form">
-            <summary>➕ Proponer pregunta</summary>
-            <div class="resp-fila">
-              <textarea id="quien-nueva" class="campo campo-texto" maxlength="250" placeholder="Ej.: ¿Cuál fue tu peor regalo?"></textarea>
-              <button id="quien-anadir" class="btn btn-rojo">Añadir</button>
-            </div>
-          </details>
-        </details>
-
-        <details class="tarjeta plegable" id="jue-premios">
-          <summary>🏆 Premios Adoce</summary>
-          <p class="suave" style="margin:0">Vota a quién se lleva cada premio. Los ganadores se revelan en la tele.</p>
-          <div id="premios-lista"></div>
-          <details class="plegable solo-jugador" id="premios-form">
-            <summary>➕ Proponer categoría</summary>
-            <div class="resp-fila">
-              <input id="premio-nuevo" class="campo" maxlength="60" placeholder="Ej.: El más tardón">
-              <button id="premio-anadir" class="btn btn-rojo">Añadir</button>
-            </div>
-          </details>
-        </details>
-
-        <details class="tarjeta plegable" id="jue-predic">
-          <summary>🔮 Predicciones 2027</summary>
-          <p class="suave" style="margin:0">Escribe lo que crees que pasará este año. Quedan guardadas en secreto hasta la próxima NocheBuenFindeaño.</p>
-          <div id="predic-lista"></div>
-          <div class="solo-jugador">
-            <textarea id="predic-texto" class="campo campo-texto" maxlength="200" placeholder="Ej.: Ammar llegará puntual a algo"></textarea>
-            <button id="predic-anadir" class="btn btn-rojo ancho" style="margin-top:4px">Guardar predicción</button>
-          </div>
-        </details>
       </div>
     </section>
 
-    <!-- Pestaña FIESTA (para la tele) -->
-    <section id="t-fiesta" data-tab hidden>
-      <div class="tarjeta" id="fie-barra">
-        <div class="heroes">
-          <button id="fie-tele" class="hero hero-verde">
-            <span class="hero-ico">📺</span>
-            <span><b id="fie-tele-titulo">Modo tele</b><small id="fie-tele-sub">Pantalla completa</small></span>
-          </button>
-          <button id="fie-campanadas" class="hero hero-rojo hero-marquesina">
-            <span class="hero-ico"><span class="campana">🔔</span></span>
-            <span><b>Campanadas</b><small>12 toques y ¡Feliz 2027!</small></span>
-          </button>
-        </div>
-        <div class="vistas" role="group" aria-label="Qué enseñar en la tele">
-          <button data-vista="charlas" aria-pressed="true">📺 Charlas</button>
-          <button data-vista="quien" aria-pressed="false">🗣️ Preguntas</button>
-          <button data-vista="premios" aria-pressed="false">🏆 Premios</button>
-          <button data-vista="predic" aria-pressed="false">🔮 Predicciones</button>
-          <button data-vista="furor" aria-pressed="false">🎶 Furor</button>
-        </div>
-      </div>
-
-      <div class="tarjeta presenta" id="fie-presenta">
-        <div id="fie-presenta-info"></div>
-        <div id="fie-crono" class="crono">3:00</div>
-        <div class="controles">
-          <button id="fie-anterior" class="btn btn-borde" aria-label="Anterior">⏮</button>
-          <button id="fie-play" class="btn btn-verde">▶ Empezar</button>
-          <button id="fie-reiniciar" class="btn btn-borde" aria-label="Reiniciar">↺</button>
-          <button id="fie-siguiente" class="btn btn-rojo">Siguiente ⏭</button>
-        </div>
-      </div>
-
-      <div class="tarjeta" id="fie-orden-tarjeta">
-        <h3>🎲 Orden de las charlas</h3>
-        <div id="fie-orden"></div>
-        <div class="acciones solo-movil">
-          <button id="fie-sortear" class="btn btn-borde btn-peque" hidden>🎲 Sortear orden</button>
-        </div>
-      </div>
-
-      <!-- Juego que se enseña en la tele -->
-      <div class="tarjeta" id="fie-juego"></div>
-    </section>
     <p class="version" id="version"></p>
   </main>
 
@@ -1189,26 +997,10 @@
     <button data-ir="comida"><span class="ico">🍗</span>Comida</button>
     <button data-ir="charlas"><span class="ico">📺</span>Charlas</button>
     <button data-ir="juegos"><span class="ico">🎲</span>Juegos</button>
-    <button data-ir="fiesta"><span class="ico">🥂</span>Fiesta</button>
   </nav>
 </div>
 
 <div id="aviso" role="status" hidden></div>
-
-<!-- Visor de presentaciones (pantalla entera). sandbox sin allow-same-origin: la presentación no puede leer la clave -->
-<div id="visor" class="visor" hidden>
-  <button id="visor-cerrar" class="visor-cerrar" aria-label="Cerrar presentación">✕</button>
-  <iframe id="visor-marco" title="Presentación" sandbox="allow-scripts"></iframe>
-</div>
-
-<!-- Campanadas (pantalla entera) -->
-<div id="campanadas" class="campanadas" hidden>
-  <div id="camp-destello" class="destello"></div>
-  <div id="camp-titulo" class="titulo-camp">🔔 Preparad las uvas…</div>
-  <div id="camp-numero" class="numero"></div>
-  <div id="camp-uvas" class="uvas"></div>
-  <button id="camp-cerrar" class="btn btn-borde">Cerrar</button>
-</div>
 
 <!-- Foto del ticket de un gasto (se abre desde la lista de gastos) -->
 <div id="foto-ticket" class="foto-entera" hidden>
@@ -1218,13 +1010,11 @@
 </div>
 <input id="bote-ticket-suelto" type="file" accept="image/*" hidden>
 
-<button id="salir-tele" class="salir-tele">✕ Salir del modo tele</button>
-
 <!-- Música y vídeos: lista compartida de YouTube -->
 <div id="modal-musica" class="modal-fondo" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="musica-titulo">
     <h2 id="musica-titulo">📻 Música y vídeos</h2>
-    <p class="suave" style="margin:0 0 6px">Los especiales de Manolo Vieira, villancicos… Pega un enlace de YouTube y lo verá todo el grupo. Sigue sonando aunque cambies de pestaña.</p>
+    <p class="suave" style="margin:0 0 6px">Los especiales de Manolo Vieira, tus canciones favoritas… Pega un enlace de YouTube y lo verá todo el grupo. Sigue sonando aunque cambies de pestaña.</p>
     <div class="resp-fila">
       <input id="video-enlace" class="campo" type="url" inputmode="url" placeholder="https://youtu.be/…" aria-label="Enlace de YouTube">
       <button id="video-anadir" class="btn btn-rojo">Añadir</button>
@@ -1269,9 +1059,9 @@
     <ol>
       <li><b>Copia</b> el prompt con el botón "Copiar prompt" y pégalo en tu IA (ChatGPT, Claude, Gemini…).</li>
       <li><b>Contesta</b> a sus 4 preguntas: tema, por qué te gusta, una anécdota y nivel de humor. Con 2-3 frases basta.</li>
-      <li><b>Copia</b> el código que te dé y pégalo en la pestaña Charlas → <b>📎 Mi presentación</b> (o guárdalo como <code>presentacion.html</code> y súbelo). Con <b>👀 Ver</b> la pruebas.</li>
-      <li><b>Revisa</b> los datos. Si algo suena raro, pide a la IA que lo corrija. Si prefieres PowerPoint o Google Slides, pídeselo al final.</li>
-      <li><b>Apúntate</b> en la pestaña Charlas con tu tema (antes de subir la presentación).</li>
+      <li><b>Revisa</b> el guion que te dé. Si algo suena raro, pide a la IA que lo corrija. Si quieres diapositivas, pídeselas al final (PowerPoint, Google Slides o una página web).</li>
+      <li><b>Apúntate</b> en la pestaña Charlas con tu tema para salir en el programa.</li>
+      <li><b>Ensáyalo</b> una vez en voz alta con el reloj: tienen que salir 3 minutos justos.</li>
     </ol>
     <p>Cada charla dura 3 minutos. Vale todo: videojuegos, cocina, plantas, motor, fotografía, juegos de mesa, café… 🥂</p>
     <button id="guia-cerrar" class="btn btn-rojo ancho">Cerrar</button>
@@ -1280,7 +1070,7 @@
 
 <!-- Texto del prompt para las charlas (contenido de prompt.md). Si cambias prompt.md, pégalo aquí también. -->
 <script type="text/plain" id="texto-prompt">
-Vas a ayudarme a preparar una mini presentación para una cena de amigos (NochebuenFindeaño: celebramos Navidad y Fin de Año por adelantado). Cada persona presenta durante 3 minutos su hobby o el tema que más le apasiona, sea serio, friki o absurdo. El tono es DIVERTIDO Y DESENFADADO. Nadie busca perfección, buscamos pasarlo bien y descubrir qué mueve a cada uno.
+Vas a ayudarme a preparar una mini charla para una fiesta de amigos (NocheBuenFindeaño: una fiesta con cena, juegos y mini charlas, con un tema que votamos entre todos). Cada persona habla durante 3 minutos de su hobby o del tema que más le apasiona, sea serio, friki o absurdo. El tono es DIVERTIDO Y DESENFADADO. Nadie busca perfección, buscamos pasarlo bien y descubrir qué mueve a cada uno.
 
 PASO 1 – ANTES DE CREAR NADA, hazme estas preguntas (todas juntas, y espera mi respuesta):
 1. ¿Cuál es tu tema? (hobby, obsesión, afición rara, viaje, lo que sea)
@@ -1289,23 +1079,13 @@ PASO 1 – ANTES DE CREAR NADA, hazme estas preguntas (todas juntas, y espera mi
 4. ¿Cuál es tu nivel de humor: suave, normal o sin freno?
 Si algo no me lo sé responder, propón tú opciones.
 
-PASO 2 – CREA LA PRESENTACIÓN con estas reglas:
-- Entre 6 y 10 diapositivas, pensadas para 3 minutos.
-- Estructura sugerida: portada con título gracioso → ¿qué es? → ¿por qué me engancha? → datos curiosos o sorprendentes → anécdota personal → mito vs. realidad → ¿cómo te metes tú en esto? → cierre con una pregunta o reto para el grupo.
-- Máximo 25 palabras por diapositiva. Letra grande, pensada para verse desde lejos en una tele.
-- Humor ligero y cercano, con guiños navideños sutiles.
+PASO 2 – CREA EL GUION con estas reglas:
+- Una charla de 3 minutos (unas 400 palabras si la voy a leer en voz alta), dividida en bloques cortos.
+- Estructura sugerida: arranque con un gancho gracioso → ¿qué es? → ¿por qué me engancha? → datos curiosos o sorprendentes → anécdota personal → mito vs. realidad → ¿cómo te metes tú en esto? → cierre con una pregunta o reto para el grupo.
+- Humor ligero y cercano, con frases cortas que se digan bien en voz alta.
 - No inventes datos. Si dudas de una cifra, márcala con "(aprox.)" o evítala. Al final, avísame de qué datos conviene que verifique.
-- No uses imágenes de internet. Usa emojis, formas y colores CSS para decorar.
 
-FORMATO DE SALIDA:
-Entrégame UN SOLO archivo HTML completo, autocontenido (sin librerías externas), listo para abrir en el navegador:
-- Diapositivas en 16:9, a pantalla completa.
-- Navegación con flechas del teclado, clic y deslizar en móvil.
-- Diseño moderno, con buen contraste, una paleta coherente con mi tema y fuentes del sistema.
-- Indicador discreto de progreso (ej. 3/8).
-Muéstramelo dentro de un bloque de código para copiarlo y guardarlo como "presentacion.html".
-
-PASO 3 – AL FINAL ofréceme: (a) ajustar el tono o el contenido, (b) exportarlo como PowerPoint o Google Slides, (c) un guion de 30 segundos para presentarlo en voz alta.
+PASO 3 – AL FINAL ofréceme: (a) ajustar el tono o el contenido, (b) unas diapositivas sencillas (máximo 25 palabras cada una, letra grande) en PowerPoint, Google Slides o una página web, (c) un resumen de 30 segundos por si me quedo sin tiempo.
 </script>
 
 <script>
@@ -1317,7 +1097,7 @@ const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
 // Versión de la app: súbela en cada cambio (se ve al final de cada pestaña)
-const VERSION = "1.62";
+const VERSION = "1.63";
 const VERSION_FECHA = "20 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
@@ -1569,7 +1349,7 @@ function puntosParejasHtml(r, ini, fechaId) {
     }
   }
   // El resto: participantes fuera de las parejas (menos los que no cuentan) y quien votó sin estar en la lista
-  const resto = [...nombres, ...Object.keys(voto)].filter((n, i, a) => a.indexOf(n) === i && !usados.has(n) && n !== TELE &&
+  const resto = [...nombres, ...Object.keys(voto)].filter((n, i, a) => a.indexOf(n) === i && !usados.has(n) &&
     (voto[n] || !NO_CUENTAN_EN_FALTAN.includes(normalizar(n))));
   return `<div class="rejilla-parejas">${rejilla}</div>` + (resto.length ? `<div class="puntos-fila resto-parejas">${resto.map(bola).join("")}</div>` : "");
 }
@@ -1954,8 +1734,7 @@ function pintarSelectorNombre() {
   sel.innerHTML =
     `<option value="">Elige tu nombre…</option>` +
     datos.participantes.filter((p) => !nombreOculto(p)).map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join("") +
-    `<option value="__nuevo__">➕ Añadirme</option>` +
-    `<option value="__tele__">📺 Tele (el PC de la fiesta)</option>`;
+    `<option value="__nuevo__">➕ Añadirme</option>`;
   // conservar lo que estaba elegido si sigue existiendo
   if ([...sel.options].some((o) => o.value === elegido)) sel.value = elegido;
   actualizarBloqueNuevo();
@@ -1971,7 +1750,6 @@ function actualizarBloqueNuevo() {
 function entrarComo(nombre) {
   yo = nombre;
   guardarLocal("nb_nombre", nombre);
-  document.body.classList.toggle("es-tele", esTele());
   mostrar("p-app");
   pintar();
 }
@@ -1980,7 +1758,6 @@ async function pulsarEntrar() {
   const valor = $("sel-nombre").value;
   const error = $("nombre-error");
   if (!valor) { error.textContent = "Elige tu nombre en la lista."; return; }
-  if (valor === "__tele__") { entrarComo(TELE); irA("fiesta"); return; }
   if (valor !== "__nuevo__") { entrarComo(valor); return; }
 
   // Añadirme
@@ -2014,9 +1791,7 @@ function pintar() {
   pintarComida();
   pintarCharlas();
   pintarMusica();
-  pintarFiesta();
   pintarVivo();
-  pintarPresentacionMia();
   ajustarRelectura();
 }
 
@@ -2053,7 +1828,7 @@ function recuento(fechaId) {
 // ¿Los votos son secretos todavía? (hasta que Pablo abre el regalo o hay fecha oficial)
 function votacionSecreta() { return !datos.evento.abierto && !datos.evento.fechaOficial; }
 // Quiénes cuentan para el regalo (sin Ammar) y si ya han votado algo (sí, si hace falta o no)
-function votantesRegalo() { return jugadores().filter((n) => !nombreOculto(n) && n !== TELE); }
+function votantesRegalo() { return jugadores().filter((n) => !nombreOculto(n)); }
 function haVotadoDia(n) {
   return Object.values(datos.votos).some((v) => ["si", "quizas", "no"].includes(tipoVoto((v || {})[n])));
 }
@@ -2100,7 +1875,7 @@ function pintarRegalo(secreto) {
     <div class="rg-barra" role="progressbar" aria-valuemin="0" aria-valuemax="${gente.length}" aria-valuenow="${votaron}"><span style="width:${Math.max(pct, 8)}%">${votaron}/${gente.length}</span></div>
     <div class="rg-cuenta">${cuenta}</div>
     <div class="rg-tema">🎭 Tema: ¡sorpresa! ❓ <span style="opacity:.8">(se vota junto con el día)</span></div>
-    ${yo && !esTele() ? `<div class="rg-yo">${miEstado}</div>` : ""}
+    ${yo ? `<div class="rg-yo">${miEstado}</div>` : ""}
     <div class="puntos-fila" style="justify-content:center;margin-top:10px">${gente.map((n) => haVotado(n)
       ? `<span class="punto si" title="${esc(n)}: ya ha votado">${esc(ini[n] || n.charAt(0))}</span>`
       : `<span class="punto falta" title="${esc(n)}: aún no ha votado">${esc(ini[n] || n.charAt(0))}</span>`).join("")}</div>
@@ -2119,7 +1894,7 @@ function pintarTemas(secreto) {
     const esGana = gana.some((g) => g.id === t.id);
     const puedeBorrar = t.autor === yo || soyOrganizador();
     return `<div class="tema-fila">
-      <button class="tema-op${esGana ? " gana" : ""}" data-tema="${esc(t.id)}" aria-pressed="${mios}" ${esTele() ? "disabled" : ""}
+      <button class="tema-op${esGana ? " gana" : ""}" data-tema="${esc(t.id)}" aria-pressed="${mios}"
         style="${!secreto && n ? `background: linear-gradient(90deg, ${esGana ? "#F6E7A8" : "#CFE0D6"} ${p}%, #fff ${p}%)` : ""}">
         <span class="tema-marca" aria-hidden="true">${mios ? "✓" : ""}</span>
         <span class="tema-nombre">${esGana ? "👑 " : ""}${esc(t.texto)}</span>
@@ -2133,10 +1908,10 @@ function pintarTemas(secreto) {
       <h3>🎭 ¿Qué tema? <span class="suave">(elige varios)</span></h3>
       <p class="suave" style="margin:-4px 0 4px">${nota}</p>
       ${filas || `<p style="margin:0">Todavía no hay temas. ¡Propón el primero!</p>`}
-      ${esTele() ? "" : `<div class="resp-fila" style="margin-top:10px">
+      <div class="resp-fila" style="margin-top:10px">
         <input id="tema-texto" class="campo" maxlength="40" placeholder="Propón otro tema…">
         <button id="tema-anadir" class="btn btn-rojo">Proponer</button>
-      </div>`}
+      </div>
     </div>`);
 }
 
@@ -2277,16 +2052,12 @@ function pintarPlanNoche() {
   const plan = [
     ["🍽️", "La cena", datos.gastos.length ? `Bote: ${euros(datos.gastos.reduce((a, g) => a + g.importe, 0))} en ${n(datos.gastos.length, "gasto", "gastos")}` : "¿Has pagado algo? Apúntalo en el bote", "comida"],
     ["🎤", "Charlas de 3 minutos", charlas.length ? `${n(charlas.length, "charla", "charlas")}: ${charlas.slice(0, 3).map((c) => esc(c.tema)).join(" · ")}${charlas.length > 3 ? "…" : ""}` : "El escenario está libre: ¿te animas?", "charlas"],
-    ["🎶", "Furor: chicos contra chicas", furorEmpezado ? `Van ${f.chicos} – ${f.chicas}` : "Palabras, tarareos, estribillos y pulsador", "juegos"],
-    ["🗣️", "Preguntas y respuestas", datos.quienlo.preguntas.length ? `${n(datos.quienlo.preguntas.length, "pregunta", "preguntas")} esperando tus respuestas secretas` : "Propón preguntas y contesta en secreto", "juegos"],
-    ["🏆", "Premios Adoce", datos.premios.categorias.length ? `${n(datos.premios.categorias.length, "premio", "premios")} por votar` : "Propón categorías y vota", "juegos"],
-    ["🔮", "Predicciones 2027", `${n(datos.predicciones.lista.length, "predicción guardada", "predicciones guardadas")} en secreto`, "juegos"],
-    ["🔔", "Campanadas y uvas", "12 campanadas… ¡y a por 2027!", "fiesta"]
+    ["🎶", "Furor: chicos contra chicas", furorEmpezado ? `Van ${f.chicos} – ${f.chicas}` : "Palabras, tarareos, estribillos y pulsador", "juegos"]
   ];
   $("plan-noche").innerHTML = `
     <div class="plan-noche">
       <div class="cinta">🎉 El plan de la noche</div>
-      <p class="plan-gancho">Cena, charlas, Furor, premios y uvas… ¡no te lo puedes perder!</p>
+      <p class="plan-gancho">Cena, charlas y Furor… ¡no te lo puedes perder!</p>
       ${plan.map(([ico, titulo, dato, tab]) => `
         <button class="plan-item" data-ir-plan="${tab}">
           <span class="plan-ico">${ico}</span>
@@ -2727,7 +2498,6 @@ function pintarCharlas() {
         <div class="charla-texto">
           <div class="charla-tema">${esc(c.tema)}</div>
           <div class="suave">por <b>${esc(c.nombre)}</b></div>
-          ${c.presentacion ? `<span class="etiqueta verde">📎 Presentación lista</span>` : ""}
           ${url ? ` <a href="${esc(url)}" target="_blank" rel="noopener">🔗 Ver</a>` : ""}
         </div>
         ${c.nombre === yo ? `<div class="item-botones">
@@ -2849,133 +2619,9 @@ function votarDia(resp) {
 }
 
 /* =====================================================================
-   FIESTA: sorteo, cronómetro y campanadas
+   SONIDO (Web Audio, sin archivos): lo usa el Furor
    ===================================================================== */
-const ANO_NUEVO = "2027";
 let audio = null;            // contexto de Web Audio (se crea al primer toque)
-let crono = { restante: 0, corriendo: false, intervalo: null, persona: null };
-let campanadas = { temporizadores: [] };
-let bloqueoPantalla = null;  // para que la tele no se apague
-
-// Cambios de la fiesta
-function sortearCharlas(d, orden) { d.fiesta.orden = orden; d.fiesta.actual = 0; }
-function irACharla(d, indice) {
-  if (d.fiesta.actual === indice) return false;
-  d.fiesta.actual = indice;
-}
-
-// Orden real: el sorteado + las charlas nuevas al final (sin las borradas)
-function ordenCharlas() {
-  const porId = Object.fromEntries(datos.charlas.map((c) => [c.id, c]));
-  const orden = datos.fiesta.orden.filter((id) => porId[id]).map((id) => porId[id]);
-  for (const c of datos.charlas) if (!orden.includes(c)) orden.push(c);
-  return orden;
-}
-
-function indiceActual(orden) {
-  return Math.min(Math.max(datos.fiesta.actual, 0), Math.max(orden.length - 1, 0));
-}
-
-function pintarFiesta() {
-  const orden = ordenCharlas();
-  const i = indiceActual(orden);
-  const actual = orden[i];
-  const sorteado = datos.fiesta.orden.length > 0;
-
-  // Quién presenta
-  $("fie-presenta-info").innerHTML = actual ? `
-    <div class="turno">Charla ${i + 1} de ${orden.length}</div>
-    <div class="quien">${esc(actual.nombre)}</div>
-    <div class="tema">${esc(actual.tema)}</div>
-    ${actual.presentacion ? `<div class="acciones" style="justify-content:center"><button class="btn btn-rojo" data-lanzar="${esc(actual.presentacion)}">▶ Lanzar presentación</button></div>` : ""}` :
-    `<p>Todavía no hay charlas apuntadas. Se apuntan en la pestaña 📺 Charlas.</p>`;
-  for (const id of ["fie-anterior", "fie-play", "fie-reiniciar", "fie-siguiente"]) $(id).disabled = !actual;
-  $("fie-anterior").disabled = !actual || i === 0;
-  $("fie-siguiente").disabled = !actual || i >= orden.length - 1;
-
-  // Si cambia la persona, el cronómetro vuelve a empezar
-  const clave = actual ? actual.id : null;
-  if (crono.persona !== clave) { crono.persona = clave; reiniciarCrono(); }
-
-  // Lista del orden
-  $("fie-orden").innerHTML = orden.length ? `
-    ${sorteado ? "" : `<p class="suave" style="margin:0 0 4px">Aún sin sortear (orden de inscripción).</p>`}
-    <ol class="orden-lista">${orden.map((c, n) =>
-      `<li class="${n === i ? "actual" : n < i ? "hecha" : ""}">${esc(c.nombre)} <span class="suave">· ${esc(c.tema)}</span></li>`).join("")}</ol>` :
-    `<p class="suave" style="margin:0">Sin charlas todavía.</p>`;
-
-  // Solo Pablo sortea
-  $("fie-sortear").hidden = !puedeDirigir() || orden.length < 2;
-  $("fie-sortear").textContent = sorteado ? "🎲 Volver a sortear" : "🎲 Sortear orden";
-
-  // Juego que se enseña en la tele
-  pintarJuegoTele();
-}
-
-function pulsarSortear() {
-  if (datos.fiesta.orden.length && !confirm("¿Volver a sortear? Se pierde el orden actual.")) return;
-  // Baraja de Fisher-Yates
-  const ids = datos.charlas.map((c) => c.id);
-  for (let k = ids.length - 1; k > 0; k--) {
-    const j = Math.floor(Math.random() * (k + 1));
-    [ids[k], ids[j]] = [ids[j], ids[k]];
-  }
-  guardar(`${yo} sortea el orden de las charlas`, (d) => sortearCharlas(d, ids));
-}
-
-function moverCharla(paso) {
-  const orden = ordenCharlas();
-  const nuevo = indiceActual(orden) + paso;
-  if (nuevo < 0 || nuevo >= orden.length) return;
-  guardar(`Charla ${nuevo + 1}: ${orden[nuevo].nombre}`, (d) => irACharla(d, nuevo));
-}
-
-// --- Cronómetro (solo en este aparato) ---
-function textoTiempo(seg) {
-  return `${Math.floor(seg / 60)}:${String(seg % 60).padStart(2, "0")}`;
-}
-
-function pintarCrono() {
-  const el = $("fie-crono");
-  el.textContent = crono.restante > 0 ? textoTiempo(crono.restante) : "¡Tiempo!";
-  el.classList.toggle("ultimos", crono.restante > 0 && crono.restante <= 30 && crono.corriendo);
-  el.classList.toggle("fin", crono.restante === 0);
-  $("fie-play").textContent = crono.corriendo ? "⏸ Pausar" : "▶ Empezar";
-}
-
-function reiniciarCrono() {
-  clearInterval(crono.intervalo);
-  crono.corriendo = false;
-  crono.restante = Math.round((datos.ajustes.minutosCharla || 3) * 60);
-  $("fie-presenta").classList.remove("tiempo-fuera");
-  pintarCrono();
-}
-
-function alternarCrono() {
-  prepararAudio();
-  if (crono.corriendo) {
-    clearInterval(crono.intervalo);
-    crono.corriendo = false;
-  } else {
-    if (crono.restante === 0) reiniciarCrono();
-    crono.corriendo = true;
-    crono.intervalo = setInterval(() => {
-      crono.restante--;
-      if (crono.restante <= 0) {
-        crono.restante = 0;
-        clearInterval(crono.intervalo);
-        crono.corriendo = false;
-        sonarGong();
-        const tarjeta = $("fie-presenta");
-        tarjeta.classList.remove("tiempo-fuera");
-        void tarjeta.offsetWidth; // para que la animación vuelva a empezar
-        tarjeta.classList.add("tiempo-fuera");
-      }
-      pintarCrono();
-    }, 1000);
-  }
-  pintarCrono();
-}
 
 // --- Sonidos con Web Audio (sin archivos) ---
 function prepararAudio() {
@@ -3005,93 +2651,12 @@ function tocar(frecuencia, parciales, duracion, volumen) {
     osc.stop(t + duracion);
   }
 }
-function sonarCampana() { tocar(392, [[0.5, .5], [1, 1], [1.19, .5], [1.56, .4], [2, .35], [2.51, .2], [3, .15]], 2.8, 0.35); }
-function sonarGong() { tocar(110, [[1, 1], [1.48, .6], [2.15, .4], [2.9, .25]], 3.5, 0.5); }
-
-// --- Campanadas: 12 toques, uno cada 3 segundos ---
-function empezarCampanadas() {
-  prepararAudio();
-  pararCampanadas();
-  $("campanadas").hidden = false;
-  $("camp-titulo").textContent = "🔔 Preparad las uvas…";
-  $("camp-numero").textContent = "";
-  $("camp-uvas").textContent = "";
-  $("camp-cerrar").textContent = "Cancelar";
-  document.querySelectorAll(".confeti, .feliz").forEach((x) => x.remove());
-  for (let n = 1; n <= 12; n++) {
-    campanadas.temporizadores.push(setTimeout(() => toque(n), n * 3000));
-  }
-  campanadas.temporizadores.push(setTimeout(felizAno, 13 * 3000));
-}
-
-function toque(n) {
-  sonarCampana();
-  $("camp-titulo").textContent = "🔔 Campanada";
-  const num = $("camp-numero");
-  num.textContent = n;
-  num.classList.remove("golpe"); void num.offsetWidth; num.classList.add("golpe");
-  const fl = $("camp-destello");
-  fl.classList.remove("on"); void fl.offsetWidth; fl.classList.add("on");
-  $("camp-uvas").textContent = "🍇".repeat(n);
-}
-
-function felizAno() {
-  $("camp-titulo").textContent = "";
-  $("camp-numero").textContent = "";
-  $("camp-uvas").textContent = "🥂🍇🥂";
-  $("camp-cerrar").textContent = "Cerrar";
-  const f = document.createElement("div");
-  f.className = "feliz";
-  f.textContent = `¡Feliz ${ANO_NUEVO}!`;
-  $("camp-titulo").after(f);
-  // Confeti con colores de la fiesta
-  const colores = ["#B3261E", "#F2C94C", "#F6EEDC", "#C9A227", "#7BD389", "#FF8A80"];
-  for (let k = 0; k < 120; k++) {
-    const c = document.createElement("div");
-    c.className = "confeti";
-    c.style.left = Math.random() * 100 + "%";
-    c.style.background = colores[k % colores.length];
-    c.style.animationDuration = 2.5 + Math.random() * 3 + "s";
-    c.style.animationDelay = Math.random() * 1.5 + "s";
-    $("campanadas").appendChild(c);
-  }
-  sonarCampana();
-}
-
-function pararCampanadas() {
-  campanadas.temporizadores.forEach(clearTimeout);
-  campanadas.temporizadores = [];
-}
-
-function cerrarCampanadas() {
-  pararCampanadas();
-  $("campanadas").hidden = true;
-  document.querySelectorAll(".confeti, .feliz").forEach((x) => x.remove());
-}
-
-// --- Modo tele (pantalla completa) ---
-async function alternarModoTele() {
-  const activar = !document.body.classList.contains("modo-tele");
-  document.body.classList.toggle("modo-tele", activar);
-  $("fie-tele-titulo").textContent = activar ? "Salir del modo tele" : "Modo tele";
-  $("fie-tele-sub").textContent = activar ? "Volver a lo normal" : "Pantalla completa";
-  try {
-    if (activar && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
-    if (!activar && document.fullscreenElement) await document.exitFullscreen();
-  } catch (e) {} // algunos móviles no dejan pantalla completa: el modo tele funciona igual
-  try {
-    if (activar && navigator.wakeLock) bloqueoPantalla = await navigator.wakeLock.request("screen");
-    if (!activar && bloqueoPantalla) { await bloqueoPantalla.release(); bloqueoPantalla = null; }
-  } catch (e) {}
-}
 
 /* =====================================================================
-   USUARIO TELE (el PC de la fiesta)
+   AYUDAS DE LOS JUEGOS
    ===================================================================== */
-const TELE = "📺 Tele";
-function esTele() { return yo === TELE; }
-// Pablo o la tele dirigen los juegos y el sorteo
-function puedeDirigir() { return soyOrganizador() || esTele(); }
+// Solo Pablo dirige el Furor
+function puedeDirigir() { return soyOrganizador(); }
 
 // Pone HTML en un hueco sin pisar lo que alguien está escribiendo
 function ponerHtml(el, html) {
@@ -3108,335 +2673,27 @@ function jugadores() { return datos.participantes; }
 // Elegir uno al azar de una lista
 function alAzar(lista) { return lista[Math.floor(Math.random() * lista.length)]; }
 
-/* =====================================================================
-   JUEGO: ¿QUIÉN LO DIJO?
-   ===================================================================== */
-function anadirPreguntaQuien(d, p) { d.quienlo.preguntas.push(p); }
-function borrarPreguntaQuien(d, id, nombre) {
-  const antes = d.quienlo.preguntas.length;
-  d.quienlo.preguntas = d.quienlo.preguntas.filter((p) => !(p.id === id && p.autor === nombre));
-  if (d.quienlo.preguntas.length === antes) return false;
-  delete d.quienlo.respuestas[id];
-}
-function responderQuien(d, pid, nombre, texto) {
-  if (!d.quienlo.preguntas.some((p) => p.id === pid)) return false;
-  if (!esObjeto(d.quienlo.respuestas[pid])) d.quienlo.respuestas[pid] = {};
-  if ((d.quienlo.respuestas[pid][nombre] || "") === texto) return false;
-  if (texto) d.quienlo.respuestas[pid][nombre] = texto;
-  else delete d.quienlo.respuestas[pid][nombre];
-}
-function siguienteQuien(d, eleccion) {
-  const q = d.quienlo;
-  if (q.ronda && q.ronda.revelada) q.hechas.push(q.ronda);
-  q.ronda = { pid: eleccion.pid, de: eleccion.de, votos: {}, revelada: false };
-}
-function votarQuien(d, nombre, candidato) {
-  const r = d.quienlo.ronda;
-  if (!r || r.revelada || nombre === r.de || r.votos[nombre] === candidato) return false;
-  r.votos[nombre] = candidato;
-}
-function revelarQuien(d) {
-  if (!d.quienlo.ronda || d.quienlo.ronda.revelada) return false;
-  d.quienlo.ronda.revelada = true;
-}
-function reiniciarQuien(d) { d.quienlo.ronda = null; d.quienlo.hechas = []; }
-
-// Respuestas que aún no han salido en la tele
-function pendientesQuien() {
-  const q = datos.quienlo;
-  const salidas = new Set([...q.hechas, ...(q.ronda ? [q.ronda] : [])].map((r) => r.pid + "|" + r.de));
-  const lista = [];
-  for (const p of q.preguntas) {
-    for (const [nombre, texto] of Object.entries(q.respuestas[p.id] || {})) {
-      if (texto && !salidas.has(p.id + "|" + nombre)) lista.push({ pid: p.id, de: nombre });
-    }
-  }
-  return lista;
-}
-
-// Un punto por cada acierto
-function puntosQuien() {
-  const q = datos.quienlo;
-  const puntos = {};
-  for (const r of [...q.hechas, ...(q.ronda && q.ronda.revelada ? [q.ronda] : [])]) {
-    for (const [n, c] of Object.entries(r.votos)) if (c === r.de) puntos[n] = (puntos[n] || 0) + 1;
-  }
-  return puntos;
-}
-
-function marcadorHtml(puntos) {
-  const lista = Object.entries(puntos).sort((a, b) => b[1] - a[1]);
-  if (!lista.length) return "";
-  return `<ol class="marcador">${lista.map(([n, p]) => `<li><b>${esc(n)}</b> · ${p} ${p === 1 ? "punto" : "puntos"}</li>`).join("")}</ol>`;
-}
-
-function textoPreguntaQuien(pid) {
-  const p = datos.quienlo.preguntas.find((x) => x.id === pid);
-  return p ? p.texto : "";
-}
-
-// Móvil: la ronda actual y las preguntas para contestar
-function pintarQuienMovil() {
-  const q = datos.quienlo;
-  const r = q.ronda;
-  let html = "";
-  if (r) {
-    const cita = (q.respuestas[r.pid] || {})[r.de] || "";
-    html = `<div class="caja-ronda">
-      <div class="pregunta">${esc(textoPreguntaQuien(r.pid))}</div>
-      <div class="cita${cita.length > 160 ? " larga" : ""}">«${esc(cita)}»</div>`;
-    if (r.revelada) {
-      const mio = r.votos[yo];
-      html += `<div><b>Era de ${esc(r.de)}</b>${r.de === yo ? " (¡tuya!)" : mio ? (mio === r.de ? " · ✅ ¡Acertaste!" : ` · ❌ Dijiste ${esc(mio)}`) : ""}</div>`;
-    } else if (esTele()) {
-      html += `<div class="suave">Votos: ${Object.keys(r.votos).length}</div>`;
-    } else if (r.de === yo) {
-      html += `<div>🤫 ¡Es tuya! Pon cara de póker.</div>`;
-    } else {
-      html += `<div class="suave">¿De quién es esta respuesta?</div>
-        <div class="rejilla-nombres">${jugadores().filter((n) => n !== yo).map((n) =>
-          `<button data-quien-voto="${esc(n)}" aria-pressed="${r.votos[yo] === n}">${esc(n)}</button>`).join("")}</div>`;
-    }
-    html += `</div>`;
-  }
-  ponerHtml($("quien-ronda"), html);
-  if (r && !r.revelada && r.de !== yo && !esTele()) $("jue-quien").open = true; // ronda en marcha: se abre sola
-
-  // Preguntas para contestar
-  const contestadas = q.preguntas.filter((p) => (q.respuestas[p.id] || {})[yo]).length;
-  const filas = q.preguntas.map((p) => {
-    const mia = (q.respuestas[p.id] || {})[yo] || "";
-    const n = Object.keys(q.respuestas[p.id] || {}).length;
-    return `<div class="item" style="display:block">
-      <div><b>${esc(p.texto)}</b> <span class="suave">· ${n} ${n === 1 ? "respuesta" : "respuestas"}</span></div>
-      <div class="resp-fila solo-jugador">
-        <textarea class="campo campo-texto" maxlength="500" data-quien-resp="${esc(p.id)}" placeholder="Tu respuesta (secreta)">${esc(mia)}</textarea>
-        <button class="icono" data-quien-guardar="${esc(p.id)}" aria-label="Guardar respuesta">💾</button>
-        ${p.autor === yo ? `<button class="icono" data-quien-borrar="${esc(p.id)}" aria-label="Borrar pregunta">🗑️</button>` : ""}
-      </div>
-    </div>`;
-  }).join("");
-  ponerHtml($("quien-preguntas"), q.preguntas.length
-    ? `<p class="suave solo-jugador" style="margin:6px 0 0">Has contestado ${contestadas} de ${q.preguntas.length}.</p>${filas}`
-    : `<p class="suave" style="margin:6px 0 0">Aún no hay preguntas. ¡Propón la primera!</p>`);
-}
-
-// Tele: la ronda en grande y los controles
-function pintarQuienTele() {
-  const q = datos.quienlo;
-  const r = q.ronda;
-  const pend = pendientesQuien().length;
-  let html = `<h2>🗣️ Preguntas y respuestas de Familia de Adoce</h2>`;
-  if (r) {
-    const cita = (q.respuestas[r.pid] || {})[r.de] || "";
-    const votos = Object.keys(r.votos).length;
-    html += `<div class="caja-ronda">
-      <div class="pregunta">${esc(textoPreguntaQuien(r.pid))}</div>
-      <div class="cita${cita.length > 160 ? " larga" : ""}">«${esc(cita)}»</div>
-      ${r.revelada
-        ? `<div class="ganador">¡Era de ${esc(r.de)}!</div>
-           <div class="suave">Acertaron: ${esc(Object.entries(r.votos).filter(([, c]) => c === r.de).map(([n]) => n).join(", ") || "nadie 😅")}</div>`
-        : `<div class="suave">🗳️ ${votos} de ${Math.max(jugadores().length - 1, 0)} han votado</div>`}
-    </div>`;
-  } else {
-    html += `<p>${pend ? `Hay ${pend} respuestas listas. ¡Pulsa "Siguiente" para empezar!` : "Todavía no hay respuestas. Se contestan en el móvil: Juegos → 🎉 En vivo."}</p>`;
-  }
-  if (puedeDirigir()) {
-    html += `<div class="acciones">
-      ${r && !r.revelada ? `<button class="btn btn-verde" data-quien-accion="revelar">👀 Revelar</button>` : ""}
-      ${pend ? `<button class="btn btn-rojo" data-quien-accion="siguiente">Siguiente ⏭ <span class="suave" style="color:inherit">(${pend})</span></button>` : ""}
-      ${q.hechas.length || r ? `<button class="btn btn-borde btn-peque" data-quien-accion="reiniciar">↺ Reiniciar</button>` : ""}
-    </div>`;
-  }
-  const marcador = marcadorHtml(puntosQuien());
-  if (marcador) html += `<h3 style="margin-top:10px">🏅 Marcador</h3>${marcador}`;
-  return html;
-}
-
-// Letras de las 4 respuestas (las usa la pregunta musical del Furor)
-const LETRAS = ["A", "B", "C", "D"];
-
-/* =====================================================================
-   JUEGO: PREMIOS ADOCE
-   ===================================================================== */
-function anadirCategoria(d, c) { d.premios.categorias.push(c); }
-function borrarCategoria(d, id, nombre) {
-  const antes = d.premios.categorias.length;
-  d.premios.categorias = d.premios.categorias.filter((c) => !(c.id === id && c.autor === nombre));
-  if (d.premios.categorias.length === antes) return false;
-  delete d.premios.votos[id];
-}
-function votarPremio(d, cid, nombre, candidato) {
-  if (!esObjeto(d.premios.votos[cid])) d.premios.votos[cid] = {};
-  if ((d.premios.votos[cid][nombre] || "") === candidato) return false;
-  if (candidato) d.premios.votos[cid][nombre] = candidato;
-  else delete d.premios.votos[cid][nombre];
-}
-function revelarPremio(d, cid) {
-  if (d.premios.reveladas.includes(cid)) return false;
-  d.premios.reveladas.push(cid);
-}
-function ocultarPremios(d) { if (!d.premios.reveladas.length) return false; d.premios.reveladas = []; }
-
-function ganadoresPremio(cid) {
-  const cuenta = {};
-  for (const c of Object.values(datos.premios.votos[cid] || {})) cuenta[c] = (cuenta[c] || 0) + 1;
-  const max = Math.max(0, ...Object.values(cuenta));
-  return { nombres: Object.keys(cuenta).filter((n) => cuenta[n] === max && max > 0), votos: max };
-}
-
-function pintarPremiosMovil() {
-  const pr = datos.premios;
-  const html = pr.categorias.map((c) => {
-    const revelado = pr.reveladas.includes(c.id);
-    const mio = (pr.votos[c.id] || {})[yo] || "";
-    const g = ganadoresPremio(c.id);
-    return `<div class="item" style="display:block">
-      <div><b>🏆 ${esc(c.texto)}</b> <span class="suave">· ${Object.keys(pr.votos[c.id] || {}).length} votos</span>
-        ${c.autor === yo ? `<button class="icono" style="float:right" data-premio-borrar="${esc(c.id)}" aria-label="Borrar categoría">🗑️</button>` : ""}</div>
-      ${revelado ? `<div class="ganador" style="font-size:18px">🥇 ${g.nombres.length ? esc(g.nombres.join(" y ")) : "Desierto"}</div>` :
-        `<select class="campo solo-jugador" data-premio-voto="${esc(c.id)}" aria-label="Tu voto para ${esc(c.texto)}" style="margin-top:4px">
-          <option value="">— Tu voto —</option>
-          ${jugadores().map((n) => `<option value="${esc(n)}" ${mio === n ? "selected" : ""}>${esc(n)}</option>`).join("")}
-        </select>`}
-    </div>`;
-  }).join("");
-  ponerHtml($("premios-lista"), html || `<p class="suave" style="margin:6px 0 0">Aún no hay categorías. ¡Propón la primera!</p>`);
-}
-
-let premioRedoble = null; // categoría que está "redoblando" en la tele
-
-function pintarPremiosTele() {
-  const pr = datos.premios;
-  let html = `<h2>🏆 Premios Adoce</h2>`;
-  if (!pr.categorias.length) return html + `<p>Aún no hay categorías. Se proponen en el móvil: Juegos → 🎉 En vivo.</p>`;
-  html += pr.categorias.map((c) => {
-    const revelado = pr.reveladas.includes(c.id);
-    const g = ganadoresPremio(c.id);
-    const nVotos = Object.keys(pr.votos[c.id] || {}).length;
-    let cuerpo;
-    if (premioRedoble === c.id) cuerpo = `<div class="cuenta"><span class="redoble">🥁</span></div>`;
-    else if (revelado) cuerpo = `<div class="ganador">🥇 ${g.nombres.length ? esc(g.nombres.join(" y ")) : "Desierto"}</div>
-      ${g.votos ? `<div class="suave">${g.votos} ${g.votos === 1 ? "voto" : "votos"}</div>` : ""}`;
-    else cuerpo = `<div class="suave">🗳️ ${nVotos} votos</div>
-      ${puedeDirigir() ? `<button class="btn btn-rojo btn-peque" data-premio-revelar="${esc(c.id)}">🥁 Revelar</button>` : ""}`;
-    return `<div class="caja-ronda"><div class="pregunta">🏆 ${esc(c.texto)}</div>${cuerpo}</div>`;
-  }).join("");
-  if (puedeDirigir() && pr.reveladas.length) html += `<div class="acciones"><button class="btn btn-borde btn-peque" data-premio-ocultar>↺ Ocultar ganadores</button></div>`;
-  return html;
-}
-
-function revelarPremioConRedoble(cid) {
-  premioRedoble = cid;
-  pintarFiesta();
-  sonarRedoble();
-  setTimeout(() => {
-    premioRedoble = null;
-    guardar(`Se revela un premio`, (d) => revelarPremio(d, cid));
-    sonarCampana();
-  }, 2500);
-}
-
-// Redoble de tambor con ruido corto repetido
-function sonarRedoble() {
-  prepararAudio();
-  if (!audio) return;
-  for (let k = 0; k < 24; k++) {
-    const t = audio.currentTime + k * 0.1;
-    const osc = audio.createOscillator();
-    const g = audio.createGain();
-    osc.type = "triangle";
-    osc.frequency.value = 90 + Math.random() * 30;
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.25 + k / 60, t + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
-    osc.connect(g).connect(audio.destination);
-    osc.start(t); osc.stop(t + 0.1);
-  }
-}
-
-/* =====================================================================
-   JUEGO: PREDICCIONES 2027
-   ===================================================================== */
-function anadirPrediccion(d, p) { d.predicciones.lista.push(p); }
-function borrarPrediccion(d, id, nombre) {
-  const antes = d.predicciones.lista.length;
-  d.predicciones.lista = d.predicciones.lista.filter((p) => !(p.id === id && p.nombre === nombre));
-  if (d.predicciones.lista.length === antes) return false;
-}
-function revelarPredicciones(d, si) {
-  if (d.predicciones.reveladas === si) return false;
-  d.predicciones.reveladas = si;
-}
-
-function listaPrediccionesHtml(lista, conBorrar) {
-  return lista.map((p) => `<div class="sug"><div style="flex:1;min-width:0"><p>🔮 ${esc(p.texto)}</p><div class="suave">— ${esc(p.nombre)}</div></div>
-    ${conBorrar && p.nombre === yo ? `<button class="icono" data-predic-borrar="${esc(p.id)}" aria-label="Borrar predicción">🗑️</button>` : ""}</div>`).join("");
-}
-
-function pintarPrediccionesMovil() {
-  const pd = datos.predicciones;
-  const mias = pd.lista.filter((p) => p.nombre === yo);
-  let html = `<p class="suave" style="margin:6px 0">🔒 ${pd.lista.length} ${pd.lista.length === 1 ? "predicción guardada" : "predicciones guardadas"}.</p>`;
-  html += pd.reveladas ? listaPrediccionesHtml(pd.lista, true) : listaPrediccionesHtml(mias, true);
-  ponerHtml($("predic-lista"), html);
-}
-
-function pintarPrediccionesTele() {
-  const pd = datos.predicciones;
-  let html = `<h2>🔮 Predicciones 2027</h2>`;
-  if (pd.reveladas) html += listaPrediccionesHtml(pd.lista, false) || `<p>No hay predicciones.</p>`;
-  else html += `<div class="caja-ronda"><div class="cuenta">🔒 ${pd.lista.length}</div><div class="suave" style="text-align:center">predicciones guardadas en secreto hasta la próxima fiesta</div></div>`;
-  if (puedeDirigir()) {
-    html += `<div class="acciones">${pd.reveladas
-      ? `<button class="btn btn-borde btn-peque" data-predic-accion="ocultar">🔒 Volver a esconder</button>`
-      : `<button class="btn btn-rojo" data-predic-accion="revelar">🔓 Revelar predicciones</button>`}</div>`;
-  }
-  return html;
-}
+const LETRAS = ["A", "B", "C", "D"]; // letras de las opciones de las preguntas del Furor
 
 /* =====================================================================
    JUEGOS EN VIVO: pintar y vistas
    ===================================================================== */
-let vistaFiesta = leerLocal("nb_vista") || "charlas";
-
 function pintarVivo() {
-  $("vivo-tele-aviso").hidden = !esTele();
-  pintarQuienMovil();
-  pintarPremiosMovil();
-  pintarPrediccionesMovil();
   pintarFurorMovil();
-}
-
-function ponerVista(v) {
-  if (!document.querySelector(`[data-vista="${v}"]`)) v = "charlas"; // p. ej. el quiz, que ya no existe
-  vistaFiesta = v;
-  guardarLocal("nb_vista", v);
-  document.querySelectorAll("[data-vista]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.vista === v));
-  $("t-fiesta").classList.toggle("vista-juego", v !== "charlas");
-  if (datos) pintarFiesta();
-}
-
-function pintarJuegoTele() {
-  const html = { quien: pintarQuienTele, premios: pintarPremiosTele, predic: pintarPrediccionesTele, furor: pintarFurorTele }[vistaFiesta];
-  if (html) ponerHtml($("fie-juego"), html());
 }
 
 // ¿Hay una ronda en marcha? Entonces se relee más a menudo
 function hayJuegoEnVivo() {
   if (!datos) return false;
-  const q = datos.quienlo.ronda, f = datos.furor.ronda;
+  const f = datos.furor.ronda;
   // En el Furor, el pulsador y el tarareo secreto necesitan ir rápidos
-  const furorVivo = f && !f.revelada && (f.prueba === "pregunta" || f.prueba === "tararea");
-  return !!((q && !q.revelada) || furorVivo);
+  return !!(f && !f.revelada && (f.prueba === "pregunta" || f.prueba === "tararea"));
 }
 
 /* =====================================================================
-   PRESENTACIONES (archivos .html en nochebuen-datos/presentaciones/)
+   ARCHIVOS del repo de datos (las fotos de los tickets: nochebuen-datos/tickets/)
    ===================================================================== */
 const URL_REPO_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/`;
-const MAX_PRESENTACION = 900 * 1024; // GitHub no deja leer archivos de más de 1 MB por esta vía
-
 // Lee un archivo del repo de datos → { texto, sha } o null si no existe
 async function leerArchivo(ruta) {
   const r = await fetch(URL_REPO_DATOS + ruta, { headers: cabeceras(), cache: "no-store" });
@@ -3467,94 +2724,6 @@ async function borrarArchivo(ruta, mensaje) {
     method: "DELETE", headers: { ...cabeceras(), "Content-Type": "application/json" }, cache: "no-store",
     body: JSON.stringify({ message: mensaje, sha: previo.sha })
   });
-}
-
-function ponerPresentacion(d, nombre, ruta) {
-  const c = d.charlas.find((x) => x.nombre === nombre);
-  if (!c) return false;
-  c.presentacion = ruta;
-  c.presentacionFecha = ruta ? new Date().toISOString() : "";
-}
-
-// Quita los ``` que a veces añade la IA al copiar el código
-function limpiarCodigo(t) {
-  return t.trim().replace(/^```[a-z]*\s*/i, "").replace(/```\s*$/, "").trim();
-}
-
-async function pulsarSubirPresentacion() {
-  const err = $("cha-pres-error");
-  err.textContent = "";
-  const mia = datos.charlas.find((c) => c.nombre === yo);
-  if (!mia) return;
-  let texto = limpiarCodigo($("cha-pres-codigo").value);
-  const archivo = $("cha-pres-archivo").files[0];
-  if (archivo) texto = await archivo.text();
-  if (!texto) { err.textContent = "Elige el archivo o pega el código."; return; }
-  if (!/<html|<body|<div|<section/i.test(texto)) { err.textContent = "Eso no parece el código de una presentación (HTML)."; return; }
-  if (new Blob([texto]).size > MAX_PRESENTACION) { err.textContent = "Es demasiado grande (máx. 900 KB). Pide a la IA una versión más ligera."; return; }
-  const ruta = `presentaciones/${mia.id}.html`;
-  $("cha-pres-subir").disabled = true;
-  estado("Subiendo…");
-  try {
-    await escribirArchivo(ruta, texto, `${yo} sube su presentación`);
-    $("cha-pres-codigo").value = "";
-    $("cha-pres-archivo").value = "";
-    await guardar(`${yo} sube su presentación`, (d) => ponerPresentacion(d, yo, ruta));
-    aviso("Presentación subida ✅");
-  } catch (e) {
-    if (e instanceof ErrorClave) claveMala();
-    else { estado(""); err.textContent = "No se pudo subir, inténtalo otra vez."; }
-  }
-  $("cha-pres-subir").disabled = false;
-}
-
-async function pulsarQuitarPresentacion() {
-  const mia = datos.charlas.find((c) => c.nombre === yo);
-  if (!mia || !mia.presentacion || !confirm("¿Quitar tu presentación?")) return;
-  const ruta = mia.presentacion;
-  await guardar(`${yo} quita su presentación`, (d) => ponerPresentacion(d, yo, ""));
-  try { await borrarArchivo(ruta, `${yo} borra su presentación`); } catch (e) {}
-}
-
-function pintarPresentacionMia() {
-  const mia = datos.charlas.find((c) => c.nombre === yo);
-  $("cha-pres").hidden = !mia || esTele();
-  if (!mia) return;
-  const f = mia.presentacionFecha ? new Date(mia.presentacionFecha) : null;
-  $("cha-pres-estado").textContent = mia.presentacion
-    ? `✅ Subida${f && !isNaN(f) ? ` el ${f.getDate()} ${MESES[f.getMonth()]}` : ""}. Si subes otra, se sustituye.`
-    : "Aún no has subido tu presentación. Así la tele la tendrá lista cuando te toque.";
-  $("cha-pres-ver").hidden = !mia.presentacion;
-  $("cha-pres-quitar").hidden = !mia.presentacion;
-}
-
-// Abre una presentación a pantalla completa
-async function lanzarPresentacion(ruta) {
-  estado("Cargando presentación…");
-  try {
-    const a = await leerArchivo(ruta);
-    estado("");
-    if (!a) { aviso("No encuentro la presentación. ¿La han quitado?"); return; }
-    $("visor-marco").srcdoc = a.texto;
-    $("visor").hidden = false;
-    abrirCapa("visor", ocultarPresentacion);
-    try { if ($("visor").requestFullscreen) await $("visor").requestFullscreen(); } catch (e) {}
-    setTimeout(() => $("visor-marco").focus(), 300);
-  } catch (e) {
-    estado("");
-    if (e instanceof ErrorClave) claveMala(); else aviso("No se pudo cargar la presentación.");
-  }
-}
-
-function cerrarPresentacion() { cerrarCapa("visor"); }
-
-async function ocultarPresentacion() {
-  $("visor").hidden = true;
-  $("visor-marco").srcdoc = "";
-  try { if (document.fullscreenElement === $("visor")) await document.exitFullscreen(); } catch (e) {}
-  if (document.body.classList.contains("modo-tele") && document.documentElement.requestFullscreen) {
-    try { await document.documentElement.requestFullscreen(); } catch (e) {}
-  }
 }
 
 /* =====================================================================
@@ -3648,7 +2817,7 @@ function abrirMusica() {
 /* =====================================================================
    FUROR: chicos contra chicas (como el programa de la tele)
    Pruebas: la palabra Furor, tararea si puedes, canta el estribillo y pregunta musical.
-   Lo dirigen Pablo o la Tele desde Fiesta → 🎶 Furor; cada uno juega desde su móvil.
+   Lo dirige Pablo desde Juegos → 🎶 Furor; cada uno juega desde su móvil.
    ===================================================================== */
 const EQUIPOS = { chicos: "🙋‍♂️ Chicos", chicas: "🙋‍♀️ Chicas" };
 const SEG_PALABRA = 10, SEG_TARAREO = 30;
@@ -3744,7 +2913,7 @@ function pintarCuentaFuror() {
   if (el) el.textContent = cuentaFuror.quedan > 0 ? cuentaFuror.quedan : (cuentaFuror.intervalo ? "¡Tiempo!" : "");
 }
 
-// --- Tele: Fiesta → 🎶 Furor ---
+// --- Pablo: Juegos → 🎶 Furor (marcador, pruebas y botones de dirigir) ---
 let pruebaFuror = leerLocal("nb_prueba_furor") || "palabra";
 const PRUEBAS_FUROR = { palabra: "🔤 Palabra", tararea: "🎵 Tararea", letra: "🎤 Estribillo", pregunta: "❓ Pregunta" };
 
@@ -3758,7 +2927,7 @@ function marcadorFurorHtml(conBotones) {
   return `<div class="furor-marcador">${lado("chicos")}<div class="furor-vs">VS</div>${lado("chicas")}</div>`;
 }
 
-function pintarFurorTele() {
+function pintarFurorDirector() {
   const r = datos.furor.ronda;
   const dirige = puedeDirigir();
   let html = `<h2 class="furor-titulo">🎶 FUROR</h2>${marcadorFurorHtml(dirige)}`;
@@ -3820,8 +2989,9 @@ function pintarFurorTele() {
 function pintarFurorMovil() {
   const eq = equipoDe(yo);
   const r = datos.furor.ronda;
-  let html = marcadorFurorHtml(false);
-  html += `<p class="suave" style="margin:6px 0 0;text-align:center">${esTele() ? "📺 Esto se dirige desde Fiesta → 🎶 Furor" : eq ? `Juegas con ${EQUIPOS[eq]}` : "No estás en ningún equipo (no sales en las parejas)"}</p>`;
+  // Pablo ve los controles para dirigir; los demás, solo el marcador
+  let html = puedeDirigir() ? pintarFurorDirector() : marcadorFurorHtml(false);
+  html += `<p class="suave" style="margin:6px 0 0;text-align:center">${eq ? `Juegas con ${EQUIPOS[eq]}` : "No estás en ningún equipo (no sales en las parejas)"}</p>`;
   if (r && r.prueba === "tararea" && !r.revelada && r.quien === yo) {
     html += `<div class="caja-ronda furor-secreto"><div class="pregunta">🤫 ¡Te toca tararear! (que no lo vea nadie)</div>
       <div class="furor-grande">🎵 ${esc(r.item.titulo)}</div><div class="suave" style="text-align:center">${esc(r.item.artista)}</div></div>`;
@@ -3879,7 +3049,6 @@ document.querySelector("nav").addEventListener("click", (e) => {
 $("cal-rejilla").addEventListener("click", (e) => {
   const b = e.target.closest("[data-dia]");
   if (!b || b.disabled) return;
-  if (esTele()) { aviso("📺 La tele no vota"); return; }
   abrirDia(b.dataset.dia);
 });
 
@@ -3969,16 +3138,17 @@ $("reproductor-tamano").addEventListener("click", () => $("reproductor").classLi
 
 // --- Furor ---
 $("furor-juego").addEventListener("click", (e) => {
+  if (puedeDirigir() && controlesFuror(e)) return;
   if (!e.target.closest("[data-furor-pulsar]")) return;
   const eq = equipoDe(yo);
   if (!eq) return;
   sonarBocina();
   guardar(`${yo} pulsa en el Furor`, (d) => pulsarFuror(d, yo, eq));
 });
-// Controles del Furor en la tele (van dentro de #fie-juego)
+// Controles del Furor para dirigir (solo Pablo)
 function controlesFuror(e) {
   const pr = e.target.closest("[data-furor-prueba]");
-  if (pr) { pruebaFuror = pr.dataset.furorPrueba; guardarLocal("nb_prueba_furor", pruebaFuror); clearInterval(cuentaFuror.intervalo); cuentaFuror.intervalo = null; pintarFiesta(); return true; }
+  if (pr) { pruebaFuror = pr.dataset.furorPrueba; guardarLocal("nb_prueba_furor", pruebaFuror); clearInterval(cuentaFuror.intervalo); cuentaFuror.intervalo = null; pintarFurorMovil(); return true; }
   const pu = e.target.closest("[data-furor-punto]");
   if (pu) {
     const eq = pu.dataset.furorPunto, n = Number(pu.dataset.n);
@@ -4029,7 +3199,7 @@ function pulsarProponerTema() {
 $("temas").addEventListener("click", (e) => {
   if (e.target.closest("#tema-anadir")) { pulsarProponerTema(); return; }
   const op = e.target.closest("[data-tema]");
-  if (op && !esTele()) {
+  if (op) {
     const id = op.dataset.tema;
     const marcar = op.getAttribute("aria-pressed") !== "true";
     guardar(`${yo} ${marcar ? "marca" : "desmarca"} un tema`, (d) => votarTema(d, id, yo, marcar));
@@ -4058,137 +3228,6 @@ $("plan-noche").addEventListener("click", (e) => {
   const b = e.target.closest("[data-ir-plan]");
   if (b) irA(b.dataset.irPlan);
 });
-
-// Botón flotante para salir del modo tele (también en el móvil)
-$("salir-tele").addEventListener("click", () => { if (document.body.classList.contains("modo-tele")) alternarModoTele(); });
-
-// --- Fiesta ---
-$("fie-tele").addEventListener("click", alternarModoTele);
-// Si se sale de la pantalla completa con Esc, se sale también del modo tele
-document.addEventListener("fullscreenchange", () => {
-  if (!document.fullscreenElement && document.body.classList.contains("modo-tele")) alternarModoTele();
-});
-$("fie-campanadas").addEventListener("click", empezarCampanadas);
-$("camp-cerrar").addEventListener("click", cerrarCampanadas);
-$("fie-play").addEventListener("click", alternarCrono);
-$("fie-reiniciar").addEventListener("click", reiniciarCrono);
-$("fie-siguiente").addEventListener("click", () => moverCharla(1));
-$("fie-anterior").addEventListener("click", () => moverCharla(-1));
-$("fie-sortear").addEventListener("click", pulsarSortear);
-
-// --- Juegos en vivo ---
-document.querySelector(".vistas").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-vista]");
-  if (b) ponerVista(b.dataset.vista);
-});
-
-// Preguntas y respuestas de Familia de Adoce (antes "¿Quién lo dijo?")
-$("quien-anadir").addEventListener("click", () => {
-  const texto = $("quien-nueva").value.trim();
-  if (!texto) return;
-  $("quien-nueva").value = "";
-  const p = { id: nuevoId(), texto, autor: yo };
-  guardar(`${yo} propone una pregunta`, (d) => anadirPreguntaQuien(d, p));
-});
-$("quien-preguntas").addEventListener("click", (e) => {
-  const g = e.target.closest("[data-quien-guardar]");
-  if (g) {
-    const pid = g.dataset.quienGuardar;
-    const texto = document.querySelector(`[data-quien-resp="${pid}"]`).value.trim();
-    guardar(`${yo} contesta una pregunta`, (d) => responderQuien(d, pid, yo, texto));
-    aviso(texto ? "Respuesta guardada 🤫" : "Respuesta borrada");
-    return;
-  }
-  const b = e.target.closest("[data-quien-borrar]");
-  if (b && confirm("¿Borrar tu pregunta (y sus respuestas)?")) {
-    const pid = b.dataset.quienBorrar;
-    guardar(`${yo} borra una pregunta`, (d) => borrarPreguntaQuien(d, pid, yo));
-  }
-});
-$("quien-ronda").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-quien-voto]");
-  if (!b) return;
-  const candidato = b.dataset.quienVoto;
-  guardar(`${yo} vota en ¿Quién lo dijo?`, (d) => votarQuien(d, yo, candidato));
-});
-
-// Premios
-$("premio-anadir").addEventListener("click", () => {
-  const texto = $("premio-nuevo").value.trim();
-  if (!texto) return;
-  $("premio-nuevo").value = "";
-  const c = { id: nuevoId(), texto, autor: yo };
-  guardar(`${yo} propone un premio`, (d) => anadirCategoria(d, c));
-});
-$("premios-lista").addEventListener("change", (e) => {
-  const s = e.target.closest("[data-premio-voto]");
-  if (!s) return;
-  const cid = s.dataset.premioVoto, candidato = s.value;
-  s.blur();
-  guardar(`${yo} vota un premio`, (d) => votarPremio(d, cid, yo, candidato));
-});
-$("premios-lista").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-premio-borrar]");
-  if (!b || !confirm("¿Borrar esta categoría y sus votos?")) return;
-  const cid = b.dataset.premioBorrar;
-  guardar(`${yo} borra un premio`, (d) => borrarCategoria(d, cid, yo));
-});
-
-// Predicciones
-$("predic-anadir").addEventListener("click", () => {
-  const texto = $("predic-texto").value.trim();
-  if (!texto) return;
-  $("predic-texto").value = "";
-  const p = { id: nuevoId(), nombre: yo, texto, fecha: new Date().toISOString() };
-  guardar(`${yo} guarda una predicción`, (d) => anadirPrediccion(d, p));
-  aviso("Predicción guardada en secreto 🔮");
-});
-$("predic-lista").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-predic-borrar]");
-  if (!b || !confirm("¿Borrar tu predicción?")) return;
-  const id = b.dataset.predicBorrar;
-  guardar(`${yo} borra una predicción`, (d) => borrarPrediccion(d, id, yo));
-});
-
-// Controles de la tele (todos los juegos)
-$("fie-juego").addEventListener("click", (e) => {
-  if (!puedeDirigir()) return;
-  if (controlesFuror(e)) return;
-  const q = e.target.closest("[data-quien-accion]");
-  if (q) {
-    const acc = q.dataset.quienAccion;
-    if (acc === "revelar") guardar("Se revela quién lo dijo", revelarQuien);
-    if (acc === "siguiente") {
-      const elegida = alAzar(pendientesQuien());
-      if (elegida) guardar("Siguiente respuesta", (d) => siguienteQuien(d, elegida));
-    }
-    if (acc === "reiniciar" && confirm("¿Reiniciar ¿Quién lo dijo? (se borra el marcador)")) guardar("Se reinicia ¿Quién lo dijo?", reiniciarQuien);
-    return;
-  }
-  const pr = e.target.closest("[data-premio-revelar]");
-  if (pr) { revelarPremioConRedoble(pr.dataset.premioRevelar); return; }
-  if (e.target.closest("[data-premio-ocultar]") && confirm("¿Ocultar todos los ganadores?")) { guardar("Se ocultan los premios", ocultarPremios); return; }
-  const pd = e.target.closest("[data-predic-accion]");
-  if (pd) {
-    const si = pd.dataset.predicAccion === "revelar";
-    if (si && !confirm("¿Revelar todas las predicciones?")) return;
-    guardar(si ? "Se revelan las predicciones" : "Se esconden las predicciones", (d) => revelarPredicciones(d, si));
-  }
-});
-
-// Presentaciones
-$("cha-pres-subir").addEventListener("click", pulsarSubirPresentacion);
-$("cha-pres-quitar").addEventListener("click", pulsarQuitarPresentacion);
-$("cha-pres-ver").addEventListener("click", () => {
-  const mia = datos.charlas.find((c) => c.nombre === yo);
-  if (mia && mia.presentacion) lanzarPresentacion(mia.presentacion);
-});
-$("fie-presenta-info").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-lanzar]");
-  if (b) lanzarPresentacion(b.dataset.lanzar);
-});
-$("visor-cerrar").addEventListener("click", cerrarPresentacion);
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("visor").hidden) cerrarPresentacion(); });
 
 // --- Bote de la cena ---
 $("bote-guardar").addEventListener("click", pulsarGuardarGasto);
@@ -4306,8 +3345,6 @@ async function arrancar() {
   if (!datos.ajustes.rondaEnero) guardar("Empieza la votación de la nueva fiesta (lo de diciembre se guarda)", nuevaRonda);
   if (!datos.ajustes.temasIniciales) guardar("Temas iniciales de la nueva fiesta", sembrarTemas);
   if (!datos.ajustes.limpiezaEdu31) guardar("Se quita el voto de Edu del 31 de diciembre", quitarVotoEdu31);
-  document.body.classList.toggle("es-tele", esTele());
-  ponerVista(vistaFiesta);
   if (yo) { mostrar("p-app"); pintar(); }
   else { mostrar("p-nombre"); pintarSelectorNombre(); }
 }
