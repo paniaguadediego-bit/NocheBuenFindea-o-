@@ -875,8 +875,8 @@
     <section id="t-fechas" data-tab>
       <!-- Banner con la fecha de la fiesta (la oficial, o la que va ganando) -->
       <!-- Regalo con la fecha y el tema por descubrir (mientras los votos son secretos) -->
-      <div id="regalo" class="regalo" hidden></div>
       <div id="banner-fecha"></div>
+      <div id="regalo" class="regalo" hidden></div>
 
       <!-- Gancho: el plan de la noche (lo que se va a hacer y los juegos) -->
       <div id="plan-noche"></div>
@@ -889,7 +889,7 @@
           <h3 id="cal-titulo">Enero – Marzo 2027</h3>
         </div>
         <div id="cal-rejilla" class="cal-rejilla"></div>
-        <p class="suave" style="margin:6px 0 0">Toca un sábado o domingo para votarlo. Tu voto es secreto hasta que se abra el regalo 🎁.</p>
+        <p class="suave" style="margin:6px 0 0">Toca un sábado o domingo para votarlo. Los votos de los días se ven; los del tema son secretos hasta abrir el regalo 🎁.</p>
       </div>
 
       <!-- Leyenda: cómo puntúa cada bola -->
@@ -1097,7 +1097,7 @@ const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
 // Versión de la app: súbela en cada cambio (se ve al final de cada pestaña)
-const VERSION = "1.63";
+const VERSION = "1.64";
 const VERSION_FECHA = "20 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
@@ -1825,7 +1825,7 @@ function recuento(fechaId) {
   return r;
 }
 
-// ¿Los votos son secretos todavía? (hasta que Pablo abre el regalo o hay fecha oficial)
+// ¿Los votos del TEMA son secretos todavía? (hasta que Pablo abre el regalo o hay fecha oficial). Los votos de los días son siempre públicos.
 function votacionSecreta() { return !datos.evento.abierto && !datos.evento.fechaOficial; }
 // Quiénes cuentan para el regalo (sin Ammar) y si ya han votado algo (sí, si hace falta o no)
 function votantesRegalo() { return jugadores().filter((n) => !nombreOculto(n)); }
@@ -1833,8 +1833,8 @@ function haVotadoDia(n) {
   return Object.values(datos.votos).some((v) => ["si", "quizas", "no"].includes(tipoVoto((v || {})[n])));
 }
 function haVotadoTema(n) { return Object.values(datos.temas.votos).some((v) => v.includes(n)); }
-// Cuenta como "ha votado" quien ha votado un día y ha marcado algún tema
-function haVotado(n) { return haVotadoDia(n) && haVotadoTema(n); }
+// Para el regalo cuenta como "ha votado" quien ha marcado algún tema (los días se ven siempre)
+function haVotado(n) { return haVotadoTema(n); }
 // Votos de un tema (sin los ocultos) y tema(s) ganador(es): los que más marcas tienen
 function votosTema(id) { return (datos.temas.votos[id] || []).filter((n) => !nombreOculto(n)); }
 function temaGanador() {
@@ -1852,7 +1852,6 @@ function recuentoMio(fechaId) {
 
 function pintarRegalo(secreto) {
   const cont = $("regalo");
-  $("banner-fecha").hidden = secreto;
   cont.hidden = !secreto;
   if (!secreto) { cont.innerHTML = ""; return; }
   const gente = votantesRegalo();
@@ -1862,24 +1861,24 @@ function pintarRegalo(secreto) {
   const todos = gente.length > 0 && !faltan.length;
   const casi = !todos && faltan.length > 0 && faltan.length <= 2 && votaron > 0;
   const ini = calcularIniciales(gente);
-  const titulo = todos ? "🎁 ¡Todos han votado!" : casi ? "🎁 ¡Casi, casi…!" : "🎁 ¡Hay un regalo esperando!";
+  const titulo = todos ? "🎁 ¡Todos han elegido tema!" : casi ? "🎁 ¡Casi, casi…!" : "🎁 ¡Hay un tema sorpresa!";
   const sub = todos ? (soyOrganizador() ? "Ya puedes abrirlo cuando quieras" : "Pablo lo abrirá cuando quiera")
-    : casi ? `Falta ${faltan.map(esc).join(" y ")} 👀` : "Dentro están la fecha y el tema de la próxima fiesta";
-  const cuenta = todos ? "🎉 ¡Listo para abrir!" : `Faltan ${faltan.length} ${faltan.length === 1 ? "voto" : "votos"} para abrirlo`;
-  const miEstado = haVotado(yo) ? "✅ Ya has votado día y tema. Puedes cambiarlos cuando quieras."
-    : `👉 Te falta ${haVotadoDia(yo) ? "elegir tema" : haVotadoTema(yo) ? "votar un día" : "votar un día y elegir tema"}.`;
+    : casi ? `Falta ${faltan.map(esc).join(" y ")} 👀` : "Dentro está el tema de la próxima fiesta";
+  const cuenta = todos ? "🎉 ¡Listo para abrir!" : `Faltan ${faltan.length} ${faltan.length === 1 ? "persona" : "personas"} por elegir tema`;
+  const miEstado = haVotado(yo) ? "✅ Ya has elegido tema. Puedes cambiarlo cuando quieras."
+    : "👉 Te falta marcar algún tema.";
   cont.innerHTML = `
     <h2>${titulo}</h2>
     <p>${sub}</p>
     <div class="rg-caja${casi || todos ? " casi" : ""}" aria-hidden="true"><div class="rg-cuerpo"></div><div class="rg-cinta"></div><div class="rg-tapa"></div><div class="rg-lazo"><i></i><i></i></div><div class="rg-interr">?</div></div>
     <div class="rg-barra" role="progressbar" aria-valuemin="0" aria-valuemax="${gente.length}" aria-valuenow="${votaron}"><span style="width:${Math.max(pct, 8)}%">${votaron}/${gente.length}</span></div>
     <div class="rg-cuenta">${cuenta}</div>
-    <div class="rg-tema">🎭 Tema: ¡sorpresa! ❓ <span style="opacity:.8">(se vota junto con el día)</span></div>
+    <div class="rg-tema">🎭 Tema: ¡sorpresa! ❓ <span style="opacity:.8">(elige abajo, en "¿Qué tema?")</span></div>
     ${yo ? `<div class="rg-yo">${miEstado}</div>` : ""}
     <div class="puntos-fila" style="justify-content:center;margin-top:10px">${gente.map((n) => haVotado(n)
       ? `<span class="punto si" title="${esc(n)}: ya ha votado">${esc(ini[n] || n.charAt(0))}</span>`
       : `<span class="punto falta" title="${esc(n)}: aún no ha votado">${esc(ini[n] || n.charAt(0))}</span>`).join("")}</div>
-    <p style="font-size:12px;margin-top:6px;opacity:.8">🔒 Solo se ve quién ha votado (día y tema), no lo que ha votado.</p>
+    <p style="font-size:12px;margin-top:6px;opacity:.8">🔒 Solo se ve quién ha elegido tema, no cuáles ha marcado.</p>
     ${soyOrganizador() ? `<button class="btn btn-rojo" data-abrir-regalo style="margin-top:10px">🎁 Abrir el regalo</button>` : ""}`;
 }
 
@@ -1903,7 +1902,7 @@ function pintarTemas(secreto) {
       ${puedeBorrar ? `<button class="icono" data-tema-borrar="${esc(t.id)}" aria-label="Borrar ${esc(t.texto)}">🗑️</button>` : ""}
     </div>`;
   }).join("");
-  const nota = secreto ? "Marca todos los que te gusten. 🔒 Tus votos son secretos hasta que se abra el regalo." : "Así han quedado los temas (👑 = el que más gusta).";
+  const nota = secreto ? "Marca todos los que te gusten. 🔒 Los votos de tema son secretos hasta que se abra el regalo." : "Así han quedado los temas (👑 = el que más gusta).";
   ponerHtml(el, `<div class="tarjeta">
       <h3>🎭 ¿Qué tema? <span class="suave">(elige varios)</span></h3>
       <p class="suave" style="margin:-4px 0 4px">${nota}</p>
@@ -1917,17 +1916,18 @@ function pintarTemas(secreto) {
 
 let eraSecreto = null; // para saber cuándo se acaba de abrir el regalo
 function pintarFechas() {
-  const secreto = votacionSecreta();
-  if (eraSecreto === true && !secreto) aviso("🎉 ¡Pablo ha abierto el regalo!");
-  eraSecreto = secreto;
+  const temaOculto = votacionSecreta();   // solo el tema es secreto
+  const secreto = false;                  // los votos de los días se ven siempre
+  if (eraSecreto === true && !temaOculto) aviso("🎉 ¡Pablo ha abierto el regalo!");
+  eraSecreto = temaOculto;
   const fechas = datos.fechas.filter((f) => fechaVisible(f.id) && ((dentroDelCalendario(f.id) && !esEntreSemana(f.id)) || f.id === datos.evento.fechaOficial))
     .filter((f) => !secreto || votoDe(f.id, yo)) // en secreto solo salen las fechas que has votado tú
     .map((f) => ({ ...f, r: secreto ? recuentoMio(f.id) : recuento(f.id) }));
   const ini = calcularIniciales([...datos.participantes, ...fechas.flatMap((f) => Object.keys(datos.votos[f.id] || {}))]);
   pintarCalendario(fechas, ini, secreto);
   pintarDia();
-  pintarRegalo(secreto);
-  pintarTemas(secreto);
+  pintarRegalo(temaOculto);
+  pintarTemas(temaOculto);
   if (secreto) {
     // Nada de gráfica, ranking ni "faltan por votar": solo tus votos
     $("fechas-grafica").innerHTML = "";
@@ -2070,7 +2070,7 @@ function pintarPlanNoche() {
 // Banner grande encima del calendario: la fecha oficial; si no hay, "por decidir" y la que va ganando
 function pintarBannerFecha(ganando) {
   const oficial = datos.evento.fechaOficial;
-  const gt = temaGanador();
+  const gt = votacionSecreta() ? [] : temaGanador();
   const tema = gt.length ? `<span class="bf-lugar">🎭 Tema: ${gt.map((t) => esc(t.texto)).join(" / ")}</span>` : "";
   const lugar = (datos.evento.lugar ? `<span class="bf-lugar">📍 ${esc(datos.evento.lugar)}</span>` : "") + tema;
   if (oficial) {
@@ -2091,7 +2091,7 @@ function pintarBannerFecha(ganando) {
       <div class="banner-fecha">
         <div class="bf-hoja"><span class="bf-mes-corto">${p ? p.mes.slice(0, 3).toUpperCase() : "¿?"}</span><span class="bf-num">${p ? p.num : "?"}</span></div>
         <div class="bf-texto">
-          <span class="bf-rotulo">${datos.evento.abierto ? "🎁 ¡Regalo abierto!" : "⏳ Fecha por decidir"}</span>
+          <span class="bf-rotulo">⏳ Fecha por decidir</span>
           <span class="bf-grande">${p ? `Va ganando el ${p.dia.toLowerCase()} ${p.num} de ${p.mes}` : "¡Vota en el calendario!"}</span>
           ${p ? `<span class="bf-lugar">👑 ${ganando.r.puntos} puntos</span>` : ""}
           ${tema}
@@ -2586,10 +2586,7 @@ function pintarDia() {
   const esCandidata = fechaVisible(id);
   const mio = votoDe(id, yo);
   $("dia-titulo").textContent = `📅 ${etiquetaFecha(id)}`;
-  if (votacionSecreta()) {
-    $("dia-info").innerHTML = mio ? `Tu voto: <b>${TEXTO_VOTO[mio]}</b> · es secreto hasta que se abra el regalo 🎁`
-      : "Tu voto es secreto hasta que se abra el regalo 🎁. Elige cómo te viene este día.";
-  } else if (esCandidata) {
+  if (esCandidata) {
     const r = recuento(id);
     const ini = calcularIniciales([...datos.participantes, ...Object.keys(datos.votos[id] || {})]);
     $("dia-info").innerHTML = `${estaAnulada(r) ? `<b class="veto-texto">❌ Anulado</b> (${r.no.length} "No")` : `${r.puntos} pts`}${r.si.length + r.quizas.length + r.no.length + r.nsnc.length ? "" : " · aún sin votos"}
@@ -3214,12 +3211,12 @@ $("temas").addEventListener("click", (e) => {
 });
 $("temas").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.id === "tema-texto") pulsarProponerTema(); });
 
-// Pablo abre el regalo (se ven los votos y la fecha ganadora)
+// Pablo abre el regalo (se ven los votos del tema y el tema ganador)
 $("regalo").addEventListener("click", (e) => {
   if (!e.target.closest("[data-abrir-regalo]") || !soyOrganizador()) return;
   const faltan = votantesRegalo().filter((n) => !haVotado(n));
   const aviso1 = faltan.length ? `Todavía faltan por votar: ${faltan.join(", ")}.\n\n` : "";
-  if (!confirm(`${aviso1}¿Abrir el regalo? Se verán todos los votos y la fecha ganadora, y ya no se puede volver a tapar.`)) return;
+  if (!confirm(`${aviso1}¿Abrir el regalo? Se verán los votos del tema y el tema ganador, y ya no se puede volver a tapar.`)) return;
   guardar("Pablo abre el regalo", (d) => abrirRegalo(d, yo));
 });
 
