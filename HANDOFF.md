@@ -29,6 +29,7 @@ Esperar la próxima petición de Pablo. Antes de tocar nada: `git fetch -q origi
 ## 5. Restricciones activas
 - **No tocar el bote de la cena** (Comida: reparto, Bizums, tickets) salvo petición expresa de Pablo.
 - La clave del grupo (`#k=` / token de GitHub) NUNCA va en archivos ni en servicios externos.
+- **Fusionar siempre en `main`** (orden de Pablo): también los cambios que solo tocan documentos, como este HANDOFF.md.
 - Cada cambio: subir VERSION y VERSION_FECHA, actualizar CLAUDE.md, probar, commit, push a `claude/new-session-tw4g22`, PR y fusión con `gh api` (GraphQL no funciona). Pablo autoriza commit, push y fusionar sin pedir permiso.
 - Acabar cada respuesta con "📌 Versión X — resumen" y explicar cómo probarlo desde el móvil.
 - Pablo prefiere preguntas aclaratorias antes de programar y analogías.

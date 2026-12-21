@@ -131,3 +131,4 @@ El dueño del repo (Pablo) la mantiene desde Claude Code en el móvil. Mantén t
 - En cada cambio, subir VERSION (y VERSION_FECHA) al principio del script: es la versión que se ve al final de cada pestaña (1.27 = cambio fusionado n.º 27).
 - Al terminar cada cambio, acabar la respuesta a Pablo con una línea breve de la versión, por ejemplo: "📌 Versión 1.30 — bolas en horizontal por parejas". Si solo cambian documentos y no la app, decir que la versión sigue igual.
 - Pablo autoriza a hacer commit, push y fusionar PRs en este repo sin pedir permiso, salvo que diga lo contrario.
+- Fusionar siempre en `main` cada cambio (también los que solo tocan documentos, como HANDOFF.md), sin dejarlo a medias en la rama.
