@@ -21,7 +21,7 @@ El dueño del repo (Pablo) la mantiene desde Claude Code en el móvil. Mantén t
 - Es un token fine-grained de GitHub con permiso Contents: Read and write solo sobre `nochebuen-datos`.
 - NUNCA va en el código ni en este repo.
 - Llega en un enlace: https://paniaguadediego-bit.github.io/{REPO_APP}/#k=CLAVE. Al cargar, la app la guarda en localStorage, la quita de la URL con history.replaceState y sigue.
-- Sin clave guardada, la app muestra una pantalla amable: "Abre el enlace que se ha compartido en el grupo de WhatsApp".
+- Sin clave guardada, la app muestra una pantalla amable: "Abre el enlace que se ha compartido en el grupo de WhatsApp". Desde la v1.69 esa pantalla tiene una caja para pegar el enlace completo (con `#k=`) y un botón "Entrar": guarda la clave y arranca.
 - Si la API responde 401 o 403, avisar de que la clave ha caducado o no es válida y pedir el enlace nuevo.
 
 ## Identidad (sin cuentas)

@@ -815,6 +815,11 @@
     <h1>NocheBuenFindeaño</h1>
     <p>Abre el enlace que se ha compartido en el grupo de WhatsApp.</p>
     <p class="suave">Es la llave para entrar. Solo hace falta abrirlo una vez en cada móvil.</p>
+    <!-- Caja para pegar el enlace con la clave si abrirlo no ha funcionado -->
+    <p class="suave">¿No se abre bien? Pega aquí el enlace completo:</p>
+    <input id="enlace-clave" type="text" placeholder="https://…#k=…" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%;font-size:16px;padding:10px;margin:6px 0;box-sizing:border-box">
+    <button id="btn-enlace-clave" class="btn btn-verde">Entrar</button>
+    <p id="enlace-error" class="suave" hidden>Ese enlace no tiene la llave. Copia el enlace entero del grupo.</p>
   </div>
 </section>
 
@@ -1100,8 +1105,8 @@ const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
 // Versión de la app: súbela en cada cambio (se ve al final de cada pestaña)
-const VERSION = "1.68";
-const VERSION_FECHA = "20 dic 2026";
+const VERSION = "1.69";
+const VERSION_FECHA = "21 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
 // Solo esta persona puede marcar la fecha oficial
@@ -3313,6 +3318,15 @@ $("charlas-lista").addEventListener("click", (e) => {
 });
 
 $("btn-reintentar").addEventListener("click", arrancar);
+
+// Pegar el enlace con la clave (#k=...) en la pantalla "Abre el enlace…"
+$("btn-enlace-clave").addEventListener("click", () => {
+  const m = $("enlace-clave").value.match(/[#&?]k=([^&\s]+)/);
+  if (!m) { $("enlace-error").hidden = false; return; }
+  guardarLocal("nb_clave", decodeURIComponent(m[1]).trim());
+  $("enlace-clave").value = "";
+  arrancar();
+});
 
 /* =====================================================================
    ARRANQUE
