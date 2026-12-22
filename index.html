@@ -816,10 +816,12 @@
     <p>Abre el enlace que se ha compartido en el grupo de WhatsApp.</p>
     <p class="suave">Es la llave para entrar. Solo hace falta abrirlo una vez en cada móvil.</p>
     <!-- Caja para pegar el enlace con la clave si abrirlo no ha funcionado -->
-    <p class="suave">¿No se abre bien? Pega aquí el enlace completo:</p>
-    <input id="enlace-clave" type="text" placeholder="https://…#k=…" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%;font-size:16px;padding:10px;margin:6px 0;box-sizing:border-box">
-    <button id="btn-enlace-clave" class="btn btn-verde">Entrar</button>
-    <p id="enlace-error" class="suave" hidden>Ese enlace no tiene la llave. Copia el enlace entero del grupo.</p>
+    <form class="pega-clave">
+      <label class="suave">¿No se abre bien? Pega aquí el enlace completo:
+        <input class="campo" type="text" placeholder="https://…#k=…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <button class="btn btn-verde">Entrar</button>
+      <p class="error-texto" hidden>Ese enlace no tiene la llave o está incompleto. Copia el enlace entero del grupo.</p>
+    </form>
   </div>
 </section>
 
@@ -830,6 +832,13 @@
     <h1>La llave no funciona</h1>
     <p>La clave ha caducado o no es válida.</p>
     <p>Pide el enlace nuevo en el grupo de WhatsApp y ábrelo.</p>
+    <!-- Caja para pegar el enlace con la clave si abrirlo no ha funcionado -->
+    <form class="pega-clave">
+      <label class="suave">¿No se abre bien? Pega aquí el enlace completo:
+        <input class="campo" type="text" placeholder="https://…#k=…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <button class="btn btn-verde">Entrar</button>
+      <p class="error-texto" hidden>Ese enlace no tiene la llave o está incompleto. Copia el enlace entero del grupo.</p>
+    </form>
   </div>
 </section>
 
@@ -1105,7 +1114,7 @@ const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
 // Versión de la app: súbela en cada cambio (se ve al final de cada pestaña)
-const VERSION = "1.70";
+const VERSION = "1.71";
 const VERSION_FECHA = "22 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
@@ -1864,8 +1873,8 @@ function recuento(fechaId) {
   return r;
 }
 
-// ¿Los votos del TEMA son secretos todavía? (hasta que Pablo abre el regalo o hay fecha oficial). Los votos de los días son siempre públicos.
-function votacionSecreta() { return !datos.evento.abierto && !datos.evento.fechaOficial; }
+// ¿Los votos del TEMA son secretos todavía? (hasta que Pablo abre el regalo, aunque ya haya fecha oficial). Los votos de los días son siempre públicos.
+function votacionSecreta() { return !datos.evento.abierto; }
 // Quiénes cuentan para el regalo (sin Ammar) y si ya han votado algo (sí, si hace falta o no)
 function votantesRegalo() { return jugadores().filter((n) => !nombreOculto(n)); }
 function haVotadoDia(n) {
@@ -1959,11 +1968,14 @@ function pintarFechas() {
   const secreto = false;                  // los votos de los días se ven siempre
   if (eraSecreto === true && !temaOculto) aviso("🎉 ¡Pablo ha abierto el regalo!");
   eraSecreto = temaOculto;
-  const fechas = datos.fechas.filter((f) => fechaVisible(f.id) && ((dentroDelCalendario(f.id) && !esEntreSemana(f.id)) || f.id === datos.evento.fechaOficial))
+  const conVotos = datos.fechas.filter((f) => fechaVisible(f.id) && ((dentroDelCalendario(f.id) && !esEntreSemana(f.id)) || f.id === datos.evento.fechaOficial))
     .filter((f) => !secreto || votoDe(f.id, yo)) // en secreto solo salen las fechas que has votado tú
     .map((f) => ({ ...f, r: secreto ? recuentoMio(f.id) : recuento(f.id) }));
-  const ini = calcularIniciales([...datos.participantes, ...fechas.flatMap((f) => Object.keys(datos.votos[f.id] || {}))]);
-  pintarCalendario(fechas, ini, secreto);
+  const ini = calcularIniciales([...datos.participantes, ...conVotos.flatMap((f) => Object.keys(datos.votos[f.id] || {}))]);
+  // Las fechas que ya han pasado se ven en el calendario, pero no compiten (ni ranking, ni gráfica, ni "faltan")
+  const idHoy = idDeHoy();
+  const fechas = conVotos.filter((f) => f.id >= idHoy || f.id === datos.evento.fechaOficial);
+  pintarCalendario(conVotos, ini, secreto);
   pintarDia();
   pintarRegalo(temaOculto);
   pintarTemas(temaOculto);
@@ -2195,9 +2207,14 @@ function dentroDelCalendario(id) {
   return f >= CAL_INICIO && f <= CAL_FIN;
 }
 
-function pintarCalendario(fechas, ini, secreto) {
+// Id del día de hoy ("2027-02-01")
+function idDeHoy() {
   const hoy = new Date();
-  const idHoy = idDeDia(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+  return idDeDia(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+}
+
+function pintarCalendario(fechas, ini, secreto) {
+  const idHoy = idDeHoy();
   const porId = Object.fromEntries(fechas.map((f) => [f.id, f]));
   const oficial = datos.evento.fechaOficial;
 
@@ -2213,7 +2230,7 @@ function pintarCalendario(fechas, ini, secreto) {
     if (f && !secreto && estaAnulada(f.r)) clases.push("anulada");
     if (id === oficial) clases.push("oficial");
     if (id === idHoy) clases.push("hoy");
-    const pasado = id < idHoy && !f;
+    const pasado = id < idHoy && id !== oficial; // los días que ya han pasado no se votan
     if (pasado) clases.push("pasado");
     const laborable = esEntreSemana(id) && id !== oficial; // de lunes a viernes no se vota
     if (laborable) clases.push("laborable");
@@ -2823,6 +2840,14 @@ async function pulsarAnadirVideo() {
   guardar(`${yo} añade un vídeo`, (d) => anadirVideo(d, v));
 }
 
+// Cambia lo que suena poniendo un marco nuevo. (Si solo se cambiara su `src`, quedaría apuntado en el
+// historial y el botón "atrás" volvería a poner el vídeo con el reproductor ya cerrado.)
+function cambiarMarco(url) {
+  const viejo = $("reproductor-marco"), nuevo = viejo.cloneNode(false);
+  if (url) nuevo.src = url; else nuevo.removeAttribute("src");
+  viejo.replaceWith(nuevo);
+}
+
 // Pone un vídeo y, detrás, el resto de la lista en orden
 function ponerVideo(id) {
   const i = datos.videos.findIndex((v) => v.id === id);
@@ -2831,7 +2856,7 @@ function ponerVideo(id) {
   const siguientes = [...datos.videos.slice(i + 1), ...datos.videos.slice(0, i)].map((x) => x.yt).join(",");
   const params = new URLSearchParams({ autoplay: "1", playsinline: "1", rel: "0", modestbranding: "1" });
   if (siguientes) params.set("playlist", siguientes);
-  $("reproductor-marco").src = `https://www.youtube-nocookie.com/embed/${v.yt}?${params}`;
+  cambiarMarco(`https://www.youtube-nocookie.com/embed/${v.yt}?${params}`);
   $("reproductor-titulo").textContent = `📻 ${v.titulo}`;
   $("reproductor").hidden = false;
   videoSonando = id;
@@ -2839,7 +2864,7 @@ function ponerVideo(id) {
 }
 
 function cerrarReproductor() {
-  $("reproductor-marco").src = "about:blank"; // así deja de sonar
+  cambiarMarco(null); // así deja de sonar
   $("reproductor").hidden = true;
   $("reproductor").classList.remove("grande");
   videoSonando = null;
@@ -3211,7 +3236,7 @@ function controlesFuror(e) {
   if (cu) { empezarCuentaFuror(Number(cu.dataset.furorCuentaBtn)); return true; }
   const ta = e.target.closest("[data-furor-tararea]");
   if (ta) {
-    const eq = ta.dataset.furorTararea, quien = alAzar(miembros(eq));
+    const eq = ta.dataset.furorTararea, quien = alAzar(miembros(eq).filter((n) => normalizar(n) !== normalizar(ORGANIZADOR))); // Pablo no: su pantalla se ve en la tele
     if (!quien) { aviso("No hay nadie en ese equipo"); return true; }
     const item = siguienteFuror("tararea");
     clearInterval(cuentaFuror.intervalo); cuentaFuror.intervalo = null;
@@ -3237,6 +3262,7 @@ function pulsarProponerTema() {
   const texto = caja.value.trim().slice(0, 40);
   if (!texto) return;
   caja.value = "";
+  caja.blur(); // si se queda el cursor dentro, la lista no se repinta
   const nuevo = { id: nuevoId(), texto, autor: yo };
   guardar(`${yo} propone el tema ${texto}`, (d) => anadirTema(d, nuevo));
 }
@@ -3348,23 +3374,32 @@ $("charlas-lista").addEventListener("click", (e) => {
 
 $("btn-reintentar").addEventListener("click", arrancar);
 
-// Pegar el enlace con la clave (#k=...) en la pantalla "Abre el enlace…"
-$("btn-enlace-clave").addEventListener("click", () => {
-  const m = $("enlace-clave").value.match(/[#&?]k=([^&\s]+)/);
-  if (!m) { $("enlace-error").hidden = false; return; }
-  guardarLocal("nb_clave", decodeURIComponent(m[1]).trim());
-  $("enlace-clave").value = "";
+// Saca la clave de un enlace (…#k=CLAVE), o null si no la tiene o está mal copiada
+function claveDeEnlace(texto) {
+  const m = String(texto).match(/[#&?]k=([^&\s]+)/);
+  try { return (m && decodeURIComponent(m[1]).trim()) || null; } catch (e) { return null; }
+}
+// Pegar el enlace con la clave (en "Abre el enlace…" y en "La llave no funciona")
+document.querySelectorAll(".pega-clave").forEach((f) => f.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const nueva = claveDeEnlace(f.querySelector("input").value);
+  f.querySelector(".error-texto").hidden = !!nueva;
+  if (!nueva) return;
+  guardarLocal("nb_clave", nueva);
+  f.reset();
   arrancar();
-});
+}));
+// Si se abre el enlace nuevo en la misma pestaña, la página no se recarga: lo miramos aquí
+window.addEventListener("hashchange", () => { if (claveDeEnlace(location.hash)) arrancar(); });
 
 /* =====================================================================
    ARRANQUE
    ===================================================================== */
 async function arrancar() {
   // 1. ¿Viene la clave en el enlace (#k=...)? La guardamos y la quitamos de la URL.
-  const m = location.hash.match(/[#&]k=([^&]+)/);
-  if (m) {
-    clave = decodeURIComponent(m[1]).trim();
+  const nueva = claveDeEnlace(location.hash);
+  if (nueva) {
+    clave = nueva;
     guardarLocal("nb_clave", clave);
     history.replaceState(null, "", location.pathname + location.search);
   } else {
