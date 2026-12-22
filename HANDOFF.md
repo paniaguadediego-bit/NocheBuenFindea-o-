@@ -1,7 +1,7 @@
 # HANDOFF — NocheBuenFindeaño
 
 ## 1. Estado
-App web de un solo `index.html` (GitHub Pages) para la fiesta NocheBuenFindeaño de Pablo. Versión: **1.71** (VERSION_FECHA "22 dic 2026"), todo fusionado en `main`.
+App web de un solo `index.html` (GitHub Pages) para la fiesta NocheBuenFindeaño de Pablo. Versión: **1.72** (VERSION_FECHA "22 dic 2026"), todo fusionado en `main`.
 
 ## 2. Hecho en esta sesión (v1.57 → v1.68)
 - 1.57: foto del ticket por gasto en el bote (`index.html`).
@@ -21,12 +21,12 @@ App web de un solo `index.html` (GitHub Pages) para la fiesta NocheBuenFindeaño
 - 1.69: caja para pegar el enlace con la clave.
 - 1.70 (auditoría): datos.json dañado no se sobrescribe; un "rate limit" no borra la clave; si falla un guardado se deshace en pantalla.
 - 1.71 (auditoría): el tema sigue secreto con fecha oficial; las fechas pasadas no compiten; Pablo fuera del sorteo de Tararea; tema con Intro se ve; vídeo cerrado no revive con "atrás"; caja de clave también en "La llave no funciona".
+- 1.72 (auditoría, pedido por Pablo): Bizum doble y casillas de "¿Quién pagó?" al cambiar de nombre o añadirse.
 
 ## 3. Siguiente paso exacto
-Esperar la próxima petición de Pablo. Antes de tocar nada: `git fetch -q origin main && git checkout -q -B claude/new-session-tw4g22 origin/main`, resumir el plan en pocas líneas y subir VERSION a 1.72 en el cambio que toque.
+Esperar la próxima petición de Pablo. Antes de tocar nada: `git fetch -q origin main && git checkout -q -B claude/new-session-tw4g22 origin/main`, resumir el plan en pocas líneas y subir VERSION a 1.73 en el cambio que toque.
 
 ## 4. Decisiones abiertas (esperan a Pablo)
-- Fallos del bote encontrados en la auditoría y SIN arreglar (Pablo pidió no tocar el bote): (a) si dos personas pulsan "✅ Hecho" casi a la vez, el Bizum se apunta dos veces; (b) al cambiar de nombre, "¿Quién pagó?" sigue marcando a la persona anterior, y quien se añade nuevo no sale marcado.
 - Limpieza de estilos sin uso (~37 clases) y de partes antiguas de CLAUDE.md.
 
 ## 5. Restricciones activas
