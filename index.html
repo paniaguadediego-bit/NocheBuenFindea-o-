@@ -1114,7 +1114,7 @@ const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
 // Versión de la app: súbela en cada cambio (se ve al final de cada pestaña)
-const VERSION = "1.71";
+const VERSION = "1.72";
 const VERSION_FECHA = "22 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
@@ -1796,7 +1796,10 @@ function actualizarBloqueNuevo() {
 }
 
 function entrarComo(nombre) {
+  // Si cambia la persona, el formulario del bote empieza de cero ("¿Quién pagó?" pasa a ser la nueva)
+  const otra = nombre !== yo;
   yo = nombre;
+  if (otra) limpiarFormBote();
   guardarLocal("nb_nombre", nombre);
   mostrar("p-app");
   pintar();
@@ -2285,7 +2288,15 @@ function ponerTicket(d, id, quien, ruta) {
   if (!g || !puedeTocar(g, quien)) return false;
   g.ticket = ruta;
 }
-function anadirPago(d, pago) { d.pagos.push(pago); }
+// Marcar un Bizum como hecho. `vistos` son los pagos que veía quien pulsa: si mientras tanto alguien
+// ya apuntó este mismo (o ya no se debe ese dinero), no se apunta otra vez.
+function anadirPago(d, pago, vistos) {
+  const mismo = (p) => p.de === pago.de && p.para === pago.para && p.importe === pago.importe;
+  if (d.pagos.some((p) => mismo(p) && !vistos.includes(p.id))) return false;
+  const { saldo } = saldosBote(d);
+  if (-(saldo[pago.de] || 0) < pago.importe || (saldo[pago.para] || 0) < pago.importe) return false;
+  d.pagos.push(pago);
+}
 function borrarPago(d, id) {
   const antes = d.pagos.length;
   d.pagos = d.pagos.filter((x) => x.id !== id);
@@ -2293,10 +2304,10 @@ function borrarPago(d, id) {
 }
 
 // Saldo de cada uno en céntimos: positivo = le deben, negativo = debe
-function saldosBote() {
+function saldosBote(d = datos) {
   const saldo = {}, puesto = {}, toca = {};
   const sumar = (o, n, c) => { o[n] = (o[n] || 0) + c; };
-  for (const g of datos.gastos) {
+  for (const g of d.gastos) {
     const entre = [...g.entre].sort((a, b) => a.localeCompare(b, "es"));
     if (!entre.length) continue;
     const parte = Math.floor(g.importe / entre.length);
@@ -2311,7 +2322,7 @@ function saldosBote() {
       sumar(toca, n, c); sumar(saldo, n, -c);
     }
   }
-  for (const p of datos.pagos) { sumar(saldo, p.de, p.importe); sumar(saldo, p.para, -p.importe); }
+  for (const p of d.pagos) { sumar(saldo, p.de, p.importe); sumar(saldo, p.para, -p.importe); }
   return { saldo, puesto, toca };
 }
 // El mínimo de Bizums: el que más debe paga al que más le deben, y así hasta cuadrar
@@ -2336,12 +2347,16 @@ function pintarFormBote() {
   const gente = genteBote(), clave = gente.join("|");
   const caja = $("bote-entre");
   if (caja.dataset.clave !== clave) {
-    const marcados = caja.dataset.clave ? new Set([...caja.querySelectorAll("input:checked")].map((i) => i.value)) : new Set(gente);
+    const casillas = [...caja.querySelectorAll("input")];
+    const marcados = caja.dataset.clave ? new Set(casillas.filter((i) => i.checked).map((i) => i.value)) : new Set(gente);
+    // Si estaba marcado todo el mundo, quien se acaba de añadir a la lista también entra en el reparto
+    if (!editandoGasto && casillas.length && casillas.every((i) => i.checked)) gente.forEach((n) => marcados.add(n));
     caja.innerHTML = gente.map((n) => `<label class="bote-chip"><input type="checkbox" value="${esc(n)}" ${marcados.has(n) ? "checked" : ""}> ${esc(n)}</label>`).join("");
     caja.dataset.clave = clave;
     // ¿Quién pagó?: por defecto, tú (se conserva lo marcado si la gente cambia)
     const pag = $("bote-pagan");
     const antes = pag.dataset.clave ? new Set([...pag.querySelectorAll("input:checked")].map((i) => i.value)) : new Set([yo]);
+    if (!editandoGasto && !antes.size) antes.add(yo); // sin nadie marcado (p. ej. acabas de añadirte): tú
     pag.innerHTML = gente.map((n) => `<label class="bote-chip"><input type="checkbox" value="${esc(n)}" ${antes.has(n) ? "checked" : ""}> ${esc(n)}</label>`).join("");
     pag.dataset.clave = clave;
   }
@@ -3341,9 +3356,15 @@ $("bote-lista").addEventListener("click", (e) => {
   if (he) {
     const [de, para, imp] = he.dataset.boteHecho.split("|");
     const importe = Number(imp);
+    const vistos = datos.pagos.map((p) => p.id);
     if (!confirm(`¿${de} ya ha pagado ${euros(importe)} a ${para}?`)) return;
     const pago = { id: nuevoId(), de, para, importe, fecha: new Date().toISOString(), apunta: yo };
-    guardar(`${de} paga ${euros(importe)} a ${para}`, (d) => anadirPago(d, pago));
+    let repetido = false;
+    guardar(`${de} paga ${euros(importe)} a ${para}`, (d) => {
+      const res = anadirPago(d, pago, vistos);
+      repetido = res === false;
+      return res;
+    }).then((ok) => { if (ok && repetido) aviso("Ese Bizum ya no estaba pendiente: no se apunta otra vez."); });
     return;
   }
   const dh = e.target.closest("[data-bote-deshacer]");
