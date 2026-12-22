@@ -4,11 +4,19 @@ App web para organizar la fiesta NocheBuenFindeaño: un grupo de amigos (11 de m
 
 El dueño del repo (Pablo) la mantiene desde Claude Code en el móvil. Mantén todo simple, comentado en español y fácil de tocar en cambios pequeños.
 
+## Qué hay en cada archivo
+
+- `index.html`: toda la app.
+- `CLAUDE.md` (este): las normas y cómo es la app **hoy**. Si algo no coincide con otro documento, manda este. Sin historia de versiones: para eso está git.
+- `HANDOFF.md`: solo el estado, lo último hecho y lo pendiente.
+- `prompt.md` y `guia.md`: textos para preparar las charlas, copiados también dentro de la app.
+- `compartir.jpg` e `icono.png`: imágenes (ver Arquitectura).
+
 ## Arquitectura (no cambiar sin consultar)
 
 - Un único `index.html` con HTML, CSS y JS inline, sin frameworks, sin build y sin dependencias externas, salvo Google Fonts (Fraunces, Shrikhand y Work Sans, con fuentes de respaldo). Se sirve con GitHub Pages desde este repo. Excepciones: `compartir.jpg` (1200×630, la imagen de la vista previa al compartir el enlace en WhatsApp, puesta con las etiquetas og: del `<head>`) e `icono.png` (180×180, el icono de la pestaña y de la pantalla de inicio).
 - Otra excepción, aprobada por Pablo: el reproductor de YouTube (youtube-nocookie.com, solo se carga al pulsar un vídeo), las miniaturas de i.ytimg.com y el título automático con el oEmbed de youtube.com.
-- Los datos viven en otro repo privado, `nochebuen-datos`, en el archivo `datos.json`.
+- Los datos viven en otro repo privado, `nochebuen-datos`, en el archivo `datos.json` (y las fotos de los tickets, en su carpeta `tickets/`).
 - Lectura y escritura con la API de contenidos de GitHub:
   - GET https://api.github.com/repos/paniaguadediego-bit/nochebuen-datos/contents/datos.json
   - PUT en la misma URL, con message, content (base64) y sha.
@@ -20,9 +28,10 @@ El dueño del repo (Pablo) la mantiene desde Claude Code en el móvil. Mantén t
 
 - Es un token fine-grained de GitHub con permiso Contents: Read and write solo sobre `nochebuen-datos`.
 - NUNCA va en el código ni en este repo.
-- Llega en un enlace: https://paniaguadediego-bit.github.io/{REPO_APP}/#k=CLAVE. Al cargar, la app la guarda en localStorage, la quita de la URL con history.replaceState y sigue.
-- Sin clave guardada, la app muestra una pantalla amable: "Abre el enlace que se ha compartido en el grupo de WhatsApp". Desde la v1.69 esa pantalla tiene una caja para pegar el enlace completo (con `#k=`) y un botón "Entrar": guarda la clave y arranca. Desde la v1.71 la caja sale también en "La llave no funciona" (`.pega-clave`), avisa si el enlace está mal copiado, y abrir el enlace nuevo en la misma pestaña también vale (hashchange).
-- Si la API responde 401 o 403, avisar de que la clave ha caducado o no es válida y pedir el enlace nuevo. Excepción (v1.70): un 403/429 por exceso de peticiones ("rate limit") NO borra la clave; se avisa y se deja de releer entre 1 y 10 minutos (`revisarRechazo`).
+- Llega en un enlace: https://paniaguadediego-bit.github.io/NocheBuenFindea-o-/#k=CLAVE. Al cargar, la app la guarda en localStorage, la quita de la URL con history.replaceState y sigue.
+- Sin clave guardada, la app muestra una pantalla amable: "Abre el enlace que se ha compartido en el grupo de WhatsApp". Tiene una caja para pegar el enlace completo (`.pega-clave`), que sale también en "La llave no funciona" y avisa si el enlace está mal copiado. Abrir el enlace nuevo en la misma pestaña también vale (hashchange).
+- Si la API responde 401 o 403, avisar de que la clave ha caducado o no es válida y pedir el enlace nuevo. Excepción: un 403/429 por exceso de peticiones ("rate limit") NO borra la clave; se avisa y se deja de releer entre 1 y 10 minutos (`revisarRechazo`).
+- La clave caduca: tiene que durar hasta después de la fiesta (última fecha posible, 28 de marzo de 2027). Al renovarla hay que mandar el enlace nuevo al grupo.
 
 ## Identidad (sin cuentas)
 
@@ -38,7 +47,7 @@ El dueño del repo (Pablo) la mantiene desde Claude Code en el móvil. Mantén t
 - Guardar = leer la versión más reciente → aplicar ese cambio → PUT con su sha.
 - Si GitHub responde 409 o 422 (alguien guardó a la vez), se relee, se aplica de nuevo solo ese cambio y se reintenta, hasta 3 veces. Si falla, se avisa: "No se pudo guardar, inténtalo otra vez" y la pantalla vuelve a lo último guardado de verdad (`confirmados`).
 - Si datos.json está mal escrito (JSON roto), la app NO lo trata como vacío ni guarda encima: avisa de que está dañado (`ErrorDatos`).
-- La app relee los datos al abrirse, al volver a la pestaña (visibilitychange) y cada 30 segundos mientras está visible.
+- La app relee los datos al abrirse, al volver a la pestaña (visibilitychange) y cada 30 segundos mientras está visible (cada 10 si hay una pregunta o un tarareo del Furor en marcha).
 - Mostrar "Guardando…" y después "Guardado" en cada cambio.
 
 ## Estructura de datos.json
@@ -95,7 +104,7 @@ De arriba abajo: banner de la fecha, regalo, plan de la noche, votación (calend
 
 **Ranking**: plegado en "🏆 Ranking de fechas" (`#ranking-det`), con los botones de voto y "⭐ Hacer oficial" (solo Pablo, pide confirmación). Ordenado por puntos, con 👑 para la primera o las empatadas; el selector "🏆 Votos / 📅 Fecha" se recuerda en cada móvil (`nb_orden`).
 
-**Fecha oficial**: se ve en la cabecera de todas las pestañas y en el banner, con cuenta atrás. Entonces la votación se pliega en "📅 Ver cómo fue la votación" y aparece "🎉 El plan de la noche" (cena, charlas y Furor, cada uno con un dato vivo y enlace a su pestaña). Sin fecha oficial, el banner dice "⏳ Fecha por decidir" y cuál va ganando.
+**Fecha oficial**: se ve en la cabecera de todas las pestañas y en el banner, con cuenta atrás. Entonces la votación se pliega en "📅 Ver cómo fue la votación" y aparece "🎉 El plan de la noche" (cena, charlas y Furor, cada uno con un dato vivo y enlace a su pestaña). Sin fecha oficial, el banner dice "⏳ Fecha por decidir" y cuál va ganando; si hay empate, "Empate: 23 de enero y 6 de febrero" (hasta 3 fechas).
 
 **Tema** (🎭 ¿Qué tema?)
 - Cada uno marca todos los que le gusten. Cualquiera propone más (máx. 40 caracteres, sin repetir) y borra los suyos (Pablo, cualquiera).
@@ -155,20 +164,42 @@ De arriba abajo: banner de la fecha, regalo, plan de la noche, votación (calend
 - Títulos en Fraunces (serif retro, legible), el nombre de la fiesta en Shrikhand y el texto en Work Sans.
 - Botones con relieve (filo dorado, se hunden al pulsar) y tarjetas-botón grandes ("hero") para Copiar prompt y Ver la guía. La barra inferior marca la pestaña activa con el icono en un círculo dorado liso; el de Fechas es una hoja de calendario dibujada con "2027 ?".
 - Todo compacto: los formularios y los juegos van plegados hasta que se pulsan (menos el de Charlas).
-- Primero para móvil: botones de unos 36-40 px, texto normal de 15 px (mínimo 12 px en etiquetas pequeñas) y buen contraste. Los campos de texto se quedan en 16 px para que el iPhone no haga zoom.
+- Primero para móvil: botones de unos 36-40 px (30-32 en los secundarios), texto normal de 15 px (mínimo 12 en etiquetas) y buen contraste. Solo pueden ir más pequeñas las letras de las bolas, los meses del calendario y de la hoja, y la leyenda de puntos. Los campos de texto se quedan en 16 px para que el iPhone no haga zoom.
 - Animaciones básicas, que se desactivan si el móvil pide menos movimiento.
-- Confirmar antes de borrar cualquier cosa.
+- Confirmar antes de borrar lo que no se recupera con un toque: gastos, tickets, charlas, temas, vídeos, la fecha oficial o el marcador del Furor. Quitar un voto no se confirma.
 - Respetar la zona segura del móvil (env(safe-area-inset-*)).
 
 ## Forma de trabajar
 
-- Al empezar cada sesión, leer este archivo y hacer solo lo que pida esa sesión.
-- Antes de programar, resumir el plan en pocas líneas y preguntar si hay dudas.
-- Al terminar, explicar cómo probarlo desde el móvil.
-- No añadir funciones que no estén aquí sin preguntar.
+**Cuándo preguntar**
+- Al empezar cada sesión, leer este archivo y `HANDOFF.md`, y hacer solo lo que pida esa sesión.
+- Si el cambio es pequeño y está claro: resumir el plan en una o dos líneas y hacerlo.
+- Preguntar antes si hay varias formas de hacerlo, si se borra o se quita algo, si se añade una función que no está aquí o si se toca el bote de la cena.
+- Una vez claro qué hacer, Pablo autoriza el commit, el push y la fusión sin pedir permiso, salvo que diga lo contrario.
+
+**Al programar**
 - Nunca escribir la clave ni ningún token en ningún archivo.
+- Este repo es el de la página pública: no poner en los documentos importes ni datos personales del grupo.
 - El botón "atrás" del móvil cierra la ventana abierta (día del calendario, guía, música, ticket) como la ✕: cada ventana se apunta en el historial con abrirCapa/cerrarCapa. Sin ventanas abiertas, desde cualquier pestaña el botón "atrás" lleva a Fechas (la portada); desde Fechas, sale como siempre.
-- En cada cambio, subir VERSION (y VERSION_FECHA) al principio del script: es la versión que se ve al final de cada pestaña (1.27 = cambio fusionado n.º 27).
-- Al terminar cada cambio, acabar la respuesta a Pablo con una línea breve de la versión, por ejemplo: "📌 Versión 1.30 — bolas en horizontal por parejas". Si solo cambian documentos y no la app, decir que la versión sigue igual.
-- Pablo autoriza a hacer commit, push y fusionar PRs en este repo sin pedir permiso, salvo que diga lo contrario.
-- Fusionar siempre en `main` cada cambio (también los que solo tocan documentos, como HANDOFF.md), sin dejarlo a medias en la rama.
+
+**Cómo probar**
+- Con Playwright y la API de GitHub simulada: siempre con datos inventados, nunca con la clave ni los datos reales.
+- Ejecutar las pruebas y guardar las capturas en el scratchpad, nunca en el repo.
+- Comprobar que no hay errores de JavaScript y que nada se sale de la pantalla a 320 y 390 px de ancho.
+
+**Cómo publicar**
+- Subir VERSION (y VERSION_FECHA) al principio del script: +0.01 en cada cambio de la app. Se ve al final de cada pestaña. Si solo cambian documentos, no se sube. (No tiene por qué coincidir con el número del PR.)
+- Actualizar `CLAUDE.md` si cambia cómo es la app, y `HANDOFF.md`.
+- Commit, push a la rama de la sesión, PR y fusión en `main` con `gh api`. También los cambios que solo tocan documentos: nada se queda a medias en la rama.
+- GitHub Pages tarda 1-2 minutos en publicar.
+
+**Al responder a Pablo**
+- Explicar cómo probarlo desde el móvil.
+- Acabar con una línea de la versión, por ejemplo: "📌 Versión 1.30 — bolas en horizontal por parejas". Si solo cambian documentos, decir que la versión sigue igual.
+
+## Si algo falla
+
+- **"La llave no funciona"**: el token ha caducado o no tiene permiso Contents en `nochebuen-datos`. Pablo lo renueva en GitHub y manda el enlace nuevo.
+- **El enlace se ha filtrado**: borrar el token en GitHub (deja de funcionar al instante), crear otro y mandar el enlace nuevo.
+- **Datos raros o dañados**: en `nochebuen-datos` → `datos.json` → History se recupera cualquier versión anterior.
+- **La página no se actualiza**: esperar 1-2 minutos, recargar y mirar Settings → Pages.
