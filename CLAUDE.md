@@ -22,7 +22,7 @@ El dueño del repo (Pablo) la mantiene desde Claude Code en el móvil. Mantén t
 - NUNCA va en el código ni en este repo.
 - Llega en un enlace: https://paniaguadediego-bit.github.io/{REPO_APP}/#k=CLAVE. Al cargar, la app la guarda en localStorage, la quita de la URL con history.replaceState y sigue.
 - Sin clave guardada, la app muestra una pantalla amable: "Abre el enlace que se ha compartido en el grupo de WhatsApp". Desde la v1.69 esa pantalla tiene una caja para pegar el enlace completo (con `#k=`) y un botón "Entrar": guarda la clave y arranca.
-- Si la API responde 401 o 403, avisar de que la clave ha caducado o no es válida y pedir el enlace nuevo.
+- Si la API responde 401 o 403, avisar de que la clave ha caducado o no es válida y pedir el enlace nuevo. Excepción (v1.70): un 403/429 por exceso de peticiones ("rate limit") NO borra la clave; se avisa y se deja de releer entre 1 y 10 minutos (`revisarRechazo`).
 
 ## Identidad (sin cuentas)
 
@@ -36,7 +36,8 @@ El dueño del repo (Pablo) la mantiene desde Claude Code en el móvil. Mantén t
 
 - Cada cambio es una función pequeña que modifica el objeto de datos (por ejemplo, votar(fechaId, nombre, respuesta) o anadirParticipante(nombre)).
 - Guardar = leer la versión más reciente → aplicar ese cambio → PUT con su sha.
-- Si GitHub responde 409 o 422 (alguien guardó a la vez), se relee, se aplica de nuevo solo ese cambio y se reintenta, hasta 3 veces. Si falla, se avisa: "No se pudo guardar, inténtalo otra vez".
+- Si GitHub responde 409 o 422 (alguien guardó a la vez), se relee, se aplica de nuevo solo ese cambio y se reintenta, hasta 3 veces. Si falla, se avisa: "No se pudo guardar, inténtalo otra vez" y la pantalla vuelve a lo último guardado de verdad (`confirmados`).
+- Si datos.json está mal escrito (JSON roto), la app NO lo trata como vacío ni guarda encima: avisa de que está dañado (`ErrorDatos`).
 - La app relee los datos al abrirse, al volver a la pestaña (visibilitychange) y cada 30 segundos mientras está visible.
 - Mostrar "Guardando…" y después "Guardado" en cada cambio.
 

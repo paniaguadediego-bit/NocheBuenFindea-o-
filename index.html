@@ -1105,8 +1105,8 @@ const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
 // Versión de la app: súbela en cada cambio (se ve al final de cada pestaña)
-const VERSION = "1.69";
-const VERSION_FECHA = "21 dic 2026";
+const VERSION = "1.70";
+const VERSION_FECHA = "22 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
 // Solo esta persona puede marcar la fecha oficial
@@ -1219,6 +1219,7 @@ let clave = null;      // token del grupo
 let yo = null;         // nombre elegido
 let datos = null;      // contenido de datos.json
 let shaActual = null;  // versión de datos.json que tenemos
+let confirmados = null; // los últimos datos que sabemos que están en GitHub (para deshacer si falla un guardado)
 let guardando = 0;     // cuántos guardados hay en marcha
 let colaGuardado = Promise.resolve(); // para guardar los cambios de uno en uno
 let graficaAnimada = false; // la gráfica solo se anima la primera vez
@@ -1549,7 +1550,27 @@ function completar(d) {
 /* =====================================================================
    API DE GITHUB
    ===================================================================== */
-class ErrorClave extends Error {}
+class ErrorClave extends Error {}   // la clave ha caducado o no vale
+class ErrorLimite extends Error {}  // GitHub está saturado (demasiadas peticiones): la clave sigue valiendo
+class ErrorDatos extends Error {}   // datos.json está mal escrito: no se guarda nada encima
+
+const TEXTO_LIMITE = "GitHub está saturado. Espera un par de minutos.";
+const TEXTO_DATOS = "El archivo de datos está dañado. No se ha borrado nada: avisa a Pablo.";
+let pausaHasta = 0; // si GitHub se satura, no se relee hasta esta hora
+
+// Mira si GitHub rechaza la petición. Un 403 puede ser "clave mala" o "demasiadas peticiones": no es lo mismo.
+async function revisarRechazo(r) {
+  if (r.status === 401) throw new ErrorClave();
+  if (r.status !== 403 && r.status !== 429) return;
+  let texto = "";
+  try { texto = String((await r.json()).message || ""); } catch (e) {}
+  const espera = Number(r.headers.get("retry-after")) || 0;
+  if (r.status === 429 || espera || r.headers.get("x-ratelimit-remaining") === "0" || /rate limit|abuse/i.test(texto)) {
+    pausaHasta = Date.now() + Math.min(Math.max(espera, 60), 600) * 1000; // entre 1 y 10 minutos
+    throw new ErrorLimite(TEXTO_LIMITE);
+  }
+  throw new ErrorClave();
+}
 
 function cabeceras() {
   return { Authorization: `Bearer ${clave}`, Accept: "application/vnd.github+json" };
@@ -1558,11 +1579,13 @@ function cabeceras() {
 // Lee la versión más reciente de datos.json → { datos, sha }
 async function leerRemoto() {
   const r = await fetch(URL_DATOS, { headers: cabeceras(), cache: "no-store" });
-  if (r.status === 401 || r.status === 403) throw new ErrorClave();
+  await revisarRechazo(r);
   if (!r.ok) throw new Error(r.status === 404 ? "No encuentro datos.json en nochebuen-datos." : `Error ${r.status} al leer los datos.`);
   const j = await r.json();
   let d;
-  try { d = JSON.parse(deBase64(j.content)); } catch (e) { d = {}; }
+  // Si no se entiende, paramos: tratarlo como vacío haría que el siguiente guardado lo borrase todo
+  try { d = JSON.parse(deBase64(j.content)); } catch (e) { throw new ErrorDatos(TEXTO_DATOS); }
+  if (!esObjeto(d)) throw new ErrorDatos(TEXTO_DATOS);
   return { datos: completar(d), sha: j.sha };
 }
 
@@ -1597,30 +1620,37 @@ function guardar(mensaje, cambio) {
   return tarea;
 }
 
+// Datos que vienen de GitHub (o que se acaban de guardar allí)
+function recibirDatos(d, sha) { datos = confirmados = d; shaActual = sha; }
+
 async function guardarEnGitHub(mensaje, cambio) {
+  let motivo = "No se pudo guardar, inténtalo otra vez";
   const INTENTOS = 1 + 3; // el primero y hasta 3 reintentos
   try {
     for (let i = 0; i < INTENTOS; i++) {
       const { datos: d, sha } = await leerRemoto();
-      if (cambio(d) === false) { datos = d; shaActual = sha; pintar(); estado("Guardado", true); return true; }
+      if (cambio(d) === false) { recibirDatos(d, sha); pintar(); estado("Guardado", true); return true; }
       const r = await escribirRemoto(d, sha, mensaje);
       if (r.ok) {
         const j = await r.json();
-        datos = d;
-        shaActual = j.content && j.content.sha;
+        recibirDatos(d, j.content && j.content.sha);
         pintar();
         estado("Guardado", true);
         return true;
       }
-      if (r.status === 401 || r.status === 403) throw new ErrorClave();
+      await revisarRechazo(r);
       if (r.status !== 409 && r.status !== 422) break; // otro error: no insistimos
       // 409/422: alguien guardó a la vez → volvemos a leer y aplicar
     }
   } catch (e) {
     if (e instanceof ErrorClave) { claveMala(); return false; }
+    if (e instanceof ErrorLimite) motivo = "No se ha guardado. " + TEXTO_LIMITE;
+    if (e instanceof ErrorDatos) motivo = "No se ha guardado. " + TEXTO_DATOS;
   }
   estado("", false);
-  aviso("No se pudo guardar, inténtalo otra vez");
+  // Deshacer lo que se había pintado sin llegar a guardarse
+  if (confirmados) { datos = confirmados; shaActual = null; pintar(); }
+  aviso(motivo);
   refrescar(true);
   return false;
 }
@@ -1629,13 +1659,12 @@ async function guardarEnGitHub(mensaje, cambio) {
    RELEER DATOS (al abrir, al volver a la pestaña y cada 30 s)
    ===================================================================== */
 async function refrescar(forzar) {
-  if (!clave || (guardando && !forzar)) return;
+  if (!clave || (guardando && !forzar) || Date.now() < pausaHasta) return;
   try {
     const r = await leerRemoto();
     if (guardando && !forzar) return; // empezó un guardado mientras leíamos
     if (r.sha === shaActual && datos) return; // no ha cambiado nada
-    datos = r.datos;
-    shaActual = r.sha;
+    recibirDatos(r.datos, r.sha);
     pintar();
   } catch (e) {
     if (e instanceof ErrorClave) claveMala();
@@ -2708,7 +2737,7 @@ const URL_REPO_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/co
 async function leerArchivo(ruta) {
   const r = await fetch(URL_REPO_DATOS + ruta, { headers: cabeceras(), cache: "no-store" });
   if (r.status === 404) return null;
-  if (r.status === 401 || r.status === 403) throw new ErrorClave();
+  await revisarRechazo(r);
   if (!r.ok) throw new Error(`Error ${r.status}`);
   const j = await r.json();
   const base64 = String(j.content || "").replace(/\s/g, "");
@@ -2723,7 +2752,7 @@ async function escribirArchivo(ruta, texto, mensaje) {
     method: "PUT", headers: { ...cabeceras(), "Content-Type": "application/json" }, cache: "no-store",
     body: JSON.stringify({ message: mensaje, content: contenido, ...(previo ? { sha: previo.sha } : {}) })
   });
-  if (r.status === 401 || r.status === 403) throw new ErrorClave();
+  await revisarRechazo(r);
   if (!r.ok) throw new Error(`Error ${r.status}`);
 }
 
@@ -3349,8 +3378,7 @@ async function arrancar() {
   $("btn-reintentar").hidden = true;
   try {
     const r = await leerRemoto();
-    datos = r.datos;
-    shaActual = r.sha;
+    recibirDatos(r.datos, r.sha);
   } catch (e) {
     if (e instanceof ErrorClave) { claveMala(); return; }
     $("cargando-texto").textContent = "No se pudieron cargar los datos. Revisa la conexión. " + (e.message || "");
