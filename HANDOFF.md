@@ -3,7 +3,7 @@
 Solo estado y pendientes. Las normas y cómo es la app están en `CLAUDE.md`.
 
 ## 1. Estado
-Versión publicada: **1.74** (22 dic 2026), todo fusionado en `main`. Sin trabajo a medias.
+Versión publicada: **1.75** (22 dic 2026), todo fusionado en `main`. Sin trabajo a medias.
 
 ## 2. Lo último hecho
 - 1.69: caja para pegar el enlace con la clave.
@@ -12,6 +12,7 @@ Versión publicada: **1.74** (22 dic 2026), todo fusionado en `main`. Sin trabaj
 - 1.72: Bizum doble y casillas de "¿Quién pagó?".
 - 1.73: limpieza de estilos sin uso y de `CLAUDE.md`.
 - 1.74: el banner muestra los empates; fuera el verde bosque de los botones; normas aclaradas; `PLAN.md` borrado (lo útil está en `CLAUDE.md`).
+- 1.75: la imagen de WhatsApp dice "Vota la fecha y el tema".
 
 ## 3. Siguiente paso
 Esperar la próxima petición de Pablo. Antes de tocar nada, partir de lo último de `main`.
