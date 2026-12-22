@@ -72,7 +72,7 @@
   .pantalla h1 { font-size: 28px; color: var(--rojo); }
   .emoji-grande { font-size: 56px; margin-bottom: 8px; }
 
-  /* ===== Cabecera roja con borde punteado dorado ===== */
+  /* ===== Cabecera ===== */
   header {
     position: sticky; top: 0; z-index: 10;
     margin-bottom: 10px;
@@ -85,7 +85,6 @@
   header h1 { font-size: 26px; margin: 0; color: var(--crema); }
   .cab-fila { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .cab-oficial { margin-top: 2px; font-size: 13px; font-weight: 600; color: #FFE9A8; }
-  .cab-yo { font-size: 14px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
   .btn-cambiar {
     flex: none; min-height: 40px; padding: 2px 8px; border-radius: 10px;
     background: transparent; color: var(--crema); border: 2px solid var(--crema); font-weight: 700; font-size: 14px;
@@ -117,8 +116,6 @@
   }
   .tarjeta.oficial { border-color: var(--verde); }
   .suave { color: #5A4A3E; font-size: 13px; }
-  .proximamente { text-align: center; padding: 40px 16px; }
-  .proximamente .emoji-grande { font-size: 48px; }
 
   /* ===== Botones y campos ===== */
   .btn {
@@ -135,8 +132,6 @@
     border: 2px solid var(--borde); background: #fff; color: var(--texto); font-size: 16px;
   }
   .campo:focus, .btn:focus-visible, .voto:focus-visible, nav button:focus-visible { outline: 3px solid var(--dorado); outline-offset: 2px; }
-  .fila { display: flex; gap: 8px; align-items: stretch; }
-  .fila .campo { flex: 1; min-width: 0; }
   label { display: block; font-weight: 600; font-size: 14px; margin: 8px 0 4px; text-align: left; }
   .error-texto { color: var(--peligro); font-weight: 600; font-size: 13px; min-height: 1em; margin-top: 4px; text-align: left; }
 
@@ -292,7 +287,6 @@
   .leyenda-bolas > div { display: flex; flex-direction: column; align-items: center; gap: 2px; }
   .leyenda-bolas .punto { font-size: 10px; margin-top: 4px; }
   .leyenda-bolas b { font: 800 15px/1 var(--titulos); color: var(--dorado-texto); }
-  .leyenda-bolas b.anula { color: #FF8A80; } /* el No no suma: anula el día */
   .leyenda-bolas small { font-size: 10px; line-height: 1.1; opacity: .85; }
   .leyenda-bolas .punto.falta { background: transparent; color: #E9DFC6; border-color: #E9DFC6; }
   .leyenda-nota { margin: 6px 0 0; text-align: center; font-size: 12px; opacity: .9; }
@@ -366,7 +360,7 @@
   .orden-ranking button { min-height: 30px; padding: 0 10px; font-size: 13px; }
 
   /* ===== Calendario ===== */
-  /* Calendario seguido nov-dic: diciembre con un tono algo más cálido y "DIC" en el día 1 */
+  /* Calendario seguido: los meses alternan de tono y el día 1 lleva el nombre del mes */
   .cal-dia.mes-dic:not(.candidata):not(.oficial):not(.pasado) { background: #FFF9EE; }
   .cal-dia { position: relative; }
   .cal-mes + .num { margin-top: 9px; } /* que "FEB"/"MAR" no se pise con el número */
@@ -374,7 +368,6 @@
   .cal-cab { justify-content: center; }
   .cal-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
   .cal-cab h3 { margin: 0; text-transform: capitalize; }
-  .cal-flecha { min-width: 40px; min-height: 36px; border-radius: 10px; border: 2px solid var(--borde); background: #fff; color: var(--verde); font-size: 20px; font-weight: 700; }
   /* De lunes a viernes (no se vota) las columnas van estrechas, y sábado y domingo se ensanchan */
   .cal-rejilla { display: grid; grid-template-columns: repeat(5, minmax(0, .55fr)) repeat(2, minmax(0, 1.6fr)); gap: 3px; position: relative; }
   .cal-dia.laborable { background: #F4ECE0 !important; color: #B9A88C; box-shadow: none; cursor: default; }
@@ -395,7 +388,6 @@
   .cal-puntos .punto.aro { box-shadow: inset 0 0 0 1.5px var(--color-aro), inset 0 -2px 2px rgba(0,0,0,.2); }
   .cal-puntos .punto::before { top: -2px; width: 4px; height: 2px; margin-left: -2px; }
   .cal-puntos .punto::after { top: 2px; left: 3px; width: 3px; height: 2px; }
-  .tarjeta.resaltada { box-shadow: 0 0 0 4px var(--dorado); transition: box-shadow .3s; }
 
   .cab-izq { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .cab-textos { min-width: 0; }
@@ -429,24 +421,13 @@
     min-width: 38px; min-height: 38px; border-radius: 10px; border: 2px solid var(--borde);
     background: #fff; font-size: 15px; padding: 0 6px; font-weight: 700; color: var(--verde);
   }
-  .cat-titulo { font-weight: 700; color: var(--verde); margin: 6px 0 0; font-size: 15px; }
-  .cat-titulo:first-of-type { margin-top: 2px; }
   .item:first-of-type { border-top: 0; }
   .item-titulo { font-weight: 700; font-size: 15px; }
-  .etiqueta {
-    display: inline-block; background: #FBE3DF; color: #7A1A14; border-radius: 999px;
-    font-size: 12px; font-weight: 600; padding: 1px 8px; margin-top: 2px;
-  }
-  .etiqueta.verde { background: #DDEBE3; color: var(--verde); }
   .acciones { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
   .acciones .btn { flex: 1; min-width: 120px; }
   .btn-peque { min-height: 36px; padding: 4px 10px; font-size: 13px; }
   .acciones .btn-peque { flex: 0 1 auto; min-width: 0; }
-  .aviso-vacio { color: #7A1A14; font-weight: 600; margin: 0; }
-  .casilla { display: flex; align-items: center; gap: 8px; min-height: 38px; font-weight: 600; font-size: 14px; margin: 4px 0; }
-  .casilla input { width: 20px; height: 20px; accent-color: var(--verde); }
   a { color: var(--verde); font-weight: 600; word-break: break-word; }
-  .voto-juego[aria-pressed="true"] { background: var(--verde); color: var(--dorado-texto); border-color: var(--verde); }
 
   /* Ventana de la guía */
   .modal-fondo {
@@ -495,45 +476,24 @@
   .plegable[open] summary::after { transform: rotate(45deg); }
   .plegable[open] > :not(summary) { animation: aparecer .25s ease-out; }
 
-  /* ===== Predicciones (lista) y cajas de texto ===== */
-  .sug { border-top: 1px dashed var(--borde); padding: 6px 0; display: flex; gap: 8px; align-items: flex-start; }
-  .sug p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .campo-texto { min-height: 70px; resize: vertical; font-family: var(--cuerpo); font-size: 16px; line-height: 1.35; }
-
   /* ===== Animaciones básicas ===== */
   @keyframes aparecer { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   @keyframes crecer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @keyframes balanceo { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
-  @keyframes parpadeo { from { opacity: .55; } to { opacity: 1; } }
-  @keyframes saltito { 0%, 20%, 100% { transform: none; } 8% { transform: translateY(-8px); } 14% { transform: translateY(0); } }
-  @keyframes flotar { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-6px) rotate(1deg); } }
   section[data-tab]:not([hidden]) { animation: aparecer .3s ease-out; }
   .pantalla:not([hidden]) .caja { animation: aparecer .4s ease-out; }
-  .logo-grande { animation: flotar 5s ease-in-out infinite; }
   .modal-fondo:not([hidden]) { animation: aparecer .2s ease-out; }
   .modal-fondo:not([hidden]) .modal { animation: subir .3s cubic-bezier(.2,.8,.2,1); }
   @keyframes subir { from { transform: translateY(40px); } to { transform: none; } }
   #aviso:not([hidden]) { animation: aparecer .25s ease-out; }
-  .btn, .voto, .icono, .cal-dia, .cal-flecha, nav button, .btn-cambiar { transition: transform .1s, background-color .2s; }
-  .btn:active, .voto:active, .icono:active, .cal-dia:active, .cal-flecha:active, nav button:active, .btn-cambiar:active { transform: scale(.94); }
+  .btn, .voto, .icono, .cal-dia, nav button, .btn-cambiar { transition: transform .1s, background-color .2s; }
+  .btn:active, .voto:active, .icono:active, .cal-dia:active, nav button:active, .btn-cambiar:active { transform: scale(.94); }
   .cal-dia.candidata:not(.oficial) { box-shadow: inset 0 0 0 1px #fff; }
   /* Quien prefiera menos movimiento en su móvil, no ve animaciones */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
-  .tiempo-fuera { animation: alarma .5s ease-in-out 6; }
-  .controles { display: grid; grid-template-columns: 48px 1fr 48px 1fr; gap: 6px; }
-  .controles .btn { padding: 6px 4px; font-size: 14px; white-space: nowrap; }
   @keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
-  @keyframes alarma { 0%, 100% { background: var(--tarjeta); } 50% { background: #F8C9C4; } }
-  @media (max-width: 700px) { }
-  .destello { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
-  .destello.on { animation: destello .7s ease-out; }
-  @keyframes destello { 0% { opacity: .9; } 100% { opacity: 0; } }
-  .numero.golpe { animation: golpe .5s ease-out; }
-  @keyframes golpe { 0% { transform: scale(1.35); } 100% { transform: scale(1); } }
-  .confeti { position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 2px; animation: caer linear forwards; pointer-events: none; }
-  @keyframes caer { to { transform: translateY(110vh) rotate(720deg); } }
 
   /* ===== Juegos en vivo ===== */
   .segmentos { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #EFE4CC; padding: 4px; border-radius: 12px; margin-bottom: 8px; }
@@ -545,36 +505,27 @@
   .vistas button { flex: none; padding: 0 10px; font-size: 13px; }
   .caja-ronda { background: #FFF6D9; border: 2px solid var(--dorado); border-radius: 12px; padding: 8px 10px; margin: 6px 0; }
   .caja-ronda .pregunta { font-weight: 700; color: var(--verde); }
-  .caja-ronda .cita { font-family: var(--titulos); font-size: 20px; color: var(--rojo); margin: 4px 0; overflow-wrap: anywhere; white-space: pre-line; }
-  .caja-ronda .cita.larga { font-size: 17px; }
   .caja-ronda .pregunta { white-space: pre-line; overflow-wrap: anywhere; }
-  .rejilla-nombres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 6px; }
-  .rejilla-nombres button, .opcion {
+  .opcion {
     min-height: 38px; border-radius: 10px; border: 2px solid var(--borde); background: #fff; font-weight: 600; font-size: 14px; color: var(--texto); padding: 2px 4px;
   }
-  .rejilla-nombres button[aria-pressed="true"], .opcion[aria-pressed="true"] { background: var(--verde); border-color: var(--verde); color: #fff; }
+  .opcion[aria-pressed="true"] { background: var(--verde); border-color: var(--verde); color: #fff; }
   .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 6px; }
   .opcion { text-align: left; padding: 6px 8px; }
   .opcion .letra { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--dorado-texto); color: var(--texto); text-align: center; line-height: 22px; font-weight: 700; margin-right: 4px; font-size: 12px; }
   .opcion.correcta { background: #DDEBE3; border-color: var(--bien); }
-  .opcion.fallo { background: #FBE3DF; border-color: var(--peligro); }
   .resp-fila { display: flex; gap: 4px; margin-top: 4px; align-items: flex-start; }
   .resp-fila .campo { flex: 1; min-width: 0; }
-  .marcador { margin: 4px 0 0; padding-left: 22px; }
-  .marcador li { padding: 1px 0; }
   .cuenta { font-family: var(--titulos); font-size: 28px; color: var(--rojo); text-align: center; }
   .ganador { font-family: var(--titulos); font-size: 22px; color: var(--verde); animation: aparecer .6s ease-out; }
-  .redoble { animation: latido .4s ease-in-out infinite; display: inline-block; }
 
-  /* La tele no vota */
-  body.es-tele .votos, body.es-tele .solo-jugador { display: none !important; }
   .visor-cerrar {
     position: absolute; top: calc(8px + env(safe-area-inset-top)); right: calc(8px + env(safe-area-inset-right)); z-index: 2;
     width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(0,0,0,.45); color: #fff; font-size: 18px; opacity: .5;
   }
   .visor-cerrar:hover, .visor-cerrar:focus { opacity: 1; }
 
-  /* ===== Pestañas inferiores verdes, activa en dorado ===== */
+  /* ===== Pestañas inferiores azul noche, activa en dorado ===== */
   nav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
     background: var(--verde);
@@ -627,7 +578,7 @@
     content: ""; display: inline-block; vertical-align: middle; width: 100%; margin-right: -100%; margin-left: 10px;
     height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(201,162,39,.7), rgba(201,162,39,0));
   }
-  .fecha-cab h3::after, .presenta h3::after, .cal-cab h3::after, .caja-ronda h3::after { display: none; }
+  .fecha-cab h3::after, .cal-cab h3::after, .caja-ronda h3::after { display: none; }
 
   /* Botones con relieve: brillo, filo dorado y "se hunden" al pulsar */
   .btn { position: relative; overflow: hidden; letter-spacing: .01em; transition: transform .08s, box-shadow .08s, filter .2s; }
@@ -650,11 +601,11 @@
   @media (hover: hover) { .btn:hover:not(:disabled) { filter: brightness(1.07); } }
 
   /* Botones de voto, iconos y días: pastillas con relieve */
-  .voto, .icono, .opcion, .rejilla-nombres button, .cal-flecha {
+  .voto, .icono, .opcion {
     border: 1.5px solid #E2D3B5; background: linear-gradient(180deg, #FFFFFF, #FBF6EA); box-shadow: 0 2px 0 #E2D3B5;
   }
-  .voto:active, .icono:active, .opcion:active, .rejilla-nombres button:active, .cal-flecha:active { transform: translateY(1px); box-shadow: 0 1px 0 #E2D3B5; }
-  .voto[aria-pressed="true"].si, .opcion[aria-pressed="true"], .rejilla-nombres button[aria-pressed="true"] {
+  .voto:active, .icono:active, .opcion:active { transform: translateY(1px); box-shadow: 0 1px 0 #E2D3B5; }
+  .voto[aria-pressed="true"].si, .opcion[aria-pressed="true"] {
     background: linear-gradient(180deg, #33437F, #1A4232); border-color: #1A4232; box-shadow: 0 2px 0 #12193A, 0 0 0 3px rgba(31,77,58,.15);
   }
   .voto[aria-pressed="true"].quizas { background: linear-gradient(180deg, #FFDB6E, #F2C94C); border-color: var(--dorado); box-shadow: 0 2px 0 #A8861B, 0 0 0 3px rgba(242,201,76,.25); }
@@ -665,13 +616,13 @@
   .cal-dia.candidata { background: linear-gradient(180deg, #FFF8E0, #FFEFC2); }
   .cal-dia.oficial { background: linear-gradient(180deg, #33437F, #1A4232); }
 
-  /* Segmentos y selector de la tele */
+  /* Segmentos (orden del ranking) y selector de pruebas del Furor */
   .segmentos, .vistas { background: #EADFC8; box-shadow: inset 0 1px 3px rgba(42,30,23,.15); }
   .segmentos button[aria-pressed="true"], .vistas button[aria-pressed="true"] {
     background: linear-gradient(180deg, #33437F, #1A4232); box-shadow: 0 2px 4px rgba(0,0,0,.2), inset 0 0 0 1px rgba(242,201,76,.4);
   }
 
-  /* Tarjetas-botón grandes (Modo tele, Campanadas, Copiar prompt, Ver la guía) */
+  /* Tarjetas-botón grandes (Copiar prompt, Ver la guía) */
   .heroes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .hero {
     position: relative; overflow: hidden; display: flex; align-items: center; gap: 10px; text-align: left;
@@ -687,16 +638,9 @@
     box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.6);
   }
   .hero-verde { background: linear-gradient(135deg, #33437F 0%, #1F2A55 100%); box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.55), 0 3px 0 #12193A; }
-  .hero-rojo { background: linear-gradient(135deg, #6A6FD6 0%, #363A8C 100%); box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.6), 0 3px 0 #2A2D70; }
   .hero-crema { background: linear-gradient(135deg, #FFFFFF 0%, #F6EEDC 100%); color: var(--texto); box-shadow: inset 0 0 0 1.5px var(--dorado), 0 3px 0 #BFAE86; }
   .hero-crema b { color: var(--rojo); }
   .hero:active { transform: translateY(2px); }
-  /* Marco de bombillas, como el cartel */
-  .hero-marquesina::before {
-    content: ""; position: absolute; inset: 4px; border-radius: 11px; pointer-events: none;
-    border: 3px dotted #FFE9A8; animation: marquesina 1.2s steps(2) infinite;
-  }
-  @keyframes marquesina { 50% { border-color: rgba(255,233,168,.35); } }
   /* Brillo que cruza la tarjeta de vez en cuando */
   .hero::after {
     content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; pointer-events: none;
@@ -705,8 +649,6 @@
   }
   .hero:nth-child(2)::after { animation-delay: 3.5s; }
   @keyframes brillo { 0%, 80% { left: -40%; } 100% { left: 130%; } }
-  .campana { display: inline-block; transform-origin: 50% 10%; animation: campaneo 2.2s ease-in-out infinite; }
-  @keyframes campaneo { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(16deg); } 80% { transform: rotate(-14deg); } 90% { transform: rotate(8deg); } }
 
   /* Barra inferior: la pestaña activa lleva el icono en un círculo dorado liso */
   nav {
@@ -726,26 +668,22 @@
     box-shadow: 0 3px 8px rgba(0,0,0,.35);
   }
 
-
   /* =====================================================================
-     LETRA, ICONO DEL CALENDARIO, MODO TELE EN MÓVIL Y ADVIENTO
+     LETRA E ICONO DEL CALENDARIO
      ===================================================================== */
   /* Títulos en Fraunces (serif retro, legible). El nombre de la fiesta sigue en Shrikhand */
-  h1, h2, h3, .hero b, .grande, .crono, .cuenta, .ganador, .cita,
-  .presenta .quien, .plegable summary, .campanadas .numero, .campanadas .feliz, .campanadas .titulo-camp {
+  h1, h2, h3, .hero b, .grande, .cuenta, .ganador, .plegable summary {
     font-weight: 800; letter-spacing: -.01em;
   }
-  header h1 #cab-nombre, .pantalla h1.logo-texto { font-family: var(--logo); font-weight: 400; letter-spacing: 0; }
+  header h1 #cab-nombre { font-family: var(--logo); font-weight: 400; letter-spacing: 0; }
 
-  /* Icono de Fechas: hoja de calendario con el 24 de diciembre */
+  /* Icono de Fechas: hoja de calendario con "2027 ?" */
   .ico-cal {
     width: 22px; height: 23px; border-radius: 4px; overflow: hidden; background: #fff; display: flex; flex-direction: column;
     box-shadow: 0 1px 2px rgba(0,0,0,.35); color: var(--texto); font-family: var(--titulos); line-height: 1;
   }
   .ico-cal b { background: var(--rojo); color: #fff; font: 700 7px/8px var(--cuerpo); letter-spacing: .04em; }
   .ico-cal span { font-size: 13px; font-weight: 800; line-height: 15px; }
-  @media (max-width: 700px) {
-  }
 
   /* =====================================================================
      MÚSICA Y VÍDEOS (YouTube): lista compartida y mini-reproductor
@@ -930,12 +868,11 @@
       <div id="temas"></div>
     </section>
 
-    <!-- Pestañas que llegan en otras sesiones -->
     <!-- Pestaña COMIDA -->
     <section id="t-comida" data-tab hidden>
       <!-- Bote de la cena (tipo Tricount): cada uno apunta lo que pagó y la app dice quién paga a quién -->
       <div id="bote-resumen"></div>
-      <details class="tarjeta plegable solo-jugador" id="bote-form">
+      <details class="tarjeta plegable" id="bote-form">
         <summary id="bote-form-titulo">➕ Apuntar un gasto</summary>
         <label>¿Quién pagó? <span class="suave">(si son varios, a partes iguales)</span></label>
         <div id="bote-pagan" class="bote-entre"></div>
@@ -1114,7 +1051,7 @@ const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
 // Versión de la app: súbela en cada cambio (se ve al final de cada pestaña)
-const VERSION = "1.72";
+const VERSION = "1.73";
 const VERSION_FECHA = "22 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
@@ -1407,9 +1344,6 @@ function mostrar(id) {
 }
 
 /* =====================================================================
-   DATOS: rellenar campos que falten (archivo antiguo o editado a mano)
-   ===================================================================== */
-/* =====================================================================
    VENTANAS Y BOTÓN "ATRÁS" DEL MÓVIL
    Cada ventana que se abre se apunta en el historial del navegador.
    Así, el botón de atrás del móvil la cierra (como la ✕) en vez de salir de la app.
@@ -1440,6 +1374,9 @@ window.addEventListener("popstate", () => {
   if (pestanaApuntada) { pestanaApuntada = false; irA("fechas"); } // sin ventanas: vuelve a Fechas
 });
 
+/* =====================================================================
+   DATOS: rellenar campos que falten (archivo antiguo o editado a mano)
+   ===================================================================== */
 function esObjeto(x) { return !!x && typeof x === "object" && !Array.isArray(x); }
 
 function completar(d) {
@@ -1878,11 +1815,8 @@ function recuento(fechaId) {
 
 // ¿Los votos del TEMA son secretos todavía? (hasta que Pablo abre el regalo, aunque ya haya fecha oficial). Los votos de los días son siempre públicos.
 function votacionSecreta() { return !datos.evento.abierto; }
-// Quiénes cuentan para el regalo (sin Ammar) y si ya han votado algo (sí, si hace falta o no)
+// Quiénes cuentan para el regalo (sin Ammar)
 function votantesRegalo() { return jugadores().filter((n) => !nombreOculto(n)); }
-function haVotadoDia(n) {
-  return Object.values(datos.votos).some((v) => ["si", "quizas", "no"].includes(tipoVoto((v || {})[n])));
-}
 function haVotadoTema(n) { return Object.values(datos.temas.votos).some((v) => v.includes(n)); }
 // Para el regalo cuenta como "ha votado" quien ha marcado algún tema (los días se ven siempre)
 function haVotado(n) { return haVotadoTema(n); }
@@ -3124,7 +3058,7 @@ document.querySelector("nav").addEventListener("click", (e) => {
   if (b) irA(b.dataset.ir);
 });
 
-// Calendario: flechas y tocar un día
+// Calendario: tocar un día
 $("cal-rejilla").addEventListener("click", (e) => {
   const b = e.target.closest("[data-dia]");
   if (!b || b.disabled) return;
@@ -3198,8 +3132,6 @@ function ajustarRelectura() {
   if ((hayJuegoEnVivo() ? RELEER_JUEGO_MS : RELEER_CADA_MS) !== retrasoRelectura) programarRelectura();
 }
 programarRelectura();
-
-// Botón del logo (arriba a la izquierda): volver a Fechas, arriba del todo
 
 // --- Música y vídeos ---
 $("btn-musica").addEventListener("click", abrirMusica);

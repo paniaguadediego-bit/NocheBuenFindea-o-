@@ -1,12 +1,12 @@
 # App NocheBuenFindeaño
 
-App web para organizar la fiesta NocheBuenFindeaño: un grupo de amigos (11 de momento) celebra una fiesta con tema (se vota junto con la fecha). Hay cena, el juego Furor y mini charlas de 3 minutos sobre hobbies. Todos la usan desde el móvil y el "modo fiesta" se proyecta en la tele.
+App web para organizar la fiesta NocheBuenFindeaño: un grupo de amigos (11 de momento) celebra una fiesta con tema (se vota junto con la fecha). Hay cena, el juego Furor y mini charlas de 3 minutos sobre hobbies. Todos la usan desde el móvil; el Furor se proyecta en la tele desde el móvil o portátil de Pablo.
 
 El dueño del repo (Pablo) la mantiene desde Claude Code en el móvil. Mantén todo simple, comentado en español y fácil de tocar en cambios pequeños.
 
 ## Arquitectura (no cambiar sin consultar)
 
-- Un único `index.html` con HTML, CSS y JS inline, sin frameworks, sin build y sin dependencias externas, salvo Google Fonts (Fraunces, Shrikhand y Work Sans, con fuentes de respaldo). Se sirve con GitHub Pages desde este repo. Excepciones: `compartir.jpg` (1200×630, la imagen de la vista previa al compartir el enlace en WhatsApp, puesta con las etiquetas og: del `<head>`) e `icono.png` (180×180, el icono de la pestaña y de la pantalla de inicio). Se quitaron el logo de Papá Noel y las fotos de los gatos con el árbol (v1.62).
+- Un único `index.html` con HTML, CSS y JS inline, sin frameworks, sin build y sin dependencias externas, salvo Google Fonts (Fraunces, Shrikhand y Work Sans, con fuentes de respaldo). Se sirve con GitHub Pages desde este repo. Excepciones: `compartir.jpg` (1200×630, la imagen de la vista previa al compartir el enlace en WhatsApp, puesta con las etiquetas og: del `<head>`) e `icono.png` (180×180, el icono de la pestaña y de la pantalla de inicio).
 - Otra excepción, aprobada por Pablo: el reproductor de YouTube (youtube-nocookie.com, solo se carga al pulsar un vídeo), las miniaturas de i.ytimg.com y el título automático con el oEmbed de youtube.com.
 - Los datos viven en otro repo privado, `nochebuen-datos`, en el archivo `datos.json`.
 - Lectura y escritura con la API de contenidos de GitHub:
@@ -48,76 +48,115 @@ El dueño del repo (Pablo) la mantiene desde Claude Code en el móvil. Mantén t
   "version": 1,
   "evento": { "nombre": "NocheBuenFindeaño", "fechaOficial": null, "lugar": "", "abierto": false },
   "participantes": ["Ammar", "Pablo"],
-  "fechas": [ { "id": "2026-12-12", "etiqueta": "Sáb 12 dic" } ],
-  "votos": { "2026-12-12": { "Pablo": "si" } },
-  "comida": [ { "id": "c1", "nombre": "Pablo", "plato": "Tortilla", "categoria": "entrante", "notas": "" } ],
-  "charlas": [ { "id": "h1", "nombre": "Ammar", "tema": "…", "enlace": "", "remoto": true } ],
-  "juegos": [ { "id": "j1", "nombre": "Pablo", "juego": "Dixit", "jugadores": "3-8", "votos": ["Pablo"] } ],
-  "sugerencias": [ { "id": "s1", "nombre": "Pablo", "texto": "…", "fecha": "2026-11-05T16:00:00Z" } ],
-  "fiesta": { "orden": ["h1"], "actual": 0 },
-  "quienlo": { "preguntas": [ { "id": "q1", "texto": "¿Peor regalo?", "autor": "Pablo" } ], "respuestas": { "q1": { "Ammar": "Calcetines" } }, "ronda": { "pid": "q1", "de": "Ammar", "votos": { "Pablo": "Ammar" }, "revelada": false }, "hechas": [] },
-  "quiz": { "preguntas": [ { "id": "z1", "texto": "…", "opciones": ["A", "B", "C", "D"], "correcta": 1, "autor": "Ammar" } ], "ronda": { "pid": "z1", "inicio": "ISO", "votos": { "Pablo": 1 }, "revelada": false }, "hechas": [] },
-  "premios": { "categorias": [ { "id": "p1", "texto": "El más tardón", "autor": "Pablo" } ], "votos": { "p1": { "Ammar": "Pablo" } }, "reveladas": [] },
-  "predicciones": { "lista": [ { "id": "r1", "nombre": "Ammar", "texto": "…", "fecha": "ISO" } ], "reveladas": false },
+  "fechas": [ { "id": "2027-01-23", "etiqueta": "Sáb 23 ene" } ],
+  "votos": { "2027-01-23": { "Pablo": "si" } },
   "temas": { "lista": [ { "id": "t-magia", "texto": "🧙 Noche de magia", "autor": "Pablo" } ], "votos": { "t-magia": ["Cris"] } },
-  "ajustes": { "minutosCharla": 3 }
+  "gastos": [ { "id": "g1", "nombre": "Pablo", "pagan": ["Pablo", "Cris"], "concepto": "Cena", "importe": 4590, "entre": ["Pablo", "Cris"], "ticket": "tickets/g1.jpg", "fecha": "ISO" } ],
+  "pagos": [ { "id": "b1", "de": "Cris", "para": "Pablo", "importe": 2608, "fecha": "ISO", "apunta": "Cris" } ],
+  "charlas": [ { "id": "h1", "nombre": "Cris", "tema": "…", "enlace": "" } ],
+  "furor": { "puntos": { "chicos": 0, "chicas": 0 }, "ronda": null, "usados": [] },
+  "videos": [ { "id": "v1", "yt": "11 letras", "titulo": "…", "autor": "Pablo", "fecha": "ISO" } ],
+  "archivo": { "fiestaDiciembre": { "fechaOficial": null, "lugar": "", "fechas": [], "votos": {} } },
+  "ajustes": { "minutosCharla": 3, "rondaEnero": true, "temasIniciales": true, "limpiezaEdu": true, "limpiezaEdu31": true }
 }
 ```
 
-- Respuestas de voto: "si", "quizas" (se muestra como "Si hace falta"), "no" y "nsnc". "Veto" y "No" se juntaron en uno solo: el botón es "❌ No" con bola roja, y los "veto" que haya guardados se cuentan y se ven como "No" (tipoVoto / votoDe). Antes había también "veto"; y "nsnc" (NS/NC, No sabe / No contesta: botón ❔ y bola morada; 0 puntos, no anula el día y quien lo vota sigue saliendo en "Faltan por votar"). "No" vale 0 puntos. **Desde la v1.68 un "No" ya NO anula el día** (NOS_PARA_ANULAR = Infinity: no se tacha ni sale del ranking; solo vale 0 puntos). Lo que sigue sobre anular es el comportamiento antiguo, que se recupera poniendo NOS_PARA_ANULAR = 1. Antes, un solo "No" dejaba el día anulado: tachado en el calendario, la gráfica y el ranking (al final, sin posición, corona ni botón de hacer oficial) y fuera de "Faltan por votar". No se borran sus votos: si alguien cambia el suyo, vuelve a contar. Tocar otra vez el voto que ya tienes lo quita.
+- `importe` va en céntimos (números enteros).
+- `ajustes` guarda también las marcas de los cambios de una sola vez (`rondaEnero`, `temasIniciales`, `limpiezaEdu`, `limpiezaEdu31`): no borrarlas, o se repetirían (`rondaEnero` vaciaría la votación).
+- Datos antiguos que la app ya no usa, pero que **se conservan** en datos.json: `comida`, `juegos`, `sugerencias`, `fiesta`, `quienlo`, `quiz`, `premios`, `predicciones`, `adviento` (y sus fotos en `nochebuen-datos/adviento/`), `reyes`, `carbon`, `roscon`, `furor.extra` y `archivo`.
 - Ids nuevos: Date.now().toString(36) más un sufijo aleatorio corto.
-- Si falta algún campo (archivo antiguo o editado a mano), la app lo rellena con un valor vacío en vez de romperse.
+- Si falta algún campo (archivo antiguo o editado a mano), la app lo rellena con un valor vacío (`completar`) en vez de romperse.
 
-## Módulos (pestañas inferiores)
+## Módulos (4 pestañas inferiores: Fechas, Comida, Charlas, Juegos)
 
-1. **Fechas** (lo más importante). **Votación de la nueva fiesta (desde v1.59)**: se vota la fecha de la próxima fiesta, solo **sábados y domingos del 23 de enero al 28 de marzo de 2027** (desde la v1.67; calendario seguido del lunes 18 de enero al domingo 28 de marzo; de lunes a viernes salen apagados, `esEntreSemana`). **Desde la v1.64 los votos de los DÍAS son públicos** (calendario, ranking, gráfica, "Faltan por votar", banner con la fecha que va ganando y "Hacer oficial", como en la primera votación). Desde la v1.66 el calendario tiene columnas estrechas de lunes a viernes (no se vota) y anchas el sábado y el domingo (`.cal-rejilla`). Desde la v1.65 el **ranking** (las tarjetas con los botones de voto y "Hacer oficial") va plegado en "🏆 Ranking de fechas" (`#ranking-det`, cerrado por defecto; se recuerda abierto mientras la app esté abierta); el resto (calendario, gráfica, faltan) se ve como siempre. Los días que ya han pasado se ven en el calendario pero no se votan ni salen en ranking, gráfica, "Faltan" o banner (salvo la oficial; v1.71). Solo el **TEMA** es secreto mientras `evento.abierto` sea false, aunque ya haya fecha oficial (v1.71; `votacionSecreta()`, que ahora solo afecta al tema): cada uno ve solo sus marcas y no hay contadores ni 👑. Bajo el banner de la fecha hay un **regalo** (`#regalo`, `pintarRegalo`): caja con lazo y "?", barra de progreso "N/total" (total = participantes sin Ammar; cuenta como "ha elegido tema" quien ha marcado al menos un tema), bolas verdes de quien ya eligió y huecas de quien falta (se ve quién votó, no qué), "Casi, casi…" cuando faltan 2 o menos y "Tema: ¡sorpresa! ❓". Solo Pablo ve el botón "🎁 Abrir el regalo" (pide confirmación y avisa de quién falta): pone `evento.abierto = true` y desde entonces se ven los contadores del tema, 👑 y el banner dice "🎭 Tema: …". "El plan de la noche" solo sale cuando hay fecha oficial. La votación de la fiesta de diciembre se guardó (una sola vez, `ajustes.rondaEnero`, función `nuevaRonda`) en `archivo.fiestaDiciembre` de datos.json ({fechaOficial, lugar, fechas, votos}) y ya no se ve; `fechas`, `votos` y `evento.fechaOficial` empezaron de cero. **Se vota también el tema** (desde v1.60): tarjeta "🎭 ¿Qué tema?" bajo la votación, con varios votos por persona (cada uno marca todos los que le gusten; se desmarca tocando otra vez). Temas iniciales (una sola vez, `ajustes.temasIniciales`, autor Pablo): 🎭 Carnaval Adoce, 🧙 Noche de magia, 🎤 Noche noventera, 🎬 Gala de los Oscar; cualquiera propone más (máx. 40 caracteres, sin repetir) y borra los suyos (Pablo, cualquiera). Los votos de tema son secretos hasta abrir el regalo (no se ven contadores). Al abrir el regalo salen los contadores, 👑 en el tema (o temas, si empatan) con más marcas y el banner dice "🎭 Tema: …". Datos: `temas` = { lista: [ { id, texto, autor } ], votos: { idTema: [nombres] } }. Icono de la pestaña: hoja "2027 ?". El resto de esta descripción (calendario de noviembre-diciembre, lunes a jueves, "DIC 20") es de la primera votación; lo que no choca con lo de arriba (opciones Sí/Si hace falta/No/NS/NC, anulación con un "No", bolas, parejas, Ammar/Edu) sigue valiendo. Descripción de la primera votación:  añadir fecha candidata, votar cada fecha con Sí / Si hace falta / No, ranking ordenado por votos con su posición (sí = 2 puntos, si hace falta = 1; la que más puntos tiene lleva corona 👑, y si hay empate, todas las empatadas); un selector "🏆 Votos / 📅 Fecha" permite verlo en orden cronológico (se recuerda en cada móvil, `nb_orden`), lista de quién falta por votar (sin los nombres de NO_CUENTAN_EN_FALTAN: Ammar, que es una broma del grupo). Ammar está en OCULTOS: nunca sale en las bolas ni suma puntos, y no aparece en el desplegable de nombres. Edu se puso Ammar por error: PASAR_VOTOS hace que, al abrir la app, los votos de Ammar pasen a Edu (respetando el voto de Edu si ya tenía uno ese día) y que un móvil que entró como Ammar pase a ser Edu. Limpieza de una sola vez (limpiarVotosEdu, marcada con ajustes.limpiezaEdu): se quitaron los votos de Edu de lunes a jueves; y otra (quitarVotoEdu31, ajustes.limpiezaEdu31) quitó su voto del 31 de diciembre. (El sello de broma "AQUÍ NO SE VOTA, EDU" del calendario se quitó en la v1.61.) De lunes a jueves no se puede votar: esos días salen apagados y desactivados en el calendario, y no salen en el ranking ni en la gráfica (salvo la fecha oficial) y botón para marcar la fecha oficial (solo Pablo, y pide confirmación), que se muestra en la cabecera de todas las pestañas. Portada de Fechas: lo primero, un banner grande con la foto de los gatos y el árbol de fondo (fondo-gatos.jpg, con un velo de color abajo para leer el texto; al tocar el banner se abre la foto entera, gatos-completa.jpg, que se cierra tocándola, con ✕ o con atrás) y la fecha de la fiesta, la oficial ("🎉 ¡Fecha confirmada!", en rojo, con cuenta atrás: "Faltan N días", "¡Es mañana!", "¡ES HOY!") o, si no hay, "⏳ Fecha por decidir" con la que va ganando (en verde). Debajo, el gancho "🎉 El plan de la noche" (cena, charlas, Furor, preguntas y respuestas, premios, predicciones y campanadas, cada uno con un dato vivo; al tocarlo lleva a su pestaña). Con fecha oficial, el calendario, la leyenda, la gráfica, el ranking y "Faltan por votar" quedan plegados en "📅 Ver cómo fue la votación"; sin fecha oficial se ven como siempre. Calendario seguido del lunes 16 de noviembre al domingo 20 de diciembre de 2026 (CAL_INICIO / CAL_FIN; se quitaron las semanas del 21 y del 28 de diciembre, y los días fuera del calendario no salen en el ranking ni en la gráfica, salvo la fecha oficial), sin flechas, con "DIC" en el día 1 de diciembre: al tocar un día se abre una ventana para votarlo (Sí / Si hace falta / No / NS/NC) o dejarlo en blanco; si no era candidata, se añade al votar. Cada fecha lleva puntos con la inicial de quien vota (o 2+ letras si se repite la inicial): verde = sí, amarillo = si hace falta, rojo = no, morado = NS/NC. Si la fecha ya tiene algún voto, detrás van "en negativo" (bolas huecas con borde gris discontinuo) los que aún no la han votado (sin los de NO_CUENTAN_EN_FALTAN); quien vota "No" ya cuenta como votado; también salen en los días anulados (aunque esos días no cuentan en la lista "Faltan por votar"). En el ranking y en la ventana del día, las bolas van en rejilla de parejas (PAREJAS): en horizontal, 2 filas × 6 columnas, una columna por pareja con el chico arriba y la chica abajo (Pablo/Cris, Fran/Sofi, Edu/Ari, Gabri/Estefi, Kike/Patri y Unai solo, con el hueco de abajo vacío; en PAREJAS, null = hueco vacío), emparejando por el principio del nombre; quien no esté en las parejas sale debajo; en el calendario siguen en fila. Iniciales fijas: Pablo = PP, Patri = PF. (Desactivado por ahora con USAR_AROS = false:) si varias iniciales empiezan por la misma letra (PP/PF, Ed/Es), cada una de esas bolas lleva un aro interior de un color distinto (por orden alfabético: dorado, azul, rosa, blanco, naranja, morado) por dentro, para que todas las bolas midan lo mismo. Las iniciales van en círculos lisos del mismo tamaño y con la letra de los títulos. Las fechas se proponen tocando el calendario. Justo encima de la gráfica, un banner verde con cinta dorada "🎯 ¿Cómo se puntúa?": una bola de cada tipo con sus puntos (Sí +2, Si hace falta +1, No ✕ "Anula", NS/NC 0, hueca = falta) y la nota de que un solo "No" anula el día. Gráfica de barras por fecha (sí, si hace falta, no, NS/NC). Una fecha sin votos no se muestra, y al quitar el último voto se borra de datos.json (salvo la oficial).
-2. **Comida** = "💶 Bote de la cena" (como Tricount). ("🧺 Qué voy a llevar" se quitó de la app; la lista `comida` y sus datos se conservan en datos.json.) Cada uno apunta lo que pagó (quién pagó, qué es, cuánto y entre quiénes se reparte). "¿Quién pagó?" y "¿Entre quiénes se reparte?" son pastillas marcables: pueden pagar varias personas (p. ej. una pareja) y ponen el importe a partes iguales; por defecto paga solo quien apunta y se reparte entre todos (botones Todos / Nadie). Quien apunta tiene que estar entre los que pagaron (Pablo puede apuntar a nombre de otros). Cualquiera de los que pagaron edita o borra el gasto, y Pablo puede corregir cualquiera. Reparto por persona (los céntimos sueltos van uno a uno por orden alfabético). Arriba, el total y tu saldo ("Te deben" / "Debes" / "Estás en paz"); luego "🤝 Para quedar en paz" con el mínimo de Bizums ("Cris → Pablo 26,08 €") y botón "✅ Hecho" (lo pueden marcar quien paga, quien cobra o Pablo; se puede deshacer; si dos lo marcan a la vez solo se apunta uno, v1.72); la lista de gastos, "📊 Cómo va cada uno" y "✅ Bizums hechos". Importes en céntimos. `gastos` = [ { id, nombre (quien lo apuntó), pagan: [quienes pagaron; si falta, solo `nombre`], concepto, importe, entre: [nombres], ticket (ruta de la foto, "" si no hay), fecha } ], `pagos` = [ { id, de, para, importe, fecha, apunta } ]. Ticket: cada gasto puede llevar UNA foto del ticket (campo de archivo `accept=image/*`, galería o cámara), al apuntar o después con el botón 📷 de la lista (quien paga o Pablo). La foto se reduce a 1400 px y se comprime a JPEG (~0,72), y se guarda en `nochebuen-datos/tickets/<idGasto>.jpg`; el gasto guarda la ruta en `ticket`. Todos la ven con el botón 🧾 (pantalla completa, se cierra tocando, con ✕ o con atrás; quien puede tocar el gasto tiene "Quitar ticket"). Al borrar el gasto o quitar el ticket se borra también el archivo.
-3. **Charlas**: apuntarse con tema y enlace opcional (se quitó "por videollamada"). El formulario "🎤 Apúntate a dar una charla" sale abierto por defecto, con un micrófono bajo un foco para animar. Arriba, los botones de prompt y guía (sin la leyenda "Charlas de 3 minutos"). Debajo, el "🎭 Programa de charlas": cada charla numerada, con la bola de quien presenta y el tema en grande. Botón "Copiar prompt" con el contenido de prompt.md incrustado en la app y botón "Ver la guía" con el contenido de guia.md.
-4. **Juegos**: solo los juegos en vivo (ver abajo). La parte de juegos de mesa se quitó; el campo `juegos` de datos.json se conserva pero no se usa.
-5. **(Quitada en v1.63)** La pestaña Fiesta / modo tele: sorteo de charlas, cronómetro, campanadas y uvas, "¡Feliz 2027!", usuario Tele y presentaciones. Sus datos (`fiesta`, `quienlo`, `premios`, `predicciones`, `quiz`) se conservan en datos.json pero la app no los usa.
+Si un móvil tenía guardada una pestaña que ya no existe (Fiesta, Cartas), abre Fechas.
 
-## Juegos
+### 1. Fechas (lo más importante)
 
-- Pestaña Juegos: solo el **Furor** (tarjeta plegable). Desde la v1.63 se quitaron Preguntas y respuestas, Premios Adoce, Predicciones 2027, la pestaña Fiesta, el modo tele, el usuario "📺 Tele", las campanadas y uvas, "¡Feliz 2027!" y las presentaciones de las charlas (🔎 "Mi presentación"). Sus datos siguen en datos.json.
-- Charlas: solo apuntarse y ver el programa; el prompt (`prompt.md`, incrustado en la app) y la guía (`guia.md`) ayudan a preparar un guion de 3 minutos para la fiesta nueva.
-- Barra inferior: 4 pestañas (Fechas, Comida, Charlas, Juegos). Si un móvil tenía guardada la pestaña Fiesta, abre Fechas.
-- Se relee cada 10 s mientras hay una pregunta o un tarareo del Furor en marcha.
+De arriba abajo: banner de la fecha, regalo, plan de la noche, votación (calendario, puntuación, gráfica, ranking, faltan por votar) y temas.
 
-## Furor (chicos contra chicas)
+**Calendario**
+- Seguido, del lunes 18 de enero al domingo 28 de marzo de 2027 (`CAL_INICIO` / `CAL_FIN`), sin flechas; el día 1 lleva el nombre del mes.
+- Solo se votan **sábados y domingos**. De lunes a viernes salen apagados (`esEntreSemana`) y en columnas estrechas (`.cal-rejilla`).
+- Al tocar un día se abre una ventana para votarlo o dejarlo en blanco. Si no era candidata, se añade al votar.
+- Los días que ya han pasado se ven, pero no se votan ni salen en ranking, gráfica, "Faltan" o banner (salvo la oficial).
+- Una fecha sin votos no se muestra, y al quitar el último voto se borra de datos.json (salvo la oficial).
 
-- Como el programa de la tele. Equipos sacados de PAREJAS: chicos (los de arriba) contra chicas (las de abajo); quien no está en las parejas no tiene equipo.
-- Lo dirige **solo Pablo**, desde Juegos → 🎶 Furor (para la tele, se proyecta esa misma pantalla), con un marcador grande (+1 / −1 con bocina) y 4 pruebas: 🔤 la palabra Furor (sale una palabra y los equipos se turnan cantando, cuenta atrás de 10 s), 🎵 tararea si puedes (a alguien al azar del equipo elegido le llega la canción en secreto al móvil; 30 s; Pablo no entra en el sorteo porque su pantalla se ve en la tele), 🎤 canta el estribillo (sale el título de una canción, el equipo canta el estribillo y se revela artista y año; sin letras en el código) y ❓ pregunta musical (4 opciones; en el móvil sale un botón "¡PULSA!" y vale el primer equipo que pulsa; "✅ Acierto" da +1). Solo Pablo dirige.
-- En el móvil: Juegos → 🎶 Furor (marcador, tu equipo, el pulsador y la canción secreta si te toca). Se quitó "➕ Añadir al Furor": nadie del grupo añade contenido, para que nadie haga trampas.
-- Todo el contenido lo crea Claude (64 palabras, 42 canciones, 40 estribillos y 42 preguntas, sobre todo de mediados de los 90 en adelante) y va codificado en FUROR_CIFRADO (XOR con "nochebuen" + base64) para que no se lea a simple vista en el código; para cambiarlo, pedírselo a Claude, que lo regenera. Lo que el grupo añadió antes (`furor.extra`) se ignora, pero se conserva en datos.json. No se repite nada hasta que salen todos.
-- `furor` = { puntos: { chicos, chicas }, ronda: { prueba, item, equipo, quien, revelada, pulsado }, usados: [], extra: { … } } (extra ya no se usa; la prueba "letra" es el estribillo). Con una pregunta o un tarareo en marcha, se relee cada 10 s.
+**Votos de los días** (públicos)
+- "si" (✅ Sí, 2 puntos, verde), "quizas" (🤷 Si hace falta, 1 punto, amarillo), "no" (❌ No, 0 puntos, rojo) y "nsnc" (❔ NS/NC, 0 puntos, morado; quien lo vota sigue saliendo en "Faltan por votar"). Los "veto" antiguos cuentan como "no" (`tipoVoto` / `votoDe`).
+- Tocar otra vez el voto que ya tienes lo quita.
+- Un "No" no anula el día (`NOS_PARA_ANULAR = Infinity`). Con otro número, los días con esos "No" salen tachados, al final y sin posición, corona ni botón de oficial; el código sigue preparado para eso.
+
+**Bolas con la inicial**
+- Círculos lisos del mismo tamaño. Si se repite la inicial se usan 2+ letras; fijas: Pablo = PP, Patri = PF.
+- Si la fecha ya tiene algún voto, quien falta sale con una bola hueca de borde discontinuo.
+- En el calendario van en fila. En el ranking y en la ventana del día, en rejilla de parejas (`PAREJAS`): 2 filas × 6 columnas, el chico arriba y la chica abajo (Pablo/Cris, Fran/Sofi, Edu/Ari, Gabri/Estefi, Kike/Patri y Unai solo; null = hueco vacío). Se empareja por el principio del nombre; quien no esté en las parejas sale debajo.
+- Aros de color para iniciales parecidas: desactivados (`USAR_AROS = false`).
+
+**Ranking**: plegado en "🏆 Ranking de fechas" (`#ranking-det`), con los botones de voto y "⭐ Hacer oficial" (solo Pablo, pide confirmación). Ordenado por puntos, con 👑 para la primera o las empatadas; el selector "🏆 Votos / 📅 Fecha" se recuerda en cada móvil (`nb_orden`).
+
+**Fecha oficial**: se ve en la cabecera de todas las pestañas y en el banner, con cuenta atrás. Entonces la votación se pliega en "📅 Ver cómo fue la votación" y aparece "🎉 El plan de la noche" (cena, charlas y Furor, cada uno con un dato vivo y enlace a su pestaña). Sin fecha oficial, el banner dice "⏳ Fecha por decidir" y cuál va ganando.
+
+**Tema** (🎭 ¿Qué tema?)
+- Cada uno marca todos los que le gusten. Cualquiera propone más (máx. 40 caracteres, sin repetir) y borra los suyos (Pablo, cualquiera).
+- Los votos de tema son **secretos** mientras `evento.abierto` sea false, aunque ya haya fecha oficial (`votacionSecreta()`): no hay contadores ni 👑, y cada uno ve solo sus marcas.
+- El **regalo** (`#regalo`, `pintarRegalo`) enseña cuántos han elegido tema y quiénes faltan (no qué han marcado). Solo Pablo ve "🎁 Abrir el regalo" (pide confirmación): pone `evento.abierto = true` y salen los contadores, 👑 en el más votado (o empatados) y el tema en el banner.
+
+**Ammar y Edu**
+- Ammar es una broma del grupo: está en `OCULTOS` y `NO_CUENTAN_EN_FALTAN`, así que no sale en las bolas, ni suma puntos, ni en el desplegable de nombres, ni en "Faltan por votar".
+- Edu se puso Ammar por error: `PASAR_VOTOS` pasa a Edu los votos de Ammar (sin pisar los suyos), y un móvil que entró como Ammar pasa a ser Edu.
+
+### 2. Comida = "💶 Bote de la cena" (como Tricount)
+
+- **No tocar el bote sin que Pablo lo pida expresamente.**
+- Cada uno apunta quién pagó, qué es, cuánto y entre quiénes se reparte. Pueden pagar varias personas (a partes iguales); por defecto paga quien apunta y se reparte entre todos (botones Todos / Nadie). Quien apunta tiene que estar entre los que pagaron (Pablo puede apuntar por otros).
+- Editan o borran un gasto quienes lo pagaron, quien lo apuntó o Pablo.
+- Reparto por persona; los céntimos sueltos van uno a uno por orden alfabético.
+- Se ve: total y tu saldo; "🤝 Para quedar en paz", con los Bizums pendientes y "✅ Hecho" (lo marcan quien paga, quien cobra o Pablo; se puede deshacer; si dos lo marcan a la vez solo se apunta uno); la lista de gastos; "📊 Cómo va cada uno" y "✅ Bizums hechos".
+- En `gastos`, `nombre` es quien lo apuntó y `pagan`, quienes pagaron (si falta, solo `nombre`).
+- **Ticket**: una foto por gasto, al apuntarlo o después con 📷. Se reduce a 1400 px, se comprime a JPEG (~0,72) y se guarda en `nochebuen-datos/tickets/<idGasto>.jpg`; el gasto guarda la ruta en `ticket`. Todos la ven con 🧾 y quien puede tocar el gasto puede quitarla. Al borrar el gasto o quitar el ticket se borra también el archivo.
+
+### 3. Charlas
+
+- Botones "Copiar prompt" (contenido de `prompt.md`, incrustado en la app) y "Ver la guía" (contenido de `guia.md`). Si cambia uno de esos archivos, hay que cambiarlo también en la app.
+- Formulario "🎤 Apúntate a dar una charla", abierto por defecto: tema y enlace opcional, una charla por persona.
+- "🎭 Programa de charlas": cada charla numerada, con la bola de quien presenta y el tema en grande.
+
+### 4. Juegos: Furor (chicos contra chicas)
+
+- Como el programa de la tele. Equipos sacados de `PAREJAS`; quien no está en las parejas no tiene equipo.
+- Lo dirige **solo Pablo**, desde Juegos → 🎶 Furor (se proyecta esa misma pantalla), con un marcador (+1 / −1 con bocina) y 4 pruebas:
+  - 🔤 **Palabra**: sale una palabra y los equipos se turnan cantando; 10 s.
+  - 🎵 **Tararea**: a alguien al azar del equipo le llega la canción en secreto al móvil; 30 s. Pablo no entra en el sorteo porque su pantalla se ve en la tele.
+  - 🎤 **Estribillo** (prueba "letra"): sale el título, el equipo canta el estribillo y se revelan artista y año. Sin letras en el código.
+  - ❓ **Pregunta**: 4 opciones; en el móvil sale "¡PULSA!" y vale el primer equipo que pulsa; "✅ Acierto" da +1.
+- Los demás ven en su móvil el marcador, su equipo, el pulsador y la canción secreta si les toca.
+- Todo el contenido lo crea Claude (64 palabras, 42 canciones, 40 estribillos y 42 preguntas, sobre todo de mediados de los 90 en adelante) y va codificado en `FUROR_CIFRADO` (XOR con "nochebuen" + base64) para que no se lea a simple vista. Para cambiarlo, pedírselo a Claude. Nadie del grupo añade contenido, para que no haya trampas. No se repite nada hasta que salen todos.
+- `furor.ronda` = { prueba, item, equipo, quien, revelada, pulsado }. Con una pregunta o un tarareo en marcha se relee cada 10 s.
 
 ## Música y vídeos (YouTube)
 
-- Botón 📻 en la cabecera: lista compartida de vídeos de YouTube (los especiales de Manolo Vieira, villancicos…). Cualquiera pega un enlace (youtu.be, watch?v=, shorts, live) con título opcional (si no, se intenta sacar de YouTube); no se repiten; cada uno quita los suyos.
-- `videos` = [ { id, yt, titulo, autor, fecha } ] (`yt` es el código de 11 letras).
-- Al pulsar uno sale un mini-reproductor flotante abajo a la derecha (⤢ agrandar, ☰ lista, ✕ cerrar) que sigue sonando al cambiar de pestaña y en el modo tele; detrás suenan el resto de vídeos de la lista. Con el móvil bloqueado o la app cerrada no sigue (YouTube no lo permite fuera de su app).
+- Botón 📻 en la cabecera: lista compartida de vídeos. Cualquiera pega un enlace (youtu.be, watch?v=, shorts, live) con título opcional (si no, se intenta sacar de YouTube); no se repiten; cada uno quita los suyos.
+- Al pulsar uno sale un mini-reproductor flotante abajo a la derecha (⤢ agrandar, ☰ lista, ✕ cerrar) que sigue sonando al cambiar de pestaña; detrás suenan el resto de vídeos de la lista. Con el móvil bloqueado o la app cerrada no sigue (YouTube no lo permite fuera de su app).
 
-## Calendario de Adviento (quitado)
+## Lo que se quitó (no volver a ponerlo sin que lo pida Pablo)
 
-- Se quitó de la app (tarjeta, pantalla y puertas). Sus datos (`adviento` en datos.json y las fotos de `nochebuen-datos/adviento/`) se conservan por si se quiere recuperar.
-
-## Cartas, Reyes Magos y decoración navideña (quitados)
-
-- Desde la v1.62 se quitó de la app todo lo navideño: la pestaña y el código de **Cartas**, la estrella de Oriente, la caravana de los Reyes, la guirnalda de bombillas, la nieve dorada, la bola de Navidad de la barra inferior, el logo de Papá Noel (`logo.jpg`), las fotos de los gatos con el árbol, las bolas de Navidad de las iniciales (ahora círculos lisos) y los colores rojo y verde de marca. Se conservan sus datos en datos.json (`sugerencias`, `reyes`, `carbon`, `roscon`, `adviento`); si un móvil tenía guardada la pestaña Cartas, abre Fechas.
-- Las campanadas, las uvas, "¡Feliz 2027!" y las Predicciones 2027 se quitaron después, en la v1.63.
+- La pestaña Fiesta y el modo tele (sorteo de charlas, cronómetro, campanadas, uvas, "¡Feliz 2027!", usuario Tele y presentaciones).
+- Preguntas y respuestas, Premios, Predicciones y juegos de mesa.
+- "🧺 Qué voy a llevar", Cartas a los Reyes y Calendario de Adviento.
+- Toda la decoración navideña: colores rojo y verde de marca, Papá Noel, fotos de los gatos, nieve y bombillas.
+- El sello de broma de Edu en el calendario.
 
 ## Diseño
 
-- Cabecera: "NocheBuenFindeaño" con "2027" al lado y el subtítulo "Familia de Adoce". El nombre de la persona va en el botón "Cambiar".
-- Todo compacto: los formularios de Comida, Charlas y los juegos van plegados hasta que se pulsan.
-- Icono de Fechas: hoja de calendario dibujada con "2027 ?" (en vez del emoji 📅).
-- Botones con relieve (filo dorado, se hunden al pulsar) y tarjetas-botón grandes ("hero") para las acciones importantes (Copiar prompt, Ver la guía). La barra inferior marca la pestaña activa con el icono en un círculo dorado liso.
-- Animaciones básicas (aparecer al cambiar de pestaña, barras que crecen, botones que se hunden al pulsar) y se desactivan si el móvil pide menos movimiento.
-
-- Estilo limpio de fiesta, sin decoración navideña. Colores de marca: índigo #4B4FB3 (cabecera, botones principales y títulos), azul noche #1F2A55 (barra inferior y fondos oscuros), crema #F6EEDC de fondo, dorado #C9A227 (detalles) y #F3C969 (texto sobre oscuro), texto #2A1E17, tarjetas #FFFDF7 con borde #E2D3B5. Los colores de los votos no son de marca y no cambian: Sí verde (--bien), Si hace falta amarillo, No rojo (--peligro), NS/NC morado. Los círculos con la inicial son lisos.
-- Títulos en Fraunces (serif retro, legible), el nombre de la fiesta en la cabecera en Shrikhand y el texto en Work Sans.
-- Cabecera índigo con el nombre de la fiesta y filo dorado. Pestañas inferiores azul noche, con la activa en dorado.
-- Primero para móvil y compacto: botones de unos 36-40 px, texto normal de 15 px (mínimo 12 px en etiquetas pequeñas) y buen contraste. Los campos de texto se quedan en 16 px para que el iPhone no haga zoom.
+- Cabecera índigo con filo dorado: "NocheBuenFindeaño" con "2027" al lado y el subtítulo "Familia de Adoce". El nombre de la persona va en el botón "Cambiar".
+- Estilo limpio de fiesta, sin decoración navideña. Colores de marca: índigo #4B4FB3 (cabecera, botones principales y títulos), azul noche #1F2A55 (barra inferior y fondos oscuros), crema #F6EEDC de fondo, dorado #C9A227 (detalles) y #F2C94C (texto sobre oscuro), texto #2A1E17, tarjetas #FFFDF7 con borde #E2D3B5. Ojo: en el CSS, por historia, el índigo se llama `--rojo` y el azul noche `--verde`.
+- Los colores de los votos no son de marca y no cambian: Sí verde (`--bien`), Si hace falta amarillo, No rojo (`--peligro`), NS/NC morado.
+- Títulos en Fraunces (serif retro, legible), el nombre de la fiesta en Shrikhand y el texto en Work Sans.
+- Botones con relieve (filo dorado, se hunden al pulsar) y tarjetas-botón grandes ("hero") para Copiar prompt y Ver la guía. La barra inferior marca la pestaña activa con el icono en un círculo dorado liso; el de Fechas es una hoja de calendario dibujada con "2027 ?".
+- Todo compacto: los formularios y los juegos van plegados hasta que se pulsan (menos el de Charlas).
+- Primero para móvil: botones de unos 36-40 px, texto normal de 15 px (mínimo 12 px en etiquetas pequeñas) y buen contraste. Los campos de texto se quedan en 16 px para que el iPhone no haga zoom.
+- Animaciones básicas, que se desactivan si el móvil pide menos movimiento.
 - Confirmar antes de borrar cualquier cosa.
 - Respetar la zona segura del móvil (env(safe-area-inset-*)).
 
@@ -128,7 +167,7 @@ El dueño del repo (Pablo) la mantiene desde Claude Code en el móvil. Mantén t
 - Al terminar, explicar cómo probarlo desde el móvil.
 - No añadir funciones que no estén aquí sin preguntar.
 - Nunca escribir la clave ni ningún token en ningún archivo.
-- El botón "atrás" del móvil cierra la ventana abierta (día del calendario, guía, música, presentación, ticket) como la ✕: cada ventana se apunta en el historial con abrirCapa/cerrarCapa. Sin ventanas abiertas, desde cualquier pestaña el botón "atrás" lleva a Fechas (la portada); desde Fechas, sale como siempre.
+- El botón "atrás" del móvil cierra la ventana abierta (día del calendario, guía, música, ticket) como la ✕: cada ventana se apunta en el historial con abrirCapa/cerrarCapa. Sin ventanas abiertas, desde cualquier pestaña el botón "atrás" lleva a Fechas (la portada); desde Fechas, sale como siempre.
 - En cada cambio, subir VERSION (y VERSION_FECHA) al principio del script: es la versión que se ve al final de cada pestaña (1.27 = cambio fusionado n.º 27).
 - Al terminar cada cambio, acabar la respuesta a Pablo con una línea breve de la versión, por ejemplo: "📌 Versión 1.30 — bolas en horizontal por parejas". Si solo cambian documentos y no la app, decir que la versión sigue igual.
 - Pablo autoriza a hacer commit, push y fusionar PRs en este repo sin pedir permiso, salvo que diga lo contrario.
