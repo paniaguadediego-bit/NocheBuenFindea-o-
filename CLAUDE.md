@@ -66,12 +66,13 @@ El dueño del repo (Pablo) la mantiene desde Claude Code en el móvil. Mantén t
   "furor": { "puntos": { "chicos": 0, "chicas": 0 }, "ronda": null, "usados": [] },
   "videos": [ { "id": "v1", "yt": "11 letras", "titulo": "…", "autor": "Pablo", "fecha": "ISO" } ],
   "archivo": { "fiestaDiciembre": { "fechaOficial": null, "lugar": "", "fechas": [], "votos": {} } },
-  "ajustes": { "minutosCharla": 3, "rondaEnero": true, "temasIniciales": true, "limpiezaEdu": true, "limpiezaEdu31": true }
+  "ajustes": { "minutosCharla": 3, "rondaEnero": true, "temasIniciales": true, "limpiezaEdu": true, "limpiezaEdu31": true, "cuentasACero": true }
 }
 ```
 
 - `importe` va en céntimos (números enteros).
-- `ajustes` guarda también las marcas de los cambios de una sola vez (`rondaEnero`, `temasIniciales`, `limpiezaEdu`, `limpiezaEdu31`): no borrarlas, o se repetirían (`rondaEnero` vaciaría la votación).
+- `ajustes` guarda también las marcas de los cambios de una sola vez (`rondaEnero`, `temasIniciales`, `limpiezaEdu`, `limpiezaEdu31`, `cuentasACero`): no borrarlas, o se repetirían (`rondaEnero` vaciaría la votación).
+- `archivo.quedadaDiciembre` guarda los gastos, Bizums y charlas de la quedada anterior (los tickets siguen en su carpeta).
 - Datos antiguos que la app ya no usa, pero que **se conservan** en datos.json: `comida`, `juegos`, `sugerencias`, `fiesta`, `quienlo`, `quiz`, `premios`, `predicciones`, `adviento` (y sus fotos en `nochebuen-datos/adviento/`), `reyes`, `carbon`, `roscon`, `furor.extra` y `archivo`.
 - Ids nuevos: Date.now().toString(36) más un sufijo aleatorio corto.
 - Si falta algún campo (archivo antiguo o editado a mano), la app lo rellena con un valor vacío (`completar`) en vez de romperse.

@@ -1116,7 +1116,7 @@ const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
 // Versión de la app: súbela en cada cambio (se ve al final de cada pestaña)
-const VERSION = "1.77";
+const VERSION = "1.78";
 const VERSION_FECHA = "24 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
@@ -1190,6 +1190,23 @@ function quitarVotoEdu31(d) {
   }
   d.fechas = d.fechas.filter((f) => d.votos[f.id] || f.id === d.evento.fechaOficial);
   d.ajustes.limpiezaEdu31 = true;
+}
+
+// Una sola vez: cuentas a cero y sin charlas, para la próxima quedada (marcada con ajustes.cuentasACero).
+// Lo anterior se guarda en `archivo.quedadaDiciembre`; lo apuntado después de esa fecha no se toca.
+const CORTE_QUEDADA = "2026-12-24T00:51:00Z";
+function empezarDeCero(d) {
+  if (d.ajustes.cuentasACero) return false;
+  const corte = Date.parse(CORTE_QUEDADA);
+  const nuevo = (x) => Date.parse(x.fecha) > corte;
+  const charlaNueva = (c) => c.id.length >= 9 && parseInt(c.id.slice(0, 8), 36) > corte; // el id empieza por la hora a la que se creó
+  d.archivo.quedadaDiciembre = {
+    gastos: d.gastos.filter((g) => !nuevo(g)), pagos: d.pagos.filter((p) => !nuevo(p)), charlas: d.charlas.filter((c) => !charlaNueva(c)),
+  };
+  d.gastos = d.gastos.filter(nuevo);
+  d.pagos = d.pagos.filter(nuevo);
+  d.charlas = d.charlas.filter(charlaNueva);
+  d.ajustes.cuentasACero = true;
 }
 
 function pasarVotos(d) {
@@ -3616,6 +3633,7 @@ async function arrancar() {
   if (!datos.ajustes.limpiezaEdu) guardar("Se quitan los votos de Edu de lunes a jueves", limpiarVotosEdu);
   if (!datos.ajustes.rondaEnero) guardar("Empieza la votación de la nueva fiesta (lo de diciembre se guarda)", nuevaRonda);
   if (!datos.ajustes.temasIniciales) guardar("Temas iniciales de la nueva fiesta", sembrarTemas);
+  if (!datos.ajustes.cuentasACero) guardar("Cuentas a cero y sin charlas para la próxima quedada (lo anterior se guarda)", empezarDeCero);
   if (!datos.ajustes.limpiezaEdu31) guardar("Se quita el voto de Edu del 31 de diciembre", quitarVotoEdu31);
   if (yo) { mostrar("p-app"); pintar(); }
   else { mostrar("p-nombre"); pintarSelectorNombre(); }
