@@ -183,6 +183,7 @@ De arriba abajo: título con la fecha que va ganando, la mesa, plan de la noche,
 
 **Cuándo preguntar**
 - Al empezar cada sesión, leer este archivo y `HANDOFF.md`, y hacer solo lo que pida esa sesión.
+- En la primera respuesta de cada sesión, recordar a Pablo que compruebe que la clave del grupo no caduca antes del 28 de marzo de 2027 (lo ha pedido él). Cuando diga que ya está comprobado, borrar esta línea y la de `HANDOFF.md`.
 - Si el cambio es pequeño y está claro: resumir el plan en una o dos líneas y hacerlo.
 - Preguntar antes si hay varias formas de hacerlo, si se borra o se quita algo, si se añade una función que no está aquí o si se toca el bote de la cena.
 - Una vez claro qué hacer, Pablo autoriza el commit, el push y la fusión sin pedir permiso, salvo que diga lo contrario.
