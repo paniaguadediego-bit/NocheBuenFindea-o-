@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#4B4FB3">
+<meta name="theme-color" content="#0B2621">
 <title>NocheBuenFindeaño</title>
 <!-- Vista previa al compartir el enlace (WhatsApp, Telegram…): usan esta imagen y estos textos.
      Si cambias la imagen, sube el número de ?v= para que WhatsApp no enseñe la antigua -->
@@ -25,23 +25,25 @@
 <link rel="apple-touch-icon" href="icono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Shrikhand&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   /* ===== Colores y tipos (ver CLAUDE.md → Diseño) ===== */
   :root {
-    --rojo: #4B4FB3;        /* color de marca (índigo): cabecera, botones principales, títulos */
-    --verde: #1F2A55;       /* azul noche: barra inferior, títulos, fondos oscuros */
+    --marca: #1F6B50;       /* verde botella: títulos sobre las tarjetas claras */
+    --oscuro: #0D2B27;      /* verde casi negro: fondos oscuros y letra fuerte sobre claro */
+    --noche: #0B2621;       /* fondo de la app */
+    --luz: #FFE6A6;         /* letra dorada clara sobre la noche */
+    --oro: linear-gradient(135deg, #FFF0B8 0%, #D9A93F 50%, #FFE39A 100%); /* botón principal */
     --peligro: #B3261E;     /* rojo de "No", errores y alarmas (no es de marca) */
     --bien: #1F4D3A;        /* verde de "Sí" (no es de marca) */
     --crema: #F6EEDC;
     --dorado: #C9A227;      /* decoración */
-    --dorado-texto: #F2C94C; /* texto sobre verde */
+    --dorado-texto: #F2C94C; /* texto sobre oscuro */
     --texto: #2A1E17;
-    --tarjeta: #FFFDF7;
+    --tarjeta: #FBF3E2;
     --borde: #E2D3B5;
-    --titulos: "Fraunces", Georgia, "Times New Roman", serif;
-    --logo: "Shrikhand", Georgia, "Times New Roman", serif; /* solo para el nombre de la fiesta */
-    --cuerpo: "Work Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --titulos: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --cuerpo: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
@@ -54,8 +56,8 @@
     -webkit-text-size-adjust: 100%;
   }
   h1, h2, h3 { font-family: var(--titulos); font-weight: 400; margin: 0 0 .4em; line-height: 1.15; }
-  h2 { font-size: 20px; color: var(--rojo); }
-  h3 { font-size: 16px; color: var(--verde); }
+  h2 { font-size: 20px; color: var(--marca); }
+  h3 { font-size: 16px; color: var(--oscuro); }
   button, input, select { font: inherit; }
   button { cursor: pointer; }
   [hidden] { display: none !important; }
@@ -70,14 +72,14 @@
     text-align: center;
   }
   .pantalla .caja { width: 100%; max-width: 420px; }
-  .pantalla h1 { font-size: 28px; color: var(--rojo); }
+  .pantalla h1 { font-size: 28px; color: var(--marca); }
   .emoji-grande { font-size: 56px; margin-bottom: 8px; }
 
   /* ===== Cabecera ===== */
   header {
     position: sticky; top: 0; z-index: 10;
     margin-bottom: 10px;
-    background: var(--rojo);
+    background: var(--marca);
     color: var(--crema);
     border-bottom: 4px dotted var(--dorado);
     padding: calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right))
@@ -96,7 +98,7 @@
   /* "Guardando…" / "Guardado": pastilla flotante encima de las pestañas */
   .estado-guardado {
     position: fixed; left: calc(12px + env(safe-area-inset-left)); bottom: calc(68px + env(safe-area-inset-bottom)); z-index: 15;
-    background: var(--verde); color: var(--dorado-texto); font-size: 13px; font-weight: 600;
+    background: var(--oscuro); color: var(--dorado-texto); font-size: 13px; font-weight: 600;
     padding: 4px 10px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.2);
     animation: aparecer .25s ease-out;
   }
@@ -115,7 +117,7 @@
     margin-bottom: 8px;
     box-shadow: 0 2px 0 var(--borde);
   }
-  .tarjeta.oficial { border-color: var(--verde); }
+  .tarjeta.oficial { border-color: var(--oscuro); }
   .suave { color: #5A4A3E; font-size: 13px; }
 
   /* ===== Botones y campos ===== */
@@ -123,9 +125,9 @@
     min-height: 40px; padding: 7px 14px; border-radius: 10px; border: 2px solid transparent;
     font-weight: 700; font-size: 15px;
   }
-  .btn-rojo { background: var(--rojo); color: #fff; }
-  .btn-verde { background: var(--verde); color: var(--dorado-texto); }
-  .btn-borde { background: var(--tarjeta); color: var(--verde); border-color: var(--verde); }
+  .btn-rojo { background: var(--marca); color: #fff; }
+  .btn-verde { background: var(--oscuro); color: var(--dorado-texto); }
+  .btn-borde { background: var(--tarjeta); color: var(--oscuro); border-color: var(--oscuro); }
   .btn:disabled { opacity: .5; cursor: default; }
   .ancho { width: 100%; }
   .campo {
@@ -139,7 +141,7 @@
   /* ===== Fechas ===== */
   .fecha-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
   .fecha-cab h3 { margin: 0; }
-  .puntos { font-weight: 700; color: var(--rojo); white-space: nowrap; }
+  .puntos { font-weight: 700; color: var(--marca); white-space: nowrap; }
   .votos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 6px 0 4px; }
   .voto {
     min-height: 40px; line-height: 1.05; border-radius: 10px; border: 2px solid var(--borde); background: #fff;
@@ -169,7 +171,6 @@
   .punto.falta { background: #FFFDF7; color: #9A8A78; text-shadow: none; border: 1.5px dashed #B9A88C; box-shadow: none; }
   .punto.falta::after { display: none; }      /* sin reflejo */
   .punto.falta::before { opacity: .45; }      /* gancho apagado */
-  .cal-puntos .punto.falta { border-width: 1px; box-shadow: none; }
   /* Rejilla de parejas: 5 columnas (una por pareja) × 2 filas (chicos arriba, chicas abajo) */
   .rejilla-parejas { display: grid; grid-template-rows: repeat(2, 26px); grid-auto-columns: 26px; grid-auto-flow: column; gap: 7px 6px; margin-top: 8px; }
   .resto-parejas { margin-top: 6px; }
@@ -179,17 +180,6 @@
   .punto.apagado::after { display: none; }
   .punto.apagado::before { opacity: .3; }
   /* ===== Banner de la fecha de la fiesta ===== */
-  /* Banner de la fecha: fondo liso (azul noche; índigo con fecha confirmada) */
-  .banner-fecha {
-    display: flex; align-items: center; gap: 12px; margin-bottom: 10px; padding: 14px 14px; border-radius: 16px;
-    min-height: 120px; color: var(--crema);
-    background: linear-gradient(135deg, #33437F 0%, #1F2A55 100%);
-    box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.55), 0 3px 0 #12193A;
-  }
-  .banner-fecha.confirmada {
-    background: linear-gradient(135deg, #6A6FD6 0%, #363A8C 100%);
-    box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.65), 0 3px 0 #2A2D70;
-  }
   /* Foto entera a pantalla completa */
   .foto-entera {
     position: fixed; inset: 0; z-index: 60; background: rgba(10,8,6,.92); display: grid; place-items: center; cursor: zoom-out;
@@ -201,25 +191,25 @@
   /* Ticket de un gasto: foto a pantalla completa con botón de quitar */
   .ticket-quitar { position: absolute; bottom: calc(14px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); }
   /* ===== Regalo de la nueva fiesta: votación en secreto hasta que Pablo lo abre ===== */
-  .regalo { background: linear-gradient(180deg,#33437F,#1F2A55); border-radius: 20px; padding: 16px 14px 14px; text-align: center; color: #fff;
-    box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.65), 0 3px 0 #12193A; margin-bottom: 12px; }
+  .regalo { background: linear-gradient(180deg,#1F5A4C,#0D2B27); border-radius: 20px; padding: 16px 14px 14px; text-align: center; color: #fff;
+    box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.65), 0 3px 0 #061614; margin-bottom: 12px; }
   .regalo h2 { margin: 0 0 2px; font: 800 22px/1.15 var(--titulos); color: var(--dorado-texto); }
   .regalo h2::after { display: none; } /* sin la rayita dorada de los h2 */
   .regalo p { margin: 0; opacity: .92; }
   .rg-caja { position: relative; width: 150px; height: 134px; margin: 12px auto 4px; }
-  .rg-cuerpo { position: absolute; bottom: 0; left: 10px; right: 10px; height: 86px; background: linear-gradient(180deg,#7A70E0,#5249B8); border-radius: 8px; box-shadow: 0 6px 0 #2B2570; }
+  .rg-cuerpo { position: absolute; bottom: 0; left: 10px; right: 10px; height: 86px; background: linear-gradient(180deg,#C4405A,#8E2A40); border-radius: 8px; box-shadow: 0 6px 0 #5E1A2A; }
   .rg-cinta { position: absolute; bottom: 0; left: 50%; width: 24px; margin-left: -12px; height: 86px; background: linear-gradient(90deg,#e6bd3a,#f6dc7a,#e6bd3a); }
-  .rg-tapa { position: absolute; bottom: 80px; left: 0; right: 0; height: 32px; background: linear-gradient(180deg,#8F86EE,#6259C9); border-radius: 8px; box-shadow: 0 4px 0 #2B2570; }
+  .rg-tapa { position: absolute; bottom: 80px; left: 0; right: 0; height: 32px; background: linear-gradient(180deg,#D65A72,#A8324A); border-radius: 8px; box-shadow: 0 4px 0 #5E1A2A; }
   .rg-tapa::after { content: ""; position: absolute; left: 50%; width: 24px; margin-left: -12px; top: 0; bottom: 0; background: linear-gradient(90deg,#e6bd3a,#f6dc7a,#e6bd3a); }
   .rg-lazo { position: absolute; bottom: 106px; left: 50%; width: 64px; margin-left: -32px; height: 28px; }
   .rg-lazo i { position: absolute; top: 0; width: 30px; height: 24px; border: 6px solid #f2c94c; border-radius: 50% 50% 50% 0; }
   .rg-lazo i:first-child { left: 0; transform: rotate(-12deg); }
   .rg-lazo i:last-child { right: 0; transform: scaleX(-1) rotate(-12deg); }
-  .rg-interr { position: absolute; bottom: 22px; left: 0; right: 0; text-align: center; font: 800 42px var(--titulos); color: #f6dc7a; text-shadow: 0 2px 0 #2B2570; }
+  .rg-interr { position: absolute; bottom: 22px; left: 0; right: 0; text-align: center; font: 800 42px var(--titulos); color: #f6dc7a; text-shadow: 0 2px 0 #5E1A2A; }
   .rg-caja.casi { animation: rgTiembla 1.1s ease-in-out infinite; filter: drop-shadow(0 0 14px rgba(242,201,76,.9)); }
   @keyframes rgTiembla { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-2.5deg); } 75% { transform: rotate(2.5deg); } }
   .rg-barra { background: rgba(0,0,0,.28); border-radius: 999px; height: 22px; margin: 10px 0 4px; overflow: hidden; box-shadow: inset 0 2px 4px rgba(0,0,0,.35); }
-  .rg-barra span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg,#e6bd3a,#f6dc7a); color: var(--verde); font: 800 12px/22px var(--cuerpo); text-align: right; padding-right: 8px; min-width: 34px; transition: width .6s ease-out; }
+  .rg-barra span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg,#e6bd3a,#f6dc7a); color: var(--oscuro); font: 800 12px/22px var(--cuerpo); text-align: right; padding-right: 8px; min-width: 34px; transition: width .6s ease-out; }
   .rg-cuenta { font-weight: 800; color: var(--dorado-texto); font-size: 17px; }
   .rg-tema { margin-top: 8px; font-size: 14px; opacity: .95; }
   .rg-yo { margin-top: 8px; font-size: 14px; background: rgba(255,255,255,.12); border-radius: 10px; padding: 6px 10px; }
@@ -228,25 +218,17 @@
   .tema-op { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 1.5px solid var(--borde); background: #fff; border-radius: 12px;
     padding: 9px 12px; font: 600 15px var(--cuerpo); color: var(--texto); margin: 6px 0 0; cursor: pointer; }
   .tema-op .tema-marca { flex: none; width: 24px; height: 24px; border-radius: 7px; border: 2px solid #B9A88C; display: grid; place-items: center; color: #fff; font-size: 15px; background: #fff; }
-  .tema-op[aria-pressed="true"] { border-color: var(--verde); background: #E9EBF5; }
-  .tema-op[aria-pressed="true"] .tema-marca { background: var(--verde); border-color: var(--verde); }
+  .tema-op[aria-pressed="true"] { border-color: var(--oscuro); background: #E4F0E9; }
+  .tema-op[aria-pressed="true"] .tema-marca { background: var(--oscuro); border-color: var(--oscuro); }
   .tema-op .tema-nombre { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-  .tema-op .tema-num { flex: none; font-weight: 800; color: var(--verde); }
+  .tema-op .tema-num { flex: none; font-weight: 800; color: var(--oscuro); }
   .tema-fila { display: flex; align-items: center; gap: 6px; }
   .tema-fila .icono { flex: none; margin-top: 6px; }
   .tema-op.gana { border-color: var(--dorado); box-shadow: 0 0 0 2px rgba(201,162,39,.45); }
-  .banner-fecha .bf-texto { text-shadow: 0 1px 3px rgba(0,0,0,.45); }
-  .bf-hoja {
-    flex: none; width: 58px; border-radius: 10px; overflow: hidden; background: #FFFDF7; text-align: center;
-    box-shadow: 0 3px 6px rgba(0,0,0,.3); color: var(--texto);
-  }
-  .bf-mes-corto { display: block; background: var(--rojo); color: #fff; font: 800 11px/18px var(--cuerpo); letter-spacing: .08em; }
-  .banner-fecha.confirmada .bf-mes-corto { background: var(--verde); color: var(--dorado-texto); }
-  .bf-num { display: block; font: 800 30px/40px var(--titulos); }
-  .bf-texto { display: flex; flex-direction: column; min-width: 0; }
-  .bf-rotulo { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--dorado-texto); }
-  .bf-grande { font: 800 19px/1.15 var(--titulos); }
-  .bf-lugar { font-size: 13px; opacity: .9; margin-top: 2px; }
+  .bf-texto { display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--crema); }
+  .bf-rotulo { font-size: 13px; font-weight: 700; color: #E7D9BD; }
+  .bf-grande { font: italic 600 clamp(22px, 7vw, 28px)/1.1 var(--titulos); color: var(--luz); text-wrap: balance; }
+  .bf-lugar { font-size: 14px; opacity: .92; margin-top: 2px; }
 
   /* ===== Charlas: ánimo para apuntarse y programa ===== */
   .anima-charla { display: flex; align-items: center; gap: 12px; margin: 2px 0 6px; }
@@ -265,17 +247,17 @@
     background: #fff; border: 1px solid #E8DABA; border-left: 4px solid var(--dorado); box-shadow: 0 2px 0 #EADFC8;
   }
   .charla-item:last-child { margin-bottom: 0; }
-  .charla-num { flex: none; width: 22px; text-align: center; font: 800 18px/1 var(--titulos); color: var(--rojo); }
+  .charla-num { flex: none; width: 22px; text-align: center; font: 800 18px/1 var(--titulos); color: var(--marca); }
   .charla-texto { flex: 1; min-width: 0; }
-  .charla-tema { font: 800 16px/1.2 var(--titulos); color: var(--verde); overflow-wrap: anywhere; }
+  .charla-tema { font: 800 16px/1.2 var(--titulos); color: var(--oscuro); overflow-wrap: anywhere; }
   /* ===== Banner de la leyenda de puntos ===== */
   .banner-leyenda {
     position: relative; margin: 16px 0 10px; padding: 18px 10px 8px; border-radius: 16px;
     background:
       radial-gradient(circle at 0% 100%, rgba(242,201,76,.16) 0 26px, transparent 27px),
       radial-gradient(circle at 100% 0%, rgba(242,201,76,.14) 0 30px, transparent 31px),
-      linear-gradient(135deg, #33437F 0%, #1F2A55 100%);
-    box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.6), 0 3px 0 #12193A;
+      linear-gradient(135deg, #1F5A4C 0%, #0D2B27 100%);
+    box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.6), 0 3px 0 #061614;
     color: var(--crema);
   }
   .banner-leyenda .cinta { /* cinta dorada con picos, por encima del borde */
@@ -301,10 +283,10 @@
   .plan-noche .cinta {
     position: absolute; top: -13px; left: 50%; transform: translateX(-50%); white-space: nowrap;
     padding: 4px 18px; font: 800 15px/1.2 var(--titulos); color: #fff;
-    background: linear-gradient(180deg, #6A6FD6, #4B4FB3); box-shadow: 0 2px 4px rgba(0,0,0,.25);
+    background: linear-gradient(180deg, #2F8A6B, #1F6B50); box-shadow: 0 2px 4px rgba(0,0,0,.25);
     clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%);
   }
-  .plan-gancho { text-align: center; margin: 0 0 6px; font-weight: 700; color: var(--verde); font-size: 14px; }
+  .plan-gancho { text-align: center; margin: 0 0 6px; font-weight: 700; color: var(--oscuro); font-size: 14px; }
   .plan-item {
     display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 7px 6px; margin: 0;
     background: none; border: 0; border-top: 1px dashed #E2D3B5; color: var(--texto);
@@ -313,14 +295,14 @@
   .plan-item:active { background: rgba(201,162,39,.12); border-radius: 10px; }
   .plan-ico { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 19px; background: radial-gradient(circle at 35% 30%, #FFF6D9, #F2DFA8); box-shadow: inset 0 0 0 1.5px var(--dorado); }
   .plan-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-  .plan-texto b { font: 800 15px/1.2 var(--titulos); color: var(--verde); }
+  .plan-texto b { font: 800 15px/1.2 var(--titulos); color: var(--oscuro); }
   .plan-texto small { font-size: 13px; color: #5A4A3E; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .plan-flecha { flex: none; font-size: 22px; color: var(--dorado); }
   /* Votación: sin fecha oficial se ve siempre abierta y sin el título plegable */
   .votacion > summary { display: none; }
   .votacion.con-oficial > summary {
     display: flex; list-style: none; cursor: pointer; justify-content: center; align-items: center; gap: 6px;
-    margin: 4px 0 10px; padding: 10px; border-radius: 12px; font-weight: 700; color: var(--verde);
+    margin: 4px 0 10px; padding: 10px; border-radius: 12px; font-weight: 700; color: var(--oscuro);
     background: #EADFC8; box-shadow: inset 0 1px 3px rgba(42,30,23,.15);
   }
   .votacion.con-oficial > summary::-webkit-details-marker { display: none; }
@@ -334,12 +316,8 @@
   .etiqueta-anulada { display: inline-block; background: #FBE3DF; color: #7A1A14; font: 700 12px/1 var(--cuerpo); border-radius: 999px; padding: 3px 8px; vertical-align: 2px; }
   .graf-fila.anulada .graf-et { text-decoration: line-through; text-decoration-color: var(--peligro); color: #9A8A78; }
   .graf-fila.anulada .graf-barra { opacity: .35; }
-  .cal-dia.anulada { background: #F4ECE0 !important; border-color: #D8C7A8 !important; }
-  .cal-dia.anulada .num { color: #9A8A78; text-decoration: line-through; text-decoration-color: var(--peligro); text-decoration-thickness: 2px; }
-  .cal-dia.anulada::after { /* raya roja en diagonal */
-    content: ""; position: absolute; left: 4px; right: 4px; top: 50%; height: 2px; background: rgba(179,38,30,.75);
-    transform: rotate(-35deg); border-radius: 2px; pointer-events: none;
-  }
+  .cal-dia.anulada { opacity: .6; }
+  .cal-dia.anulada .num { text-decoration: line-through; text-decoration-color: var(--peligro); text-decoration-thickness: 2px; }
   .punto.veto { background: #C0392B; }
   /* Iniciales que empiezan igual: aro de color por dentro (la bola mide lo mismo) */
   .punto.aro { box-shadow: inset 0 0 0 2.5px var(--color-aro), inset 0 -3px 4px rgba(0,0,0,.22), 0 2px 3px rgba(42,30,23,.25); }
@@ -360,35 +338,26 @@
   .orden-ranking { flex: none; grid-template-columns: auto auto; margin: 0; padding: 3px; }
   .orden-ranking button { min-height: 30px; padding: 0 10px; font-size: 13px; }
 
-  /* ===== Calendario ===== */
-  /* Calendario seguido: los meses alternan de tono y el día 1 lleva el nombre del mes */
-  .cal-dia.mes-dic:not(.candidata):not(.oficial):not(.pasado) { background: #FFF9EE; }
-  .cal-dia { position: relative; }
-  .cal-mes + .num { margin-top: 9px; } /* que "FEB"/"MAR" no se pise con el número */
-  .cal-mes { position: absolute; top: 1px; left: 3px; font: 800 8px/1 var(--cuerpo); color: var(--rojo); letter-spacing: .03em; }
-  .cal-cab { justify-content: center; }
-  .cal-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
-  .cal-cab h3 { margin: 0; text-transform: capitalize; }
-  /* De lunes a viernes (no se vota) las columnas van estrechas, y sábado y domingo se ensanchan */
-  .cal-rejilla { display: grid; grid-template-columns: repeat(5, minmax(0, .55fr)) repeat(2, minmax(0, 1.6fr)); gap: 3px; position: relative; }
-  .cal-dia.laborable { background: #F4ECE0 !important; color: #B9A88C; box-shadow: none; cursor: default; }
-  .cal-dia-semana { text-align: center; font-size: 13px; font-weight: 700; color: #5A4A3E; padding: 2px 0; }
+  /* ===== Calendario: solo sábados y domingos, una fila por fin de semana ===== */
+  .calendario { margin: 26px 0 14px; }
+  .calendario .suave { color: #D9CFB8; }
+  .cal-rejilla { display: grid; grid-template-columns: 38px minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+  .cal-dia-semana { text-align: center; font-size: 13px; font-weight: 700; color: #E7D9BD; }
+  .cal-mes { align-self: center; font-weight: 800; font-size: 15px; color: var(--luz); }
   .cal-dia {
-    min-height: 38px; border-radius: 8px; border: 2px solid transparent; background: #fff;
-    color: var(--texto); padding: 2px 1px; display: flex; flex-direction: column; align-items: center; gap: 1px;
-    font-size: 13px; font-weight: 600;
+    min-height: 46px; border-radius: 14px; border: 0; padding: 6px 10px; background: rgba(255,255,255,.08); color: #E7D9BD;
+    display: flex; flex-direction: column; justify-content: center; gap: 4px; text-align: left; min-width: 0;
   }
-  .cal-dia.vacio { background: transparent; }
-  .cal-dia.pasado { color: #A99886; background: transparent; cursor: default; }
-  .cal-dia.candidata { border-color: var(--dorado); background: #FFF6D9; }
-  .cal-dia.oficial { border-color: var(--verde); background: var(--verde); color: var(--dorado-texto); }
+  .cal-linea { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; }
+  .cal-dia .num { font-size: 17px; font-weight: 800; line-height: 1.1; }
+  .cal-pts { font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .cal-dia.pasado { opacity: .5; cursor: default; }
+  .cal-dia.candidata { background: var(--tarjeta); color: var(--texto); }
+  .cal-dia.gana { background: var(--oro); }
+  .cal-dia.oficial { background: var(--marca); color: #fff; box-shadow: inset 0 0 0 2px var(--dorado-texto); }
   .cal-dia.hoy .num { text-decoration: underline; text-decoration-thickness: 2px; }
-  /* En el calendario los puntos son más pequeños para que quepan los 11 */
-  .cal-puntos { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 1px; margin-top: 2px; }
-  .cal-puntos .punto { width: 15px; height: 15px; font-size: 7px; letter-spacing: -.04em; box-shadow: inset 0 -2px 2px rgba(0,0,0,.22), 0 1px 1px rgba(42,30,23,.25); }
-  .cal-puntos .punto.aro { box-shadow: inset 0 0 0 1.5px var(--color-aro), inset 0 -2px 2px rgba(0,0,0,.2); }
-  .cal-puntos .punto::before { top: -2px; width: 4px; height: 2px; margin-left: -2px; }
-  .cal-puntos .punto::after { top: 2px; left: 3px; width: 3px; height: 2px; }
+  .cal-puntos { display: flex; flex-wrap: wrap; gap: 2px; }
+  .cal-puntos .punto { width: 17px; height: 17px; font-size: 8px; box-shadow: none; }
 
   .cab-izq { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .cab-textos { min-width: 0; }
@@ -400,9 +369,9 @@
 
   /* ===== Bote de la cena (tipo Tricount) ===== */
   .bote-cabecera { text-align: center; }
-  .bote-total { font: 800 34px/1.1 var(--titulos, serif); color: var(--verde); margin: 2px 0; }
+  .bote-total { font: 800 34px/1.1 var(--titulos, serif); color: var(--oscuro); margin: 2px 0; }
   .bote-tu { margin: 8px auto 4px; padding: 6px 12px; border-radius: 999px; font-weight: 700; display: inline-block; }
-  .bote-tu.ok { background: #E6F2EA; color: var(--verde); }
+  .bote-tu.ok { background: #E6F2EA; color: var(--oscuro); }
   .bote-tu.cobra { background: #E6F2EA; color: #17603A; }
   .bote-tu.debe { background: #FBE7E4; color: #8E1F18; }
   .bote-importe { font-weight: 700; white-space: nowrap; }
@@ -411,7 +380,7 @@
   .bote-saldo.debe { color: #8E1F18; }
   .bote-entre { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
   .bote-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border: 1px solid var(--borde); border-radius: 999px; background: var(--tarjeta, #FFFDF7); font-size: 15px; cursor: pointer; }
-  .bote-chip input { width: 18px; height: 18px; margin: 0; accent-color: var(--verde); }
+  .bote-chip input { width: 18px; height: 18px; margin: 0; accent-color: var(--oscuro); }
   .bote-bizum .btn { flex: none; }
 
   /* ===== Comida, charlas y juegos ===== */
@@ -420,7 +389,7 @@
   .item-botones { display: flex; gap: 4px; flex: none; }
   .icono {
     min-width: 38px; min-height: 38px; border-radius: 10px; border: 2px solid var(--borde);
-    background: #fff; font-size: 15px; padding: 0 6px; font-weight: 700; color: var(--verde);
+    background: #fff; font-size: 15px; padding: 0 6px; font-weight: 700; color: var(--oscuro);
   }
   .item:first-of-type { border-top: 0; }
   .item-titulo { font-weight: 700; font-size: 15px; }
@@ -428,7 +397,7 @@
   .acciones .btn { flex: 1; min-width: 120px; }
   .btn-peque { min-height: 36px; padding: 4px 10px; font-size: 13px; }
   .acciones .btn-peque { flex: 0 1 auto; min-width: 0; }
-  a { color: var(--verde); font-weight: 600; word-break: break-word; }
+  a { color: var(--oscuro); font-weight: 600; word-break: break-word; }
 
   /* Ventana de la guía */
   .modal-fondo {
@@ -447,10 +416,10 @@
   .resumen-votos { font-size: 13px; margin: 2px 0 0; }
   .resumen-votos b { font-weight: 700; }
   .etiqueta-oficial {
-    display: inline-block; background: var(--verde); color: var(--dorado-texto);
+    display: inline-block; background: var(--oscuro); color: var(--dorado-texto);
     font-weight: 700; font-size: 12px; border-radius: 999px; padding: 1px 8px; vertical-align: 2px;
   }
-  .grande { font-family: var(--titulos); font-size: 20px; color: var(--verde); }
+  .grande { font-family: var(--titulos); font-size: 20px; color: var(--oscuro); }
 
   /* ===== Gráfica de votos por fecha ===== */
   .graf-fila { display: grid; grid-template-columns: 58px 1fr 28px; align-items: center; gap: 6px; margin: 4px 0; }
@@ -463,17 +432,17 @@
   .graf-tramo.no { background: var(--peligro); color: #fff; }
   .graf-tramo.veto { background: var(--peligro); color: #fff; }
   .graf-tramo.nsnc { background: #7E57C2; color: #fff; }
-  .graf-pts { font-weight: 700; color: var(--rojo); text-align: right; font-size: 13px; }
+  .graf-pts { font-weight: 700; color: var(--marca); text-align: right; font-size: 13px; }
   .leyenda { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 12px; margin-top: 4px; }
   .leyenda i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
 
   /* ===== Formularios plegables (para que todo ocupe menos) ===== */
   .plegable summary {
     list-style: none; cursor: pointer; min-height: 36px; display: flex; align-items: center; justify-content: space-between;
-    font-family: var(--titulos); font-size: 16px; color: var(--rojo);
+    font-family: var(--titulos); font-size: 16px; color: var(--marca);
   }
   .plegable summary::-webkit-details-marker { display: none; }
-  .plegable summary::after { content: "＋"; font-family: var(--cuerpo); font-weight: 700; color: var(--verde); transition: transform .25s; }
+  .plegable summary::after { content: "＋"; font-family: var(--cuerpo); font-weight: 700; color: var(--oscuro); transition: transform .25s; }
   .plegable[open] summary::after { transform: rotate(45deg); }
   .plegable[open] > :not(summary) { animation: aparecer .25s ease-out; }
 
@@ -489,7 +458,6 @@
   #aviso:not([hidden]) { animation: aparecer .25s ease-out; }
   .btn, .voto, .icono, .cal-dia, nav button, .btn-cambiar { transition: transform .1s, background-color .2s; }
   .btn:active, .voto:active, .icono:active, .cal-dia:active, nav button:active, .btn-cambiar:active { transform: scale(.94); }
-  .cal-dia.candidata:not(.oficial) { box-shadow: inset 0 0 0 1px #fff; }
   /* Quien prefiera menos movimiento en su móvil, no ve animaciones */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -499,26 +467,26 @@
   /* ===== Juegos en vivo ===== */
   .segmentos { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #EFE4CC; padding: 4px; border-radius: 12px; margin-bottom: 8px; }
   .segmentos button, .vistas button {
-    min-height: 36px; border: 0; border-radius: 9px; background: transparent; font-weight: 700; font-size: 14px; color: var(--verde);
+    min-height: 36px; border: 0; border-radius: 9px; background: transparent; font-weight: 700; font-size: 14px; color: var(--oscuro);
   }
-  .segmentos button[aria-pressed="true"], .vistas button[aria-pressed="true"] { background: var(--verde); color: var(--dorado-texto); }
+  .segmentos button[aria-pressed="true"], .vistas button[aria-pressed="true"] { background: var(--oscuro); color: var(--dorado-texto); }
   .vistas { display: flex; gap: 4px; overflow-x: auto; background: #EFE4CC; padding: 4px; border-radius: 12px; margin-top: 8px; }
   .vistas button { flex: none; padding: 0 10px; font-size: 13px; }
   .caja-ronda { background: #FFF6D9; border: 2px solid var(--dorado); border-radius: 12px; padding: 8px 10px; margin: 6px 0; }
-  .caja-ronda .pregunta { font-weight: 700; color: var(--verde); }
+  .caja-ronda .pregunta { font-weight: 700; color: var(--oscuro); }
   .caja-ronda .pregunta { white-space: pre-line; overflow-wrap: anywhere; }
   .opcion {
     min-height: 38px; border-radius: 10px; border: 2px solid var(--borde); background: #fff; font-weight: 600; font-size: 14px; color: var(--texto); padding: 2px 4px;
   }
-  .opcion[aria-pressed="true"] { background: var(--verde); border-color: var(--verde); color: #fff; }
+  .opcion[aria-pressed="true"] { background: var(--oscuro); border-color: var(--oscuro); color: #fff; }
   .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 6px; }
   .opcion { text-align: left; padding: 6px 8px; }
   .opcion .letra { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--dorado-texto); color: var(--texto); text-align: center; line-height: 22px; font-weight: 700; margin-right: 4px; font-size: 12px; }
   .opcion.correcta { background: #DDEBE3; border-color: var(--bien); }
   .resp-fila { display: flex; gap: 4px; margin-top: 4px; align-items: flex-start; }
   .resp-fila .campo { flex: 1; min-width: 0; }
-  .cuenta { font-family: var(--titulos); font-size: 28px; color: var(--rojo); text-align: center; }
-  .ganador { font-family: var(--titulos); font-size: 22px; color: var(--verde); animation: aparecer .6s ease-out; }
+  .cuenta { font-family: var(--titulos); font-size: 28px; color: var(--marca); text-align: center; }
+  .ganador { font-family: var(--titulos); font-size: 22px; color: var(--oscuro); animation: aparecer .6s ease-out; }
 
   .visor-cerrar {
     position: absolute; top: calc(8px + env(safe-area-inset-top)); right: calc(8px + env(safe-area-inset-right)); z-index: 2;
@@ -529,7 +497,7 @@
   /* ===== Pestañas inferiores azul noche, activa en dorado ===== */
   nav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
-    background: var(--verde);
+    background: var(--oscuro);
     border-top: 4px dotted var(--dorado);
     display: grid; grid-template-columns: repeat(4, 1fr); /* 4 pestañas */
     padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
@@ -558,7 +526,7 @@
 
   /* Cabecera: índigo con profundidad y filo dorado */
   header {
-    background: radial-gradient(130% 160% at 50% -30%, #6A6FD6 0%, #4B4FB3 55%, #363A8C 100%);
+    background: radial-gradient(130% 160% at 50% -30%, #2F8A6B 0%, #1F6B50 55%, #14493A 100%);
     border-bottom: 3px solid var(--dorado);
     box-shadow: 0 4px 14px rgba(42,30,23,.25);
     margin-bottom: 16px;
@@ -579,25 +547,25 @@
     content: ""; display: inline-block; vertical-align: middle; width: 100%; margin-right: -100%; margin-left: 10px;
     height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(201,162,39,.7), rgba(201,162,39,0));
   }
-  .fecha-cab h3::after, .cal-cab h3::after, .caja-ronda h3::after { display: none; }
+  .fecha-cab h3::after, .caja-ronda h3::after { display: none; }
 
   /* Botones con relieve: brillo, filo dorado y "se hunden" al pulsar */
   .btn { position: relative; overflow: hidden; letter-spacing: .01em; transition: transform .08s, box-shadow .08s, filter .2s; }
   .btn-rojo {
-    background: linear-gradient(180deg, #6A6FD6 0%, #4B4FB3 100%); color: #FFF6E0;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.25), inset 0 0 0 1.5px rgba(242,201,76,.5), 0 3px 0 #2A2D70;
+    background: linear-gradient(180deg, #2F8A6B 0%, #1F6B50 100%); color: #FFF6E0;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.25), inset 0 0 0 1.5px rgba(242,201,76,.5), 0 3px 0 #0B2E25;
   }
   .btn-verde {
-    background: linear-gradient(180deg, #33437F 0%, #1F2A55 100%); color: var(--dorado-texto);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 0 0 1.5px rgba(242,201,76,.45), 0 3px 0 #12193A;
+    background: linear-gradient(180deg, #1F5A4C 0%, #0D2B27 100%); color: var(--dorado-texto);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 0 0 1.5px rgba(242,201,76,.45), 0 3px 0 #061614;
   }
   .btn-borde {
-    background: linear-gradient(180deg, #FFFFFF 0%, #FBF4E4 100%); border: 1.5px solid var(--verde);
+    background: linear-gradient(180deg, #FFFFFF 0%, #FBF4E4 100%); border: 1.5px solid var(--oscuro);
     box-shadow: 0 3px 0 #BFAE86;
   }
   .btn:active:not(:disabled) { transform: translateY(2px); }
-  .btn-rojo:active:not(:disabled) { box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.5), 0 1px 0 #2A2D70; }
-  .btn-verde:active:not(:disabled) { box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.45), 0 1px 0 #12193A; }
+  .btn-rojo:active:not(:disabled) { box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.5), 0 1px 0 #0B2E25; }
+  .btn-verde:active:not(:disabled) { box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.45), 0 1px 0 #061614; }
   .btn-borde:active:not(:disabled) { box-shadow: 0 1px 0 #BFAE86; }
   @media (hover: hover) { .btn:hover:not(:disabled) { filter: brightness(1.07); } }
 
@@ -607,19 +575,16 @@
   }
   .voto:active, .icono:active, .opcion:active { transform: translateY(1px); box-shadow: 0 1px 0 #E2D3B5; }
   .voto[aria-pressed="true"].si { background: linear-gradient(180deg, #2E7D5B, #1F4D3A); border-color: #1F4D3A; color: #fff; box-shadow: 0 2px 0 #12332A, 0 0 0 3px rgba(31,77,58,.15); }
-  .opcion[aria-pressed="true"] { background: linear-gradient(180deg, #33437F, #1F2A55); border-color: #1F2A55; box-shadow: 0 2px 0 #12193A; }
+  .opcion[aria-pressed="true"] { background: linear-gradient(180deg, #1F5A4C, #0D2B27); border-color: #0D2B27; box-shadow: 0 2px 0 #061614; }
   .voto[aria-pressed="true"].quizas { background: linear-gradient(180deg, #FFDB6E, #F2C94C); border-color: var(--dorado); box-shadow: 0 2px 0 #A8861B, 0 0 0 3px rgba(242,201,76,.25); }
   .voto[aria-pressed="true"].no { background: linear-gradient(180deg, #CF3D31, #A3221A); border-color: #A3221A; color: #fff; box-shadow: 0 2px 0 #741510, 0 0 0 3px rgba(179,38,30,.18); }
   .voto[aria-pressed="true"].nsnc { background: linear-gradient(180deg, #9575CD, #5E35B1); border-color: #5E35B1; color: #fff; box-shadow: 0 2px 0 #3F1F86, 0 0 0 3px rgba(94,53,177,.18); }
   .voto[aria-pressed="true"].veto { background: linear-gradient(180deg, #CF3D31, #A3221A); border-color: #A3221A; box-shadow: 0 2px 0 #741510, 0 0 0 3px rgba(179,38,30,.18); }
-  .cal-dia { box-shadow: 0 1px 0 #EADFC8; }
-  .cal-dia.candidata { background: linear-gradient(180deg, #FFF8E0, #FFEFC2); }
-  .cal-dia.oficial { background: linear-gradient(180deg, #33437F, #1F2A55); }
 
   /* Segmentos (orden del ranking) y selector de pruebas del Furor */
   .segmentos, .vistas { background: #EADFC8; box-shadow: inset 0 1px 3px rgba(42,30,23,.15); }
   .segmentos button[aria-pressed="true"], .vistas button[aria-pressed="true"] {
-    background: linear-gradient(180deg, #33437F, #1F2A55); box-shadow: 0 2px 4px rgba(0,0,0,.2), inset 0 0 0 1px rgba(242,201,76,.4);
+    background: linear-gradient(180deg, #1F5A4C, #0D2B27); box-shadow: 0 2px 4px rgba(0,0,0,.2), inset 0 0 0 1px rgba(242,201,76,.4);
   }
 
   /* Tarjetas-botón grandes (Copiar prompt, Ver la guía) */
@@ -637,9 +602,9 @@
     background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.35), rgba(255,255,255,.08));
     box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.6);
   }
-  .hero-verde { background: linear-gradient(135deg, #33437F 0%, #1F2A55 100%); box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.55), 0 3px 0 #12193A; }
+  .hero-verde { background: linear-gradient(135deg, #1F5A4C 0%, #0D2B27 100%); box-shadow: inset 0 0 0 1.5px rgba(242,201,76,.55), 0 3px 0 #061614; }
   .hero-crema { background: linear-gradient(135deg, #FFFFFF 0%, #F6EEDC 100%); color: var(--texto); box-shadow: inset 0 0 0 1.5px var(--dorado), 0 3px 0 #BFAE86; }
-  .hero-crema b { color: var(--rojo); }
+  .hero-crema b { color: var(--marca); }
   .hero:active { transform: translateY(2px); }
   /* Brillo que cruza la tarjeta de vez en cuando */
   .hero::after {
@@ -652,7 +617,7 @@
 
   /* Barra inferior: la pestaña activa lleva el icono en un círculo dorado liso */
   nav {
-    background: linear-gradient(180deg, #2B3A72 0%, #1F2A55 100%);
+    background: linear-gradient(180deg, #0D2B27 0%, #0D2B27 100%);
     border-top: 2px solid var(--dorado);
     box-shadow: 0 -6px 16px rgba(42,30,23,.18);
   }
@@ -671,19 +636,11 @@
   /* =====================================================================
      LETRA E ICONO DEL CALENDARIO
      ===================================================================== */
-  /* Títulos en Fraunces (serif retro, legible). El nombre de la fiesta sigue en Shrikhand */
+  /* Títulos en Cormorant Garamond (serif elegante) */
   h1, h2, h3, .hero b, .grande, .cuenta, .ganador, .plegable summary {
     font-weight: 800; letter-spacing: -.01em;
   }
-  header h1 #cab-nombre { font-family: var(--logo); font-weight: 400; letter-spacing: 0; }
-
-  /* Icono de Fechas: hoja de calendario con "2027 ?" */
-  .ico-cal {
-    width: 22px; height: 23px; border-radius: 4px; overflow: hidden; background: #fff; display: flex; flex-direction: column;
-    box-shadow: 0 1px 2px rgba(0,0,0,.35); color: var(--texto); font-family: var(--titulos); line-height: 1;
-  }
-  .ico-cal b { background: var(--rojo); color: #fff; font: 700 7px/8px var(--cuerpo); letter-spacing: .04em; }
-  .ico-cal span { font-size: 13px; font-weight: 800; line-height: 15px; }
+  header h1 #cab-nombre { font-family: var(--titulos); font-weight: 400; letter-spacing: 0; }
 
   /* =====================================================================
      MÚSICA Y VÍDEOS (YouTube): lista compartida y mini-reproductor
@@ -710,30 +667,30 @@
   }
   .reproductor.grande { width: min(560px, calc(100vw - 16px)); }
   .reproductor iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
-  .reproductor-barra { display: flex; align-items: center; gap: 4px; padding: 3px 4px 3px 8px; background: var(--verde); color: var(--dorado-texto); }
+  .reproductor-barra { display: flex; align-items: center; gap: 4px; padding: 3px 4px 3px 8px; background: var(--oscuro); color: var(--dorado-texto); }
   .reproductor-barra span { flex: 1; min-width: 0; font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .reproductor-barra button { flex: none; width: 30px; height: 28px; border-radius: 8px; border: 0; background: rgba(255,255,255,.12); color: var(--crema); font-size: 14px; padding: 0; }
   /* ===== FUROR ===== */
-  .furor-titulo { justify-content: center; text-align: center; font-family: var(--logo); font-weight: 400; color: var(--rojo); letter-spacing: .06em; }
+  .furor-titulo { justify-content: center; text-align: center; font-family: var(--titulos); font-weight: 400; color: var(--marca); letter-spacing: .06em; }
   .furor-titulo::after { display: none !important; }
   .furor-marcador { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin: 6px 0; }
   .furor-equipo { border-radius: 14px; padding: 8px 6px; text-align: center; color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35), 0 3px 0 rgba(0,0,0,.3); }
-  .furor-equipo.chicos { background: linear-gradient(180deg, #2F6FB7, #1B467A); }
-  .furor-equipo.chicas { background: linear-gradient(180deg, #D2457E, #8E2152); }
+  .furor-equipo.chicos { background: linear-gradient(180deg, #2A8A68, #14493A); }
+  .furor-equipo.chicas { background: linear-gradient(180deg, #C4405A, #7A2236); }
   .furor-nombre { font-weight: 800; font-size: 14px; }
   .furor-puntos { font: 800 46px/1 var(--titulos); text-shadow: 0 3px 0 rgba(0,0,0,.25); }
   .furor-botones { display: flex; gap: 4px; justify-content: center; margin-top: 4px; }
   .furor-botones .btn { min-height: 30px; padding: 2px 10px; }
-  .furor-vs { font: 400 22px/1 var(--logo); color: var(--dorado); }
+  .furor-vs { font: 400 22px/1 var(--titulos); color: var(--dorado); }
   .furor-pruebas { margin: 6px 0; }
   .furor-caja { text-align: center; }
-  .furor-grande { font: 800 30px/1.15 var(--titulos); color: var(--rojo); margin: 6px 0; overflow-wrap: anywhere; }
+  .furor-grande { font: 800 30px/1.15 var(--titulos); color: var(--marca); margin: 6px 0; overflow-wrap: anywhere; }
   .furor-letra { font-size: 22px; font-style: italic; }
-  .furor-pulsado { text-align: center; font-weight: 800; font-size: 18px; color: var(--verde); margin: 8px 0; animation: latido .8s ease-in-out 3; }
+  .furor-pulsado { text-align: center; font-weight: 800; font-size: 18px; color: var(--oscuro); margin: 8px 0; animation: latido .8s ease-in-out 3; }
   .furor-pulsador {
     display: block; width: 100%; margin-top: 10px; min-height: 90px; border-radius: 50px; border: 0;
     font: 800 30px/1 var(--titulos); color: #fff; letter-spacing: .04em;
-    background: radial-gradient(circle at 50% 35%, #FF6B5E, #B3261E 70%); box-shadow: 0 6px 0 #2A2D70, 0 10px 20px rgba(0,0,0,.25);
+    background: radial-gradient(circle at 50% 35%, #FF6B5E, #B3261E 70%); box-shadow: 0 6px 0 #0B2E25, 0 10px 20px rgba(0,0,0,.25);
     animation: latido 1.2s ease-in-out infinite;
   }
   .furor-pulsador:active { transform: translateY(4px); box-shadow: 0 2px 0 #741510; }
@@ -742,6 +699,108 @@
   .furor-secreto .furor-grande { color: #fff; }
   .furor-secreto .suave { color: #E9DFC6; }
 
+  /* =====================================================================
+     NOCHE DE VELAS (aspecto general: noche verde, oro y tarjetas claras)
+     ===================================================================== */
+  body { background: var(--noche); }
+  body * { font-variant-numeric: lining-nums !important; } /* números rectos: "font:" los devolvería a su forma antigua */
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(90% 60% at 50% 38%, #1F5A4C 0%, var(--noche) 75%, #071C1A 100%); }
+  h2 { font-size: 25px; }
+  h3 { font-size: 22px; }
+  h1, h2, h3, .hero b, .grande, .cuenta, .ganador, .plegable summary { font-weight: 700; }
+  .pantalla .caja { background: var(--tarjeta); border-radius: 24px; padding: 24px 18px; box-shadow: 0 0 60px rgba(255,178,77,.28); }
+
+  header { background: #0B2621; border-bottom: 1px solid rgba(217,169,63,.6); box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+  header h1 { font-size: clamp(20px, 5.8vw, 27px); }
+  header h1 #cab-nombre { font: italic 600 1em/1.1 var(--titulos); color: var(--luz); text-shadow: none; }
+
+  /* Título de cada pestaña, con su vela */
+  .titulo-tab { display: flex; align-items: center; justify-content: space-between; margin: 0 4px 12px; color: var(--crema); }
+  .titulo-tab h2 { margin: 0; font: italic 600 36px/1.1 var(--titulos); color: var(--luz); }
+  .titulo-tab p { margin: 2px 0 0; color: #E7D9BD; }
+  .titulo-tab h2::after, .calendario h2::after { display: none; }
+  .velita { position: relative; flex: none; width: 24px; height: 24px; margin-right: 14px; border-radius: 50%; background: #F8E6C0; border: 3px solid #D9A93F; box-shadow: 0 0 34px 14px rgba(255,178,77,.38); }
+  .velita i { position: absolute; left: 50%; bottom: 5px; width: 12px; height: 24px; margin-left: -6px; border-radius: 50% 50% 50% 50% / 72% 72% 28% 28%; background: radial-gradient(circle at 50% 78%, #FFF6D2 0 28%, #FFB53F 62%); transform-origin: 50% 100%; animation: llama 1.9s ease-in-out infinite; }
+  .calendario h2 { font: italic 600 31px/1.1 var(--titulos); color: var(--luz); }
+
+  /* ===== La mesa ===== */
+  #banner-fecha { margin-top: -6px; }
+  .mesa { position: relative; margin: 4px 0 18px; }
+  .mesa::before { /* la sala se ilumina según cuántos dicen que sí */
+    content: ""; position: absolute; inset: -30px -10px 60px; z-index: -1; pointer-events: none; opacity: calc(.12 + var(--brillo, 0) * .5);
+    background: radial-gradient(closest-side, rgba(255,190,96,.75), rgba(255,150,60,0)); transition: opacity 1s;
+  }
+  .mesa svg { display: block; margin: 0 auto; width: 100%; height: clamp(290px, 46vh, 500px); }
+  .mesa text { font: 800 19px var(--cuerpo); text-anchor: middle; pointer-events: none; }
+  .mesa .mesa-num { font: 600 48px var(--titulos); fill: var(--luz); }
+  .mesa .mesa-mes { font: 700 20px var(--titulos); fill: var(--luz); }
+  .mesa [data-silla], .mesa-tema { cursor: pointer; }
+  .mesa-tema text { font-size: 18px; fill: var(--luz); }
+  .mesa-tema:focus-visible { outline: 3px solid var(--dorado); }
+  .paquete, .llama, .halo, .onda, .comida { transform-box: fill-box; transform-origin: 50% 50%; }
+  .mesa-tema.pendiente .paquete { animation: agitar 4s ease-in-out infinite; }
+  .llama { transform-origin: 50% 100%; animation: llama 2s ease-in-out infinite; }
+  .silla.no { opacity: .55; }
+  .onda { opacity: 0; }
+  .silla.nuevo .onda { animation: onda 1.1s ease-out 2; }
+  .silla.nuevo .comida { animation: servir .5s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes llama { 0%, 100% { transform: scale(1) rotate(0); } 25% { transform: scale(.94, 1.08) rotate(-3deg); } 55% { transform: scale(1.04, .92) rotate(2deg); } 80% { transform: scale(.97, 1.05) rotate(-1deg); } }
+  @keyframes agitar { 0%, 82%, 100% { transform: rotate(0); } 86%, 94% { transform: rotate(-7deg); } 90%, 98% { transform: rotate(7deg); } }
+  @keyframes onda { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(2); } }
+  @keyframes servir { from { transform: scale(0); } to { transform: scale(1); } }
+  .mesa-estado { margin: 6px 0 8px; text-align: center; color: #E7D9BD; font-weight: 600; }
+  .mesa-votos { grid-template-columns: .8fr 1.5fr .8fr 1fr; gap: 6px; margin: 0 0 8px; }
+  .mesa-votos .voto { min-height: 44px; border-radius: 22px; background: rgba(255,255,255,.07); color: #fff; font-size: 15px; font-weight: 800; box-shadow: none; }
+  .mesa-votos .voto.si { border-color: #3FA37E; }
+  .mesa-votos .voto.quizas { border-color: #E9B949; }
+  .mesa-votos .voto.no { border-color: #D2574B; }
+  .mesa-votos .voto.nsnc { border-color: #9B7FD6; }
+  .mesa-votos .voto[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--noche), 0 0 0 4px var(--luz); }
+  .mesa-votos .voto[aria-pressed="true"].quizas { color: var(--texto); }
+  .mesa-dias { position: relative; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .mesa-dias::-webkit-scrollbar { display: none; }
+  .mesa-dias button { flex: 1 0 74px; min-height: 40px; border: 0; border-radius: 20px; background: rgba(255,255,255,.1); color: #F3E8D0; font-weight: 700; font-size: 15px; }
+  .mesa-dias button[aria-pressed="true"] { background: var(--oro); color: #2B1B05; }
+
+  /* Tarjetas y botones */
+  .tarjeta { border: 0; border-radius: 20px; padding: 14px 16px; box-shadow: 0 6px 18px rgba(0,0,0,.22); }
+  .tarjeta .tarjeta { background: #FFFBF1; box-shadow: inset 0 0 0 1px var(--borde); padding: 10px 12px; }
+  .btn { border-radius: 22px; }
+  .btn-rojo { background: var(--oro); color: #2B1B05; font-weight: 800; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+  .btn-rojo:active:not(:disabled) { box-shadow: none; }
+  .btn-verde { color: var(--luz); }
+  .programa { background: var(--tarjeta); }
+  .charla-item { border: 1px solid var(--borde); box-shadow: none; }
+  .charla-tema { font: 800 16px/1.25 var(--cuerpo); }
+  .punto { font-family: var(--cuerpo); }
+  .hero { border-radius: 20px; box-shadow: inset 0 0 0 1px rgba(217,169,63,.7); }
+  .hero b { font-size: 20px; }
+  .hero-crema b { color: var(--marca); }
+  .plan-texto b, .leyenda-bolas b { font-size: 19px; }
+  .cinta { font-size: 18px !important; }
+  .plegable summary { font-size: 21px; }
+  .regalo { background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(217,169,63,.7); scroll-margin-top: 90px; }
+  .regalo h2 { font-size: 27px; font-weight: 700; }
+  .banner-leyenda { background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(217,169,63,.7); margin-top: 24px; }
+  .votacion.con-oficial > summary { background: rgba(255,255,255,.1); color: var(--luz); box-shadow: none; }
+  .version { color: #A9BDB3; }
+  #temas, .calendario { scroll-margin-top: 90px; }
+
+  /* Barra inferior */
+  nav { background: #061614; border-top: 1px solid rgba(217,169,63,.7); box-shadow: 0 -6px 16px rgba(0,0,0,.3); }
+  nav button { color: #C3D0C9; font-size: 13px; }
+  nav button .ico, nav button[aria-current="page"] .ico { width: 50px; height: 30px; border-radius: 15px; background: none; box-shadow: none; transform: none; }
+  nav button[aria-current="page"] { color: var(--luz); }
+  nav button[aria-current="page"] .ico { background: rgba(255,230,166,.16); }
+  nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Furor: las cuatro pruebas en cuadrícula */
+  .furor-titulo { font: italic 600 34px/1 var(--titulos); letter-spacing: .03em; }
+  .furor-pruebas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: none; padding: 0; box-shadow: none; }
+  .furor-pruebas button { min-height: 52px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1px var(--borde); font-size: 16px; }
+  .furor-puntos { font-size: 60px; line-height: .95; }
+  .furor-pulsador { box-shadow: 0 6px 0 #741510, 0 10px 20px rgba(0,0,0,.25); }
+  .furor-vs { font-size: 26px; }
 </style>
 </head>
 <body>
@@ -828,10 +887,14 @@
   <main>
     <!-- Pestaña FECHAS -->
     <section id="t-fechas" data-tab>
-      <!-- Banner con la fecha de la fiesta (la oficial, o la que va ganando) -->
-      <!-- Regalo con la fecha y el tema por descubrir (mientras los votos son secretos) -->
+      <!-- Portada: qué fecha va ganando (o la oficial) y la mesa con el voto de cada uno -->
       <div id="banner-fecha"></div>
-      <div id="regalo" class="regalo" hidden></div>
+      <div id="mesa" class="mesa">
+        <div id="mesa-dibujo"></div>
+        <p id="mesa-estado" class="mesa-estado" aria-live="polite"></p>
+        <div id="mesa-votos" class="votos mesa-votos" role="group" aria-label="Tu voto"></div>
+        <div id="mesa-dias" class="mesa-dias" role="group" aria-label="Elegir fecha"></div>
+      </div>
 
       <!-- Gancho: el plan de la noche (lo que se va a hacer y los juegos) -->
       <div id="plan-noche"></div>
@@ -839,12 +902,10 @@
       <!-- La votación: con fecha oficial se pliega en "Ver cómo fue la votación" -->
       <details id="votacion" class="votacion" open>
       <summary>📅 Ver cómo fue la votación</summary>
-      <div class="tarjeta">
-        <div class="cal-cab">
-          <h3 id="cal-titulo">Enero – Marzo 2027</h3>
-        </div>
+      <div class="calendario" id="calendario">
+        <h2>Todas las fechas</h2>
+        <p class="suave" style="margin:-4px 0 8px">Toca un sábado o domingo para votarlo. Los votos de los días se ven; los del tema son secretos hasta abrir el regalo.</p>
         <div id="cal-rejilla" class="cal-rejilla"></div>
-        <p class="suave" style="margin:6px 0 0">Toca un sábado o domingo para votarlo. Los votos de los días se ven; los del tema son secretos hasta abrir el regalo 🎁.</p>
       </div>
 
       <!-- Leyenda: cómo puntúa cada bola -->
@@ -864,12 +925,14 @@
       <div id="fechas-lista"></div>
       <div id="fechas-faltan"></div>
       </details>
-      <!-- Temas de la fiesta: se vota junto con la fecha -->
+      <!-- Tema de la fiesta: el regalo (mientras los votos son secretos) y la lista para marcar -->
+      <div id="regalo" class="regalo" hidden></div>
       <div id="temas"></div>
     </section>
 
     <!-- Pestaña COMIDA -->
     <section id="t-comida" data-tab hidden>
+      <div class="titulo-tab"><div><h2>Cuentas</h2><p>Lo que ha pagado cada uno</p></div><span class="velita" aria-hidden="true"><i></i></span></div>
       <!-- Bote de la cena (tipo Tricount): cada uno apunta lo que pagó y la app dice quién paga a quién -->
       <div id="bote-resumen"></div>
       <details class="tarjeta plegable" id="bote-form">
@@ -899,6 +962,7 @@
 
     <!-- Pestaña CHARLAS -->
     <section id="t-charlas" data-tab hidden>
+      <div class="titulo-tab"><div><h2>Charlas</h2><p>Tres minutos para contar lo tuyo</p></div><span class="velita" aria-hidden="true"><i></i></span></div>
       <div class="heroes" style="margin-bottom:8px">
         <button id="cha-copiar" class="hero hero-verde">
           <span class="hero-ico">📋</span>
@@ -932,9 +996,10 @@
 
     <!-- Pestaña JUEGOS -->
     <section id="t-juegos" data-tab hidden>
+      <div class="titulo-tab"><div><h2>Juegos</h2><p>Chicos contra chicas</p></div><span class="velita" aria-hidden="true"><i></i></span></div>
       <!-- Juegos en vivo: cada uno participa desde su móvil -->
       <div id="jue-vivo">
-        <details class="tarjeta plegable furor-tarjeta" id="jue-furor">
+        <details class="tarjeta plegable furor-tarjeta" id="jue-furor" open>
           <summary>🎶 Furor · chicos contra chicas</summary>
           <div id="furor-juego"></div>
           <div id="furor-mios"></div>
@@ -947,10 +1012,10 @@
   </main>
 
   <nav aria-label="Secciones">
-    <button data-ir="fechas"><span class="ico"><span class="ico-cal" aria-hidden="true"><b>2027</b><span>?</span></span></span>Fechas</button>
-    <button data-ir="comida"><span class="ico">🍗</span>Comida</button>
-    <button data-ir="charlas"><span class="ico">📺</span>Charlas</button>
-    <button data-ir="juegos"><span class="ico">🎲</span>Juegos</button>
+    <button data-ir="fechas"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18M5 9v10M19 9v10M8 5h8"/></svg></span>Mesa</button>
+    <button data-ir="comida"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M15 9a4 4 0 1 0 0 6M7 11h5M7 13.5h5"/></svg></span>Cuentas</button>
+    <button data-ir="charlas"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>Charlas</button>
+    <button data-ir="juegos"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0a3 3 0 0 1 6 0M20 16a3 3 0 1 1-6 0a3 3 0 0 1 6 0"/></svg></span>Juegos</button>
   </nav>
 </div>
 
@@ -1051,8 +1116,8 @@ const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
 // Versión de la app: súbela en cada cambio (se ve al final de cada pestaña)
-const VERSION = "1.75";
-const VERSION_FECHA = "22 dic 2026";
+const VERSION = "1.76";
+const VERSION_FECHA = "24 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
 // Solo esta persona puede marcar la fecha oficial
@@ -1827,14 +1892,6 @@ function temaGanador() {
   const max = Math.max(0, ...con.map((x) => x.n));
   return max > 0 ? con.filter((x) => x.n === max).map((x) => x.t) : [];
 }
-// Mientras es secreto, solo se ve tu propio voto
-function recuentoMio(fechaId) {
-  const r = { si: [], quizas: [], no: [], veto: [], nsnc: [], puntos: 0 };
-  const t = votoDe(fechaId, yo);
-  if (t && r[t]) { r[t].push(yo); r.puntos = PUNTOS[t]; }
-  return r;
-}
-
 function pintarRegalo(secreto) {
   const cont = $("regalo");
   cont.hidden = !secreto;
@@ -1858,7 +1915,7 @@ function pintarRegalo(secreto) {
     <div class="rg-caja${casi || todos ? " casi" : ""}" aria-hidden="true"><div class="rg-cuerpo"></div><div class="rg-cinta"></div><div class="rg-tapa"></div><div class="rg-lazo"><i></i><i></i></div><div class="rg-interr">?</div></div>
     <div class="rg-barra" role="progressbar" aria-valuemin="0" aria-valuemax="${gente.length}" aria-valuenow="${votaron}"><span style="width:${Math.max(pct, 8)}%">${votaron}/${gente.length}</span></div>
     <div class="rg-cuenta">${cuenta}</div>
-    <div class="rg-tema">🎭 Tema: ¡sorpresa! ❓ <span style="opacity:.8">(elige abajo, en "¿Qué tema?")</span></div>
+    <div class="rg-tema">🎭 Tema: ¡sorpresa! ❓ <span style="opacity:.8">(elige aquí debajo)</span></div>
     ${yo ? `<div class="rg-yo">${miEstado}</div>` : ""}
     <div class="puntos-fila" style="justify-content:center;margin-top:10px">${gente.map((n) => haVotado(n)
       ? `<span class="punto si" title="${esc(n)}: ya ha votado">${esc(ini[n] || n.charAt(0))}</span>`
@@ -1902,33 +1959,17 @@ function pintarTemas(secreto) {
 let eraSecreto = null; // para saber cuándo se acaba de abrir el regalo
 function pintarFechas() {
   const temaOculto = votacionSecreta();   // solo el tema es secreto
-  const secreto = false;                  // los votos de los días se ven siempre
   if (eraSecreto === true && !temaOculto) aviso("🎉 ¡Pablo ha abierto el regalo!");
   eraSecreto = temaOculto;
   const conVotos = datos.fechas.filter((f) => fechaVisible(f.id) && ((dentroDelCalendario(f.id) && !esEntreSemana(f.id)) || f.id === datos.evento.fechaOficial))
-    .filter((f) => !secreto || votoDe(f.id, yo)) // en secreto solo salen las fechas que has votado tú
-    .map((f) => ({ ...f, r: secreto ? recuentoMio(f.id) : recuento(f.id) }));
+    .map((f) => ({ ...f, r: recuento(f.id) }));
   const ini = calcularIniciales([...datos.participantes, ...conVotos.flatMap((f) => Object.keys(datos.votos[f.id] || {}))]);
   // Las fechas que ya han pasado se ven en el calendario, pero no compiten (ni ranking, ni gráfica, ni "faltan")
   const idHoy = idDeHoy();
   const fechas = conVotos.filter((f) => f.id >= idHoy || f.id === datos.evento.fechaOficial);
-  pintarCalendario(conVotos, ini, secreto);
   pintarDia();
   pintarRegalo(temaOculto);
   pintarTemas(temaOculto);
-  if (secreto) {
-    // Nada de gráfica, ranking ni "faltan por votar": solo tus votos
-    $("fechas-grafica").innerHTML = "";
-    $("fechas-faltan").innerHTML = "";
-    $("plan-noche").innerHTML = "";
-    plegarVotacion();
-    const mios = [...fechas].sort((a, b) => a.id.localeCompare(b.id));
-    const icono = { si: "✅", quizas: "🤷", no: "❌", nsnc: "❔" };
-    $("fechas-lista").innerHTML = `<div class="tarjeta"><h3>🗳️ Tus votos <span class="suave">(secretos)</span></h3>${mios.length
-      ? mios.map((f) => `<div class="item"><div class="item-texto">${esc(f.etiqueta)}</div><span>${icono[votoDe(f.id, yo)] || ""} ${TEXTO_VOTO[votoDe(f.id, yo)] || ""}</span></div>`).join("")
-      : `<p style="margin:0">Todavía no has votado ningún día. Toca un sábado o domingo en el calendario 👆</p>`}</div>`;
-    return;
-  }
   pintarGrafica(fechas);
   // Ranking por puntos (si empatan, la más temprana). La posición y la corona salen de aquí.
   // Los días anulados (2 o más "No"/"Veto") no tienen posición ni corona y van al final.
@@ -1943,11 +1984,14 @@ function pintarFechas() {
 
   pintarPlanNoche();
   plegarVotacion();
-  pintarBannerFecha(maxPuntos > 0 ? validas.filter((f) => f.r.puntos === maxPuntos).sort((a, b) => a.id.localeCompare(b.id)) : []);
+  const ganando = maxPuntos > 0 ? validas.filter((f) => f.r.puntos === maxPuntos).sort((a, b) => a.id.localeCompare(b.id)) : [];
+  pintarBannerFecha(ganando);
+  pintarCalendario(conVotos, ini, ganando.map((f) => f.id));
+  pintarMesa(fechas, ganando, ini);
 
   // --- Lista de fechas ---
   if (!fechas.length) {
-    $("fechas-lista").innerHTML = `<div class="tarjeta"><p>Todavía no hay fechas. Toca un día del calendario para proponer la primera 👆</p></div>`;
+    $("fechas-lista").innerHTML = `<div class="tarjeta"><p>Todavía no hay fechas. Vota en la mesa o toca un día del calendario para proponer la primera 👆</p></div>`;
   } else {
     const oficial = datos.evento.fechaOficial;
     // El ranking va plegado (sus tarjetas ocupan mucho); se acuerda si lo abriste
@@ -2058,7 +2102,7 @@ function pintarPlanNoche() {
     </div>`;
 }
 
-// Banner grande encima del calendario: la fecha oficial; si no hay, "por decidir" y la que va ganando
+// Título de la portada: la fecha oficial; si no hay, "por decidir" y la que va ganando
 // ganando: las fechas con más puntos (una, varias si hay empate, o ninguna)
 function pintarBannerFecha(ganando) {
   const oficial = datos.evento.fechaOficial;
@@ -2067,16 +2111,13 @@ function pintarBannerFecha(ganando) {
   const lugar = (datos.evento.lugar ? `<span class="bf-lugar">📍 ${esc(datos.evento.lugar)}</span>` : "") + tema;
   if (oficial) {
     const p = partesFecha(oficial);
-    $("banner-fecha").innerHTML = `
-      <div class="banner-fecha confirmada">
-        <div class="bf-hoja"><span class="bf-mes-corto">${p.mes.slice(0, 3).toUpperCase()}</span><span class="bf-num">${p.num}</span></div>
-        <div class="bf-texto">
-          <span class="bf-rotulo">🎉 ¡Fecha confirmada!</span>
-          <span class="bf-grande">${p.dia} ${p.num} de ${p.mes}</span>
-          <span class="bf-cuenta">${cuentaAtras(oficial)}</span>
-          ${lugar}
-        </div>
-      </div>`;
+    ponerHtml($("banner-fecha"), `
+      <div class="bf-texto">
+        <span class="bf-rotulo">🎉 ¡Fecha confirmada!</span>
+        <span class="bf-grande">${p.dia} ${p.num} de ${p.mes}</span>
+        <span class="bf-lugar">${cuentaAtras(oficial)}</span>
+        ${lugar}
+      </div>`);
   } else {
     const p = ganando.length ? partesFecha(ganando[0].id) : null;
     const empate = ganando.length > 1;
@@ -2084,17 +2125,193 @@ function pintarBannerFecha(ganando) {
     const nombres = ganando.slice(0, 3).map((f) => { const x = partesFecha(f.id); return `${x.num} de ${x.mes}`; });
     if (ganando.length > 3) nombres.push(`${ganando.length - 3} más`);
     const lista = nombres.length > 1 ? nombres.slice(0, -1).join(", ") + " y " + nombres[nombres.length - 1] : "";
-    $("banner-fecha").innerHTML = `
-      <div class="banner-fecha">
-        <div class="bf-hoja"><span class="bf-mes-corto">${empate ? "EMPATE" : p ? p.mes.slice(0, 3).toUpperCase() : "¿?"}</span><span class="bf-num">${empate ? "=" : p ? p.num : "?"}</span></div>
-        <div class="bf-texto">
-          <span class="bf-rotulo">⏳ Fecha por decidir</span>
-          <span class="bf-grande">${empate ? `Empate: ${lista}` : p ? `Va ganando el ${p.dia.toLowerCase()} ${p.num} de ${p.mes}` : "¡Vota en el calendario!"}</span>
-          ${p ? `<span class="bf-lugar">👑 ${ganando[0].r.puntos} puntos${empate ? " cada una" : ""}</span>` : ""}
-          ${tema}
-        </div>
-      </div>`;
+    ponerHtml($("banner-fecha"), `
+      <div class="bf-texto">
+        <span class="bf-rotulo">Fecha por decidir</span>
+        <span class="bf-grande">${empate ? `Empate: ${lista}` : p ? `Va ganando el ${p.dia.toLowerCase()} ${p.num} de ${p.mes}` : "¡Vota en la mesa!"}</span>
+        ${p ? `<span class="bf-lugar">👑 ${ganando[0].r.puntos} puntos${empate ? " cada una" : ""}</span>` : ""}
+        ${tema}
+      </div>`);
   }
+}
+
+/* =====================================================================
+   LA MESA (portada): un plato por persona con el color de su voto y una
+   vela por persona, que se enciende con cada "Sí". Dibujo en SVG.
+   ===================================================================== */
+let mesaFecha = null;    // fecha que ha elegido la persona (null = la oficial o la que va ganando)
+let mesaVista = null;    // fecha que se está viendo
+let mesaAntes = null;    // votos ya dibujados, para animar solo los platos que cambian
+let mesaOficial;         // última fecha oficial vista (si cambia, la mesa vuelve a ella)
+const COLOR_PLATO = { si: "#1F6B50", quizas: "#E9B949", no: "#9C332B", nsnc: "#6A4BA8" };
+
+// Sitios: cada pareja frente a frente (chico a la izquierda, chica a la derecha), luego el resto y,
+// si queda alguien suelto, preside la mesa
+function sitiosMesa(fechaId) {
+  const nombres = [...new Set([...datos.participantes, ...Object.keys(datos.votos[fechaId] || {})])].filter((n) => !nombreOculto(n));
+  const filas = [], sueltos = [], usados = new Set();
+  for (const pareja of PAREJAS) {
+    const [chica, chico] = pareja.map((alias) => {
+      const n = alias ? buscarParticipante(alias, nombres.filter((x) => !usados.has(x))) : null;
+      if (n) usados.add(n);
+      return n;
+    });
+    if (chica && chico) filas.push([chico, chica]);
+    else if (chica || chico) sueltos.push(chico || chica);
+  }
+  sueltos.push(...nombres.filter((n) => !usados.has(n)));
+  while (sueltos.length > 1) filas.push(sueltos.splice(0, 2));
+  return { filas, preside: sueltos[0] || null, total: nombres.length };
+}
+
+const hojaMesa = (x, y, giro, color) => `<path transform="translate(${x} ${y}) rotate(${giro})" d="M0 0C7 -8 17 -7 24 0C17 7 7 8 0 0Z" fill="${color}"/>`;
+
+function dibujoMesa(fechaId, ini) {
+  const { filas, preside, total } = sitiosMesa(fechaId);
+  const n = Math.max(filas.length, 3), paso = 70;
+  const yFila = (i) => 56 + i * paso;
+  const centro = yFila((n - 1) / 2);
+  const yPreside = yFila(n - 1) + 62;
+  const alto = yFila(n - 1) + (preside ? 104 : 56);
+  const votos = recuento(fechaId).si.length;
+  const p = partesFecha(fechaId);
+
+  // Huecos para las velas: por el centro de la mesa, entre el regalo, la fecha y quien preside
+  const huecos = [];
+  const llenar = (desde, hasta) => { for (let y = desde, k = 0; y <= hasta; y += 24, k++) huecos.push(...(k % 2 ? [[214, y]] : [[195, y], [233, y]])); };
+  llenar(106, centro - 58);
+  llenar(centro + 60, preside ? yPreside - 44 : alto - 24);
+  const velas = huecos.slice(0, total);
+  const encendidas = velas.length ? Math.round((votos / Math.max(total, 1)) * velas.length) : 0;
+  // Se encienden salteadas, para que la luz se reparta por la mesa
+  const orden = velas.map((_, i) => i).sort((a, b) => (a * 7) % 11 - (b * 7) % 11 || a - b);
+  const luz = new Set(orden.slice(0, encendidas));
+
+  let ramas = "";
+  for (let y = 98, i = 0; y < (preside ? yPreside - 30 : alto - 16); y += 13, i++) {
+    if (Math.abs(y - centro) < 40) continue;
+    ramas += hojaMesa(214, y, i % 2 ? 28 : -28, ["#3F7A62", "#6FA386", "#8CB79C"][i % 3]) + hojaMesa(214, y + 5, i % 2 ? 152 : 208, ["#6FA386", "#2C5B49", "#3F7A62"][i % 3]);
+  }
+  const htmlVelas = velas.map(([x, y], i) => `<g class="vela${luz.has(i) ? " encendida" : ""}">
+      ${luz.has(i) ? `<circle class="halo" cx="${x}" cy="${y - 4}" r="46" fill="url(#m-halo)"/>` : ""}
+      <circle cx="${x}" cy="${y}" r="8.5" fill="#F8E6C0" stroke="#D9A93F" stroke-width="2"/>
+      ${luz.has(i) ? `<g class="llama" style="animation-delay:-${(i * 0.37) % 2}s"><path d="M${x} ${y - 19}C${x + 7} ${y - 7} ${x + 5} ${y + 3} ${x} ${y + 3}C${x - 5} ${y + 3} ${x - 7} ${y - 7} ${x} ${y - 19}Z" fill="#FFB53F"/><path d="M${x} ${y - 11}C${x + 4} ${y - 4} ${x + 3} ${y + 2} ${x} ${y + 2}C${x - 3} ${y + 2} ${x - 4} ${y - 4} ${x} ${y - 11}Z" fill="#FFF6D2"/></g>`
+        : `<path d="M${x} ${y + 1}v-5" stroke="#4A3A2A" stroke-width="1.5"/>`}
+    </g>`).join("");
+
+  const plato = (nombre, x, y, lado) => {
+    const v = votoDe(fechaId, nombre);
+    const letras = esc(ini[nombre] || nombre.charAt(0));
+    return `<g class="silla${v ? " " + v : " falta"}" data-silla="${esc(nombre)}">
+      <title>${esc(nombre)}: ${v ? TEXTO_VOTO[v] : "aún no ha votado"}</title>
+      <circle cx="${x + 2}" cy="${y + 5}" r="31" fill="#000" opacity=".35"/>
+      <circle cx="${x}" cy="${y}" r="30" fill="url(#m-plato)" stroke="#D9A93F" stroke-width="2"/>
+      <circle class="comida" cx="${x}" cy="${y}" r="20" ${v ? `fill="${COLOR_PLATO[v]}" stroke="#D9A93F" stroke-width="1.5"` : `fill="#FBF3E2" stroke="#A98F63" stroke-width="2" stroke-dasharray="4 4"`}/>
+      <circle class="onda" cx="${x}" cy="${y}" r="31" fill="none" stroke="#FFE6A6" stroke-width="3"/>
+      ${lado && v !== "no" ? `<rect x="${x + lado * 38 - 1.3}" y="${y - 18}" width="2.6" height="36" rx="1.3" fill="#D9A93F"/>` : ""}
+      <text x="${x}" y="${y + 6}" fill="${!v ? "#5E4A2C" : v === "quizas" ? "#2B1B05" : "#fff"}">${letras}</text>
+    </g>`;
+  };
+  const platos = filas.map(([a, b], i) => plato(a, 134, yFila(i), -1) + plato(b, 294, yFila(i), 1)).join("") + (preside ? plato(preside, 214, yPreside, 0) : "");
+  const ganador = votacionSecreta() ? [] : temaGanador();
+  const textoTema = votacionSecreta() ? (haVotadoTema(yo) ? "Tema sorpresa. Ver los temas" : "Tema sorpresa. Te falta elegir") : `Tema: ${ganador.map((t) => t.texto).join(" / ") || "sin decidir"}`;
+
+  return `<svg viewBox="76 -6 276 ${alto + 16}" role="group" aria-label="La mesa del ${p.dia.toLowerCase()} ${p.num} de ${p.mes}">
+    <defs>
+      <linearGradient id="m-madera" x2="1"><stop stop-color="#4B2417"/><stop offset=".5" stop-color="#7C4128"/><stop offset="1" stop-color="#4B2417"/></linearGradient>
+      <radialGradient id="m-plato" cx=".4" cy=".35"><stop stop-color="#FFFAF0"/><stop offset=".7" stop-color="#EADBC2"/><stop offset="1" stop-color="#C9B393"/></radialGradient>
+      <radialGradient id="m-halo"><stop stop-color="#FFE2A0" stop-opacity=".6"/><stop offset=".35" stop-color="#FFB24D" stop-opacity=".26"/><stop offset="1" stop-color="#FF8A2A" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect x="88" y="6" width="252" height="${alto}" rx="72" fill="#000" opacity=".35"/>
+    <rect x="88" y="0" width="252" height="${alto}" rx="72" fill="url(#m-madera)"/>
+    ${[112, 158, 186, 246, 272, 318].map((x, i) => `<path d="M${x} ${i % 5 ? 14 : 44}Q${x + (i % 2 ? 5 : -5)} ${alto / 2} ${x} ${alto - (i % 5 ? 14 : 44)}" stroke="#2E130A" stroke-opacity=".35" stroke-width="${1 + i % 3 * 0.6}" fill="none"/>`).join("")}
+    <rect x="93" y="5" width="242" height="${alto - 10}" rx="67" fill="none" stroke="#C98A55" stroke-opacity=".5" stroke-width="1.5"/>
+    ${ramas}${htmlVelas}
+    <circle cx="214" cy="${centro}" r="40" fill="#0D2B27" stroke="#D9A93F" stroke-width="2.5"/>
+    <text class="mesa-num" x="214" y="${centro + 10}">${p.num}</text>
+    <text class="mesa-mes" x="214" y="${centro + 27}">${p.mes}</text>
+    <g class="mesa-tema${votacionSecreta() && !haVotadoTema(yo) ? " pendiente" : ""}" data-mesa-tema role="button" tabindex="0" aria-label="${esc(textoTema)}">
+      <rect x="186" y="14" width="56" height="74" fill="transparent"/>
+      <g class="paquete"><rect x="198" y="42" width="32" height="25" rx="3" fill="#A8324A"/><rect x="195" y="35" width="38" height="9" rx="3" fill="#C4405A"/><rect x="211" y="35" width="6" height="32" fill="#F0CB6B"/>
+        <path d="M214 35C199 21 194 35 214 35C229 21 234 35 214 35Z" fill="none" stroke="#F0CB6B" stroke-width="3.5"/></g>
+      <text x="214" y="84">Tema</text>
+    </g>
+    ${platos}
+  </svg>`;
+}
+
+// ¿Se puede votar todavía ese día?
+function sePuedeVotar(id) {
+  return id === datos.evento.fechaOficial || (id >= idDeHoy() && dentroDelCalendario(id) && !esEntreSemana(id));
+}
+
+function pintarMesa(fechas, ganando, ini) {
+  const oficial = datos.evento.fechaOficial || null;
+  if (oficial !== mesaOficial) mesaFecha = null;
+  mesaOficial = oficial;
+  if (mesaFecha && !sePuedeVotar(mesaFecha)) mesaFecha = null;
+  let id = mesaFecha || oficial || (ganando[0] && ganando[0].id) || (fechas[0] && fechas[0].id);
+  if (!id) { // nadie ha votado nada: el primer sábado o domingo que quede
+    for (const dia = new Date(CAL_INICIO); dia <= CAL_FIN && !id; dia.setDate(dia.getDate() + 1)) {
+      const x = idDeDia(dia.getFullYear(), dia.getMonth(), dia.getDate());
+      if (sePuedeVotar(x)) id = x;
+    }
+  }
+  $("mesa").hidden = !id;
+  if (!id) return;
+
+  const cambia = id !== mesaVista;
+  mesaVista = id;
+  const r = recuento(id);
+  const gente = votantesRegalo();
+  ponerHtml($("mesa-dibujo"), dibujoMesa(id, ini));
+  $("mesa").style.setProperty("--brillo", gente.length ? (r.si.length / gente.length).toFixed(2) : 0);
+
+  // Quien acaba de votar "Sí" en esta fecha: su plato brilla
+  const ahora = Object.fromEntries(gente.map((n) => [n, votoDe(id, n)]));
+  if (!cambia && mesaAntes) {
+    $("mesa-dibujo").querySelectorAll("[data-silla]").forEach((g) => {
+      const n = g.dataset.silla;
+      if (ahora[n] === "si" && mesaAntes[n] !== "si") g.classList.add("nuevo");
+    });
+  }
+  mesaAntes = ahora;
+
+  // "7 vienen y 2 si hace falta. Faltan Cris y Gabri"
+  const faltan = gente.filter((n) => !ahora[n] || ahora[n] === "nsnc");
+  const nadie = !gente.some((n) => ahora[n]);
+  const vienen = [r.si.length ? `${r.si.length} ${r.si.length === 1 ? "viene" : "vienen"}` : "", r.quizas.length ? `${r.quizas.length} si hace falta` : ""].filter(Boolean).join(" y ");
+  $("mesa-estado").textContent = nadie ? "Nadie ha votado este día todavía"
+    : [vienen || "De momento no viene nadie", !faltan.length ? "han votado todos" : faltan.length <= 2 ? `${faltan.length === 1 ? "falta" : "faltan"} ${faltan.join(" y ")}` : `faltan ${faltan.length} por votar`].join(" · ");
+
+  const mio = votoDe(id, yo);
+  const p = partesFecha(id);
+  $("mesa-votos").setAttribute("aria-label", `Tu voto para el ${p.dia.toLowerCase()} ${p.num} de ${p.mes}`);
+  ponerHtml($("mesa-votos"), ["si", "quizas", "no", "nsnc"].map((v) =>
+    `<button class="voto ${v}" data-mesa-voto="${v}" aria-pressed="${mio === v}">${TEXTO_VOTO[v]}</button>`).join(""));
+
+  // Fechas con votos, en orden, y "Más" para bajar al calendario
+  const ids = [...new Set([...fechas.map((f) => f.id), id])].sort();
+  const tira = $("mesa-dias"), antes = tira.scrollLeft;
+  ponerHtml(tira, ids.map((x) => { const q = partesFecha(x); return `<button data-mesa-dia="${x}" aria-pressed="${x === id}">${q.num} ${q.mes.slice(0, 3)}</button>`; }).join("") + `<button data-mesa-mas>Más</button>`);
+  tira.scrollLeft = antes;
+  if (cambia) { const b = tira.querySelector('[aria-pressed="true"]'); if (b) tira.scrollLeft = b.offsetLeft - tira.clientWidth / 2 + b.offsetWidth / 2; }
+}
+
+function tocarMesa(e) {
+  const bajarA = (id) => $(id).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  const voto = e.target.closest("[data-mesa-voto]");
+  if (voto) {
+    mesaFecha = mesaVista; // que la mesa no salte a otra fecha si tu voto cambia la ganadora
+    votarFecha(mesaVista, votoDe(mesaVista, yo) === voto.dataset.mesaVoto ? null : voto.dataset.mesaVoto);
+    return;
+  }
+  const dia = e.target.closest("[data-mesa-dia]");
+  if (dia) { mesaFecha = dia.dataset.mesaDia; pintarFechas(); return; }
+  if (e.target.closest("[data-mesa-mas]")) { $("votacion").open = true; bajarA("calendario"); return; }
+  if (e.target.closest("[data-mesa-tema]")) { bajarA(votacionSecreta() ? "regalo" : "temas"); return; }
+  const silla = e.target.closest("[data-silla]");
+  if (silla) { const n = silla.dataset.silla, v = votoDe(mesaVista, n); aviso(`${n}: ${v ? TEXTO_VOTO[v] : "aún no ha votado"}`); }
 }
 
 // Gráfica de barras: una barra por fecha, en orden de calendario
@@ -2156,35 +2373,31 @@ function idDeHoy() {
   return idDeDia(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
 }
 
-function pintarCalendario(fechas, ini, secreto) {
+// Una fila por fin de semana. "ganan": ids de las fechas con más puntos (en dorado)
+function pintarCalendario(fechas, ini, ganan) {
   const idHoy = idDeHoy();
   const porId = Object.fromEntries(fechas.map((f) => [f.id, f]));
   const oficial = datos.evento.fechaOficial;
-
-  let html = ["L", "M", "X", "J", "V", "S", "D"].map((d) => `<div class="cal-dia-semana">${d}</div>`).join("");
-  // Huecos hasta el lunes, por si el inicio no cae en lunes
-  for (let i = 0; i < (CAL_INICIO.getDay() + 6) % 7; i++) html += `<div class="cal-dia vacio"></div>`;
-  for (let dia = new Date(CAL_INICIO); dia <= CAL_FIN; dia.setDate(dia.getDate() + 1)) {
-    const d = dia.getDate();
-    const id = idDeDia(dia.getFullYear(), dia.getMonth(), d);
+  let html = `<span></span><div class="cal-dia-semana">Sábado</div><div class="cal-dia-semana">Domingo</div>`;
+  let mes = -1; // para escribir el mes solo cuando cambia
+  for (const dia = new Date(CAL_INICIO); dia <= CAL_FIN; dia.setDate(dia.getDate() + 1)) {
+    const id = idDeDia(dia.getFullYear(), dia.getMonth(), dia.getDate());
+    if (esEntreSemana(id)) continue;
+    if (dia.getDay() === 6) {
+      html += `<span class="cal-mes">${dia.getMonth() !== mes ? MESES[dia.getMonth()].charAt(0).toUpperCase() + MESES[dia.getMonth()].slice(1) : ""}</span>`;
+      mes = dia.getMonth();
+    }
     const f = porId[id];
-    const clases = ["cal-dia", dia.getMonth() % 2 ? "mes-dic" : "mes-nov"]; // los meses alternan de color
-    if (f) clases.push("candidata");
-    if (f && !secreto && estaAnulada(f.r)) clases.push("anulada");
-    if (id === oficial) clases.push("oficial");
-    if (id === idHoy) clases.push("hoy");
     const pasado = id < idHoy && id !== oficial; // los días que ya han pasado no se votan
-    if (pasado) clases.push("pasado");
-    const laborable = esEntreSemana(id) && id !== oficial; // de lunes a viernes no se vota
-    if (laborable) clases.push("laborable");
-    html += `<button class="${clases.join(" ")}" data-dia="${id}" ${pasado || laborable ? "disabled" : ""}
-              aria-label="${etiquetaFecha(id)}${f ? ", fecha candidata" : ""}">
-              ${d === 1 ? `<span class="cal-mes">${MESES[dia.getMonth()].toUpperCase()}</span>` : ""}
-              <span class="num">${d}</span>
-              ${f ? `<span class="cal-puntos">${puntosHtml(f.r, ini, secreto ? null : f.id)}</span>` : ""}
-            </button>`;
+    const clases = ["cal-dia", f && "candidata", f && estaAnulada(f.r) && "anulada", ganan.includes(id) && "gana",
+      id === oficial && "oficial", id === idHoy && "hoy", pasado && "pasado"].filter(Boolean);
+    html += `<button class="${clases.join(" ")}" data-dia="${id}" ${pasado ? "disabled" : ""}
+      aria-label="${etiquetaFecha(id)}${f ? `, ${f.r.puntos} puntos` : ""}">
+      <span class="cal-linea"><span class="num">${dia.getDate()}</span>${f ? `<span class="cal-pts">${f.r.puntos} pts</span>` : ""}</span>
+      ${f ? `<span class="cal-puntos">${puntosHtml(f.r, ini, f.id)}</span>` : ""}
+    </button>`;
   }
-  $("cal-rejilla").innerHTML = html;
+  ponerHtml($("cal-rejilla"), html);
 }
 
 /* =====================================================================
@@ -2618,6 +2831,13 @@ function pintarDia() {
 function votarDia(resp) {
   const id = diaAbierto;
   cerrarDia();
+  mesaFecha = id; // la mesa enseña el día que acabas de votar
+  pintarFechas();
+  votarFecha(id, resp);
+}
+
+// Guarda mi voto para una fecha (null = quitarlo). Si la fecha no era candidata, se añade.
+function votarFecha(id, resp) {
   const mio = votoDe(id, yo);
   if ((mio || null) === resp) return; // nada que cambiar
   const esCandidata = fechaVisible(id);
@@ -3062,6 +3282,12 @@ $("btn-cambiar").addEventListener("click", () => {
 document.querySelector("nav").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-ir]");
   if (b) irA(b.dataset.ir);
+});
+
+// La mesa: votar, cambiar de fecha, ver de quién es un plato o ir al tema
+$("mesa").addEventListener("click", tocarMesa);
+$("mesa").addEventListener("keydown", (e) => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.closest("[data-mesa-tema]")) { e.preventDefault(); tocarMesa(e); }
 });
 
 // Calendario: tocar un día

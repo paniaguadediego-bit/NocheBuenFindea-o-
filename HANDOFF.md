@@ -3,7 +3,7 @@
 Solo estado y pendientes. Las normas y cómo es la app están en `CLAUDE.md`.
 
 ## 1. Estado
-Versión publicada: **1.75** (22 dic 2026), todo fusionado en `main`. Sin trabajo a medias.
+Versión publicada: **1.76** (24 dic 2026), todo fusionado en `main`. Sin trabajo a medias.
 
 ## 2. Lo último hecho
 - 1.69: caja para pegar el enlace con la clave.
@@ -13,10 +13,12 @@ Versión publicada: **1.75** (22 dic 2026), todo fusionado en `main`. Sin trabaj
 - 1.73: limpieza de estilos sin uso y de `CLAUDE.md`.
 - 1.74: el banner muestra los empates; fuera el verde bosque de los botones; normas aclaradas; `PLAN.md` borrado (lo útil está en `CLAUDE.md`).
 - 1.75: la imagen de WhatsApp dice "Vota la fecha y el tema".
+- 1.76: rediseño "Noche de velas" en toda la app; la portada es la mesa con el voto de cada uno. El bote solo cambió de aspecto.
 
 ## 3. Siguiente paso
 Esperar la próxima petición de Pablo. Antes de tocar nada, partir de lo último de `main`.
 
 ## 4. Pendiente de Pablo
 - Comprobar que la clave del grupo no caduque antes del 28 de marzo de 2027 (el plan inicial era de 90 días).
+- Decidir si `compartir.jpg` (WhatsApp) e `icono.png`, que siguen en índigo, pasan al estilo nuevo.
 - Ideas para la fiesta: se le propuso "Vas de otro" con 11 misiones secretas; sin decidir.
