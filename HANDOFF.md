@@ -3,7 +3,7 @@
 Solo estado y pendientes. Las normas y cómo es la app están en `CLAUDE.md`.
 
 ## 1. Estado
-Versión publicada: **1.79** (24 dic 2026), todo fusionado en `main`. Sin trabajo a medias.
+Versión publicada: **1.80** (24 dic 2026), todo fusionado en `main`. Sin trabajo a medias.
 
 ## 2. Lo último hecho
 - 1.69: caja para pegar el enlace con la clave.
@@ -17,6 +17,7 @@ Versión publicada: **1.79** (24 dic 2026), todo fusionado en `main`. Sin trabaj
 - 1.77: la imagen de WhatsApp y el icono, también en estilo velas.
 - 1.78: cuentas a cero y charlas vacías para la próxima quedada (copia en `archivo.quedadaDiciembre`).
 - 1.79: la app pasa a llamarse FamiliadeATrece, con el subtítulo "Nuestras quedadas"; la dirección web no cambia.
+- 1.80: el tema "Carnaval Adoce" pasa a "Carnaval ATrece" con sus votos.
 
 ## 3. Siguiente paso
 Esperar la próxima petición de Pablo. Antes de tocar nada, partir de lo último de `main`.
