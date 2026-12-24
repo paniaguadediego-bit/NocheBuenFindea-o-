@@ -3,7 +3,7 @@
 Solo estado y pendientes. Las normas y cómo es la app están en `CLAUDE.md`.
 
 ## 1. Estado
-Versión publicada: **1.80** (24 dic 2026), todo fusionado en `main`. Tarea cerrada: rediseño "Noche de velas" y cambio de nombre. Nada a medias.
+Versión publicada: **1.81** (24 dic 2026), todo fusionado en `main`. Tarea cerrada: rediseño "Noche de velas" y cambio de nombre. Nada a medias.
 
 ## 2. Hecho en esta sesión
 - 1.74: el banner muestra los empates; normas aclaradas; `PLAN.md` borrado (`index.html`, `CLAUDE.md`).
@@ -13,6 +13,7 @@ Versión publicada: **1.80** (24 dic 2026), todo fusionado en `main`. Tarea cerr
 - 1.78: cuentas a cero y charlas vacías para la próxima quedada, con copia en `archivo.quedadaDiciembre` (`empezarDeCero`).
 - 1.79: la app pasa a llamarse FamiliadeATrece, con el subtítulo "Nuestras quedadas" (`index.html`, `prompt.md`, `compartir.jpg`).
 - 1.80: el tema "Carnaval Adoce" pasa a "Carnaval ATrece" con sus votos (`renombrarCarnaval`).
+- 1.81: mesa más redondeada y plato misterioso "?" al lado de Unai (`dibujoMesa`, `compartir.jpg`).
 
 Los cambios de datos de la 1.78 y la 1.80 los hace el primer móvil que abra la app. Se probaron con datos inventados; falta que Pablo confirme que salieron bien con los reales.
 
@@ -32,6 +33,6 @@ Partir de lo último de `main`, recordar a Pablo lo de la clave (ver 4) y pregun
 - Si cambia `compartir.jpg` o `icono.png`, subir su `?v=` en el `<head>`.
 
 ## 6. Verificación
-- En el móvil: recargar y ver "Versión 1.80" al final de cada pestaña; en Mesa, votar "Sí" lanza una onda dorada en tu plato.
+- En el móvil: recargar y ver "Versión 1.81" al final de cada pestaña; en Mesa, votar "Sí" lanza una onda dorada en tu plato.
 - En el código: `git show origin/main:index.html | grep -m1 "const VERSION ="` y que `git status` salga limpio.
 - Las pruebas de Playwright estaban en el scratchpad y no se conservan: hay que escribirlas de nuevo (ver "Cómo probar" en `CLAUDE.md`).
