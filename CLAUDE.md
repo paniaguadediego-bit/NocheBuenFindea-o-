@@ -1,6 +1,8 @@
-# App NocheBuenFindeaño
+# App FamiliadeATrece
 
-App web para organizar la fiesta NocheBuenFindeaño: un grupo de amigos (11 de momento) celebra una fiesta con tema (se vota junto con la fecha). Hay cena, el juego Furor y mini charlas de 3 minutos sobre hobbies. Todos la usan desde el móvil; el Furor se proyecta en la tele desde el móvil o portátil de Pablo.
+La app se llama **FamiliadeATrece** (constante `NOMBRE_APP`), escrito así, todo junto. Antes era NocheBuenFindeaño: ese nombre solo queda en el repo, en la dirección web y en `evento.nombre` de datos.json, que ya no se usa. No renombrar el repo: cambiaría la dirección y dejarían de valer los enlaces del grupo.
+
+App web para organizar las quedadas del grupo (ahora, la de principio de 2027): un grupo de amigos (11 de momento) celebra una fiesta con tema (se vota junto con la fecha). Hay cena, el juego Furor y mini charlas de 3 minutos sobre hobbies. Todos la usan desde el móvil; el Furor se proyecta en la tele desde el móvil o portátil de Pablo.
 
 El dueño del repo (Pablo) la mantiene desde Claude Code en el móvil. Mantén todo simple, comentado en español y fácil de tocar en cambios pequeños.
 
@@ -168,7 +170,7 @@ De arriba abajo: título con la fecha que va ganando, la mesa, plan de la noche,
 ## Diseño
 
 - Estilo "Noche de velas" (elegido por Pablo): cena elegante de noche, verde muy oscuro, oro, velas y tarjetas crema. La mesa es la protagonista; el resto, más sencillo. Nada de pixel art.
-- Cabecera oscura con filo dorado: "NocheBuenFindeaño" con "2027" al lado y el subtítulo "Familia de Adoce". El nombre de la persona va en el botón "Cambiar". Cuentas, Charlas y Juegos empiezan con su título y una vela (`.titulo-tab`).
+- Cabecera oscura con filo dorado: "FamiliadeATrece" con "2027" al lado y el subtítulo "Nuestras quedadas". El nombre de la persona va en el botón "Cambiar". Cuentas, Charlas y Juegos empiezan con su título y una vela (`.titulo-tab`).
 - Colores: fondo `--noche` #0B2621 con un degradado hacia #1F5A4C, tarjetas `--tarjeta` #FBF3E2 con texto #2A1E17, títulos sobre claro `--marca` #1F6B50, letra sobre la noche `--luz` #FFE6A6, botón principal `--oro` (degradado dorado con letra oscura) y barra inferior #061614. El texto que va fuera de una tarjeta tiene que ser claro.
 - El aspecto actual está en el bloque "NOCHE DE VELAS", al final del CSS, que manda sobre lo anterior.
 - Los colores de los votos no son de marca y no cambian: Sí verde (`--bien`), Si hace falta amarillo, No rojo (`--peligro`), NS/NC morado.
