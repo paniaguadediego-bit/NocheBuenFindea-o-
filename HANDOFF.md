@@ -3,7 +3,7 @@
 Solo estado y pendientes. Las normas y cómo es la app están en `CLAUDE.md`.
 
 ## 1. Estado
-Versión publicada: **1.77** (24 dic 2026), todo fusionado en `main`. Sin trabajo a medias.
+Versión publicada: **1.78** (24 dic 2026), todo fusionado en `main`. Sin trabajo a medias.
 
 ## 2. Lo último hecho
 - 1.69: caja para pegar el enlace con la clave.
@@ -15,6 +15,7 @@ Versión publicada: **1.77** (24 dic 2026), todo fusionado en `main`. Sin trabaj
 - 1.75: la imagen de WhatsApp dice "Vota la fecha y el tema".
 - 1.76: rediseño "Noche de velas" en toda la app; la portada es la mesa con el voto de cada uno. El bote solo cambió de aspecto.
 - 1.77: la imagen de WhatsApp y el icono, también en estilo velas.
+- 1.78: cuentas a cero y charlas vacías para la próxima quedada (copia en `archivo.quedadaDiciembre`).
 
 ## 3. Siguiente paso
 Esperar la próxima petición de Pablo. Antes de tocar nada, partir de lo último de `main`.
