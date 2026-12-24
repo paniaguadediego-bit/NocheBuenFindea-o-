@@ -13,8 +13,8 @@
 <meta property="og:title" content="FamiliadeATrece 2027">
 <meta property="og:description" content="Nuestras quedadas · Elige fecha, apunta los gastos, prepara tu charla y juega.">
 <meta property="og:url" content="https://paniaguadediego-bit.github.io/NocheBuenFindea-o-/">
-<meta property="og:image" content="https://paniaguadediego-bit.github.io/NocheBuenFindea-o-/compartir.jpg?v=4">
-<meta property="og:image:secure_url" content="https://paniaguadediego-bit.github.io/NocheBuenFindea-o-/compartir.jpg?v=4">
+<meta property="og:image" content="https://paniaguadediego-bit.github.io/NocheBuenFindea-o-/compartir.jpg?v=5">
+<meta property="og:image:secure_url" content="https://paniaguadediego-bit.github.io/NocheBuenFindea-o-/compartir.jpg?v=5">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -734,7 +734,7 @@
   .mesa text { font: 800 19px var(--cuerpo); text-anchor: middle; pointer-events: none; }
   .mesa .mesa-num { font: 600 48px var(--titulos); fill: var(--luz); }
   .mesa .mesa-mes { font: 700 20px var(--titulos); fill: var(--luz); }
-  .mesa [data-silla], .mesa-tema { cursor: pointer; }
+  .mesa .silla, .mesa-tema { cursor: pointer; }
   .mesa-tema text { font-size: 18px; fill: var(--luz); }
   .mesa-tema:focus-visible { outline: 3px solid var(--dorado); }
   .paquete, .llama, .halo, .onda, .comida { transform-box: fill-box; transform-origin: 50% 50%; }
@@ -1116,7 +1116,7 @@ const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
 // Versión de la app: súbela en cada cambio (se ve al final de cada pestaña)
-const VERSION = "1.80";
+const VERSION = "1.81";
 const VERSION_FECHA = "24 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
@@ -2195,10 +2195,10 @@ const hojaMesa = (x, y, giro, color) => `<path transform="translate(${x} ${y}) r
 function dibujoMesa(fechaId, ini) {
   const { filas, preside, total } = sitiosMesa(fechaId);
   const n = Math.max(filas.length, 3), paso = 70;
-  const yFila = (i) => 56 + i * paso;
+  const yFila = (i) => 70 + i * paso;
   const centro = yFila((n - 1) / 2);
   const yPreside = yFila(n - 1) + 62;
-  const alto = yFila(n - 1) + (preside ? 104 : 56);
+  const alto = yFila(n - 1) + (preside ? 106 : 72);
   const votos = recuento(fechaId).si.length;
   const p = partesFecha(fechaId);
 
@@ -2225,7 +2225,15 @@ function dibujoMesa(fechaId, ini) {
         : `<path d="M${x} ${y + 1}v-5" stroke="#4A3A2A" stroke-width="1.5"/>`}
     </g>`).join("");
 
-  const plato = (nombre, x, y, lado) => {
+  // El plato misterioso, al lado de quien preside: solo es un adorno, no vota ni cuenta
+  const platoMisterio = (x, y) => `<g class="silla invitado" data-mesa-misterio>
+      <title>Invitado sorpresa</title>
+      <circle cx="${x + 2}" cy="${y + 5}" r="31" fill="#000" opacity=".35"/>
+      <circle cx="${x}" cy="${y}" r="30" fill="url(#m-plato)" stroke="#D9A93F" stroke-width="2"/>
+      <circle cx="${x}" cy="${y}" r="20" fill="#0D2B27" stroke="#D9A93F" stroke-width="1.5"/>
+      <text x="${x}" y="${y + 8}" fill="#FFE6A6" style="font-size:24px">?</text>
+    </g>`;
+  const plato = (nombre, x, y, lado, cubierto = 0) => {
     const v = votoDe(fechaId, nombre);
     const letras = esc(ini[nombre] || nombre.charAt(0));
     return `<g class="silla${v ? " " + v : " falta"}" data-silla="${esc(nombre)}">
@@ -2234,24 +2242,27 @@ function dibujoMesa(fechaId, ini) {
       <circle cx="${x}" cy="${y}" r="30" fill="url(#m-plato)" stroke="#D9A93F" stroke-width="2"/>
       <circle class="comida" cx="${x}" cy="${y}" r="20" ${v ? `fill="${COLOR_PLATO[v]}" stroke="#D9A93F" stroke-width="1.5"` : `fill="#FBF3E2" stroke="#A98F63" stroke-width="2" stroke-dasharray="4 4"`}/>
       <circle class="onda" cx="${x}" cy="${y}" r="31" fill="none" stroke="#FFE6A6" stroke-width="3"/>
-      ${lado && v !== "no" ? `<rect x="${x + lado * 38 - 1.3}" y="${y - 18}" width="2.6" height="36" rx="1.3" fill="#D9A93F"/>` : ""}
+      ${lado && v !== "no" ? `<rect x="${x + lado * 38 - 1.3}" y="${y - 18 + cubierto}" width="2.6" height="36" rx="1.3" fill="#D9A93F"/>` : ""}
       <text x="${x}" y="${y + 6}" fill="${!v ? "#5E4A2C" : v === "quizas" ? "#2B1B05" : "#fff"}">${letras}</text>
     </g>`;
   };
-  const platos = filas.map(([a, b], i) => plato(a, 134, yFila(i), -1) + plato(b, 294, yFila(i), 1)).join("") + (preside ? plato(preside, 214, yPreside, 0) : "");
+  const platos = filas.map(([a, b], i) => {
+    const cubierto = i === 0 ? 10 : i === filas.length - 1 ? -10 : 0; // en las curvas de la mesa, el cubierto va más adentro
+    return plato(a, 134, yFila(i), -1, cubierto) + plato(b, 294, yFila(i), 1, cubierto);
+  }).join("") + (preside ? plato(preside, 180, yPreside, 0) + platoMisterio(248, yPreside) : "");
   const ganador = votacionSecreta() ? [] : temaGanador();
   const textoTema = votacionSecreta() ? (haVotadoTema(yo) ? "Tema sorpresa. Ver los temas" : "Tema sorpresa. Te falta elegir") : `Tema: ${ganador.map((t) => t.texto).join(" / ") || "sin decidir"}`;
 
-  return `<svg viewBox="76 -6 276 ${alto + 16}" role="group" aria-label="La mesa del ${p.dia.toLowerCase()} ${p.num} de ${p.mes}">
+  return `<svg viewBox="58 -6 312 ${alto + 16}" role="group" aria-label="La mesa del ${p.dia.toLowerCase()} ${p.num} de ${p.mes}">
     <defs>
       <linearGradient id="m-madera" x2="1"><stop stop-color="#4B2417"/><stop offset=".5" stop-color="#7C4128"/><stop offset="1" stop-color="#4B2417"/></linearGradient>
       <radialGradient id="m-plato" cx=".4" cy=".35"><stop stop-color="#FFFAF0"/><stop offset=".7" stop-color="#EADBC2"/><stop offset="1" stop-color="#C9B393"/></radialGradient>
       <radialGradient id="m-halo"><stop stop-color="#FFE2A0" stop-opacity=".6"/><stop offset=".35" stop-color="#FFB24D" stop-opacity=".26"/><stop offset="1" stop-color="#FF8A2A" stop-opacity="0"/></radialGradient>
     </defs>
-    <rect x="88" y="6" width="252" height="${alto}" rx="72" fill="#000" opacity=".35"/>
-    <rect x="88" y="0" width="252" height="${alto}" rx="72" fill="url(#m-madera)"/>
-    ${[112, 158, 186, 246, 272, 318].map((x, i) => `<path d="M${x} ${i % 5 ? 14 : 44}Q${x + (i % 2 ? 5 : -5)} ${alto / 2} ${x} ${alto - (i % 5 ? 14 : 44)}" stroke="#2E130A" stroke-opacity=".35" stroke-width="${1 + i % 3 * 0.6}" fill="none"/>`).join("")}
-    <rect x="93" y="5" width="242" height="${alto - 10}" rx="67" fill="none" stroke="#C98A55" stroke-opacity=".5" stroke-width="1.5"/>
+    <rect x="64" y="6" width="300" height="${alto}" rx="144" fill="#000" opacity=".35"/>
+    <rect x="64" y="0" width="300" height="${alto}" rx="144" fill="url(#m-madera)"/>
+    ${[104, 158, 186, 246, 272, 324].map((x, i) => `<path d="M${x} ${i % 5 ? 18 : 62}Q${x + (i % 2 ? 5 : -5)} ${alto / 2} ${x} ${alto - (i % 5 ? 18 : 62)}" stroke="#2E130A" stroke-opacity=".35" stroke-width="${1 + i % 3 * 0.6}" fill="none"/>`).join("")}
+    <rect x="69" y="5" width="290" height="${alto - 10}" rx="139" fill="none" stroke="#C98A55" stroke-opacity=".5" stroke-width="1.5"/>
     ${ramas}${htmlVelas}
     <circle cx="214" cy="${centro}" r="40" fill="#0D2B27" stroke="#D9A93F" stroke-width="2.5"/>
     <text class="mesa-num" x="214" y="${centro + 10}">${p.num}</text>
@@ -2336,6 +2347,7 @@ function tocarMesa(e) {
   if (dia) { mesaFecha = dia.dataset.mesaDia; pintarFechas(); return; }
   if (e.target.closest("[data-mesa-mas]")) { $("votacion").open = true; bajarA("calendario"); return; }
   if (e.target.closest("[data-mesa-tema]")) { bajarA(votacionSecreta() ? "regalo" : "temas"); return; }
+  if (e.target.closest("[data-mesa-misterio]")) { aviso("¿Quién será? 🤫"); return; }
   const silla = e.target.closest("[data-silla]");
   if (silla) { const n = silla.dataset.silla, v = votoDe(mesaVista, n); aviso(`${n}: ${v ? TEXTO_VOTO[v] : "aún no ha votado"}`); }
 }

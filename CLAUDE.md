@@ -90,7 +90,7 @@ Si un móvil tenía guardada una pestaña que ya no existe (Fiesta, Cartas), abr
 De arriba abajo: título con la fecha que va ganando, la mesa, plan de la noche, votación ("Todas las fechas", puntuación, gráfica, ranking, faltan por votar), regalo y temas.
 
 **La mesa** (`#mesa`, `pintarMesa`, `dibujoMesa`)
-- Mesa larga en SVG vista desde arriba, para una fecha: un plato con la inicial de cada persona y el color de su voto; sin votar, plato claro de borde discontinuo; con "No", apagado. Cada pareja de `PAREJAS` va frente a frente (chico a la izquierda, chica a la derecha), después el resto de dos en dos y, si queda alguien suelto, preside (`sitiosMesa`). Tocar un plato dice de quién es y qué ha votado.
+- Mesa larga de extremos redondeados en SVG vista desde arriba, para una fecha: un plato con la inicial de cada persona y el color de su voto; sin votar, plato claro de borde discontinuo; con "No", apagado. Cada pareja de `PAREJAS` va frente a frente (chico a la izquierda, chica a la derecha), después el resto de dos en dos y, si queda alguien suelto (Unai), preside con un plato misterioso "?" al lado, que es solo un adorno: no vota ni cuenta (`sitiosMesa`, `platoMisterio`). Tocar un plato dice de quién es y qué ha votado.
 - Una vela por persona: se encienden tantas como "Sí" y la sala brilla más. Cuando alguien pasa a "Sí", su plato lanza una onda dorada.
 - El regalo "Tema" lleva al regalo o a los temas, y se agita si te falta elegir.
 - Debajo: resumen, los 4 botones de voto, la fila de fechas con votos y "Más" (baja a "Todas las fechas").
