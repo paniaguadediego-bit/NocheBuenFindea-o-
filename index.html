@@ -1116,7 +1116,7 @@ const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
 // Versión de la app: súbela en cada cambio (se ve al final de cada pestaña)
-const VERSION = "1.79";
+const VERSION = "1.80";
 const VERSION_FECHA = "24 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
@@ -1741,11 +1741,19 @@ function fechaVisible(id) {
 
 // Temas de la fiesta: cualquiera propone y borra los suyos (Pablo, cualquiera); cada uno marca los que le gustan
 const TEMAS_INICIALES = [
-  { id: "t-carnaval", texto: "🎭 Carnaval Adoce" },
+  { id: "t-carnaval", texto: "🎭 Carnaval ATrece" },
   { id: "t-magia", texto: "🧙 Noche de magia" },
   { id: "t-90", texto: "🎤 Noche noventera" },
   { id: "t-oscar", texto: "🎬 Gala de los Oscar" }
 ];
+// El tema "Carnaval Adoce" pasa a "Carnaval ATrece" (mismo id, así que conserva sus votos)
+const esTemaAntiguo = (t) => /^(🎭\s*)?Carnaval Adoce$/i.test(t.texto.trim());
+function renombrarCarnaval(d) {
+  const t = d.temas.lista.find(esTemaAntiguo);
+  if (!t) return false;
+  t.texto = "🎭 Carnaval ATrece";
+}
+
 // Una sola vez: los 4 temas de las ideas (se apunta en ajustes.temasIniciales)
 function sembrarTemas(d) {
   if (d.ajustes.temasIniciales) return false;
@@ -3634,6 +3642,7 @@ async function arrancar() {
   if (!datos.ajustes.limpiezaEdu) guardar("Se quitan los votos de Edu de lunes a jueves", limpiarVotosEdu);
   if (!datos.ajustes.rondaEnero) guardar("Empieza la votación de la nueva fiesta (lo de diciembre se guarda)", nuevaRonda);
   if (!datos.ajustes.temasIniciales) guardar("Temas iniciales de la nueva fiesta", sembrarTemas);
+  if (datos.temas.lista.some(esTemaAntiguo)) guardar("El tema Carnaval Adoce pasa a Carnaval ATrece", renombrarCarnaval);
   if (!datos.ajustes.cuentasACero) guardar("Cuentas a cero y sin charlas para la próxima quedada (lo anterior se guarda)", empezarDeCero);
   if (!datos.ajustes.limpiezaEdu31) guardar("Se quita el voto de Edu del 31 de diciembre", quitarVotoEdu31);
   if (yo) { mostrar("p-app"); pintar(); }
