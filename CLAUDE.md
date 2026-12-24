@@ -14,7 +14,7 @@ El dueño del repo (Pablo) la mantiene desde Claude Code en el móvil. Mantén t
 
 ## Arquitectura (no cambiar sin consultar)
 
-- Un único `index.html` con HTML, CSS y JS inline, sin frameworks, sin build y sin dependencias externas, salvo Google Fonts (Fraunces, Shrikhand y Work Sans, con fuentes de respaldo). Se sirve con GitHub Pages desde este repo. Excepciones: `compartir.jpg` (1200×630, la imagen de la vista previa al compartir el enlace en WhatsApp, puesta con las etiquetas og: del `<head>`) e `icono.png` (180×180, el icono de la pestaña y de la pantalla de inicio).
+- Un único `index.html` con HTML, CSS y JS inline, sin frameworks, sin build y sin dependencias externas, salvo Google Fonts (Cormorant Garamond y Nunito, con fuentes de respaldo). Se sirve con GitHub Pages desde este repo. Excepciones: `compartir.jpg` (1200×630, la imagen de la vista previa al compartir el enlace en WhatsApp, puesta con las etiquetas og: del `<head>`) e `icono.png` (180×180, el icono de la pestaña y de la pantalla de inicio).
 - Otra excepción, aprobada por Pablo: el reproductor de YouTube (youtube-nocookie.com, solo se carga al pulsar un vídeo), las miniaturas de i.ytimg.com y el título automático con el oEmbed de youtube.com.
 - Los datos viven en otro repo privado, `nochebuen-datos`, en el archivo `datos.json` (y las fotos de los tickets, en su carpeta `tickets/`).
 - Lectura y escritura con la API de contenidos de GitHub:
@@ -76,17 +76,25 @@ El dueño del repo (Pablo) la mantiene desde Claude Code en el móvil. Mantén t
 - Ids nuevos: Date.now().toString(36) más un sufijo aleatorio corto.
 - Si falta algún campo (archivo antiguo o editado a mano), la app lo rellena con un valor vacío (`completar`) en vez de romperse.
 
-## Módulos (4 pestañas inferiores: Fechas, Comida, Charlas, Juegos)
+## Módulos (4 pestañas inferiores: Mesa, Cuentas, Charlas, Juegos)
 
-Si un móvil tenía guardada una pestaña que ya no existe (Fiesta, Cartas), abre Fechas.
+Por dentro, Mesa se llama `fechas` y Cuentas `comida` (ids `#t-fechas`, `#t-comida`).
 
-### 1. Fechas (lo más importante)
+Si un móvil tenía guardada una pestaña que ya no existe (Fiesta, Cartas), abre Mesa.
 
-De arriba abajo: banner de la fecha, regalo, plan de la noche, votación (calendario, puntuación, gráfica, ranking, faltan por votar) y temas.
+### 1. Mesa (las fechas: lo más importante)
+
+De arriba abajo: título con la fecha que va ganando, la mesa, plan de la noche, votación ("Todas las fechas", puntuación, gráfica, ranking, faltan por votar), regalo y temas.
+
+**La mesa** (`#mesa`, `pintarMesa`, `dibujoMesa`)
+- Mesa larga en SVG vista desde arriba, para una fecha: un plato con la inicial de cada persona y el color de su voto; sin votar, plato claro de borde discontinuo; con "No", apagado. Cada pareja de `PAREJAS` va frente a frente (chico a la izquierda, chica a la derecha), después el resto de dos en dos y, si queda alguien suelto, preside (`sitiosMesa`). Tocar un plato dice de quién es y qué ha votado.
+- Una vela por persona: se encienden tantas como "Sí" y la sala brilla más. Cuando alguien pasa a "Sí", su plato lanza una onda dorada.
+- El regalo "Tema" lleva al regalo o a los temas, y se agita si te falta elegir.
+- Debajo: resumen, los 4 botones de voto, la fila de fechas con votos y "Más" (baja a "Todas las fechas").
+- Enseña la fecha oficial o la que va ganando, salvo que elijas otra; sin votos, el primer día votable. Si ya han pasado todos los días, no sale.
 
 **Calendario**
-- Seguido, del lunes 18 de enero al domingo 28 de marzo de 2027 (`CAL_INICIO` / `CAL_FIN`), sin flechas; el día 1 lleva el nombre del mes.
-- Solo se votan **sábados y domingos**. De lunes a viernes salen apagados (`esEntreSemana`) y en columnas estrechas (`.cal-rejilla`).
+- "Todas las fechas": solo **sábados y domingos**, una fila por fin de semana con el mes a la izquierda, del 23 de enero al 28 de marzo de 2027 (`CAL_INICIO` / `CAL_FIN`, `esEntreSemana`). Cada día con votos lleva sus puntos y sus bolas; la que gana va en dorado.
 - Al tocar un día se abre una ventana para votarlo o dejarlo en blanco. Si no era candidata, se añade al votar.
 - Los días que ya han pasado se ven, pero no se votan ni salen en ranking, gráfica, "Faltan" o banner (salvo la oficial).
 - Una fecha sin votos no se muestra, y al quitar el último voto se borra de datos.json (salvo la oficial).
@@ -99,7 +107,7 @@ De arriba abajo: banner de la fecha, regalo, plan de la noche, votación (calend
 **Bolas con la inicial**
 - Círculos lisos del mismo tamaño. Si se repite la inicial se usan 2+ letras; fijas: Pablo = PP, Patri = PF.
 - Si la fecha ya tiene algún voto, quien falta sale con una bola hueca de borde discontinuo.
-- En el calendario van en fila. En el ranking y en la ventana del día, en rejilla de parejas (`PAREJAS`): 2 filas × 6 columnas, el chico arriba y la chica abajo (Pablo/Cris, Fran/Sofi, Edu/Ari, Gabri/Estefi, Kike/Patri y Unai solo; null = hueco vacío). Se empareja por el principio del nombre; quien no esté en las parejas sale debajo.
+- En el calendario van en fila, primero los votos y después quien falta. En el ranking y en la ventana del día, en rejilla de parejas (`PAREJAS`): 2 filas × 6 columnas, el chico arriba y la chica abajo (Pablo/Cris, Fran/Sofi, Edu/Ari, Gabri/Estefi, Kike/Patri y Unai solo; null = hueco vacío). Se empareja por el principio del nombre; quien no esté en las parejas sale debajo.
 - Aros de color para iniciales parecidas: desactivados (`USAR_AROS = false`).
 
 **Ranking**: plegado en "🏆 Ranking de fechas" (`#ranking-det`), con los botones de voto y "⭐ Hacer oficial" (solo Pablo, pide confirmación). Ordenado por puntos, con 👑 para la primera o las empatadas; el selector "🏆 Votos / 📅 Fecha" se recuerda en cada móvil (`nb_orden`).
@@ -115,7 +123,7 @@ De arriba abajo: banner de la fecha, regalo, plan de la noche, votación (calend
 - Ammar es una broma del grupo: está en `OCULTOS` y `NO_CUENTAN_EN_FALTAN`, así que no sale en las bolas, ni suma puntos, ni en el desplegable de nombres, ni en "Faltan por votar".
 - Edu se puso Ammar por error: `PASAR_VOTOS` pasa a Edu los votos de Ammar (sin pisar los suyos), y un móvil que entró como Ammar pasa a ser Edu.
 
-### 2. Comida = "💶 Bote de la cena" (como Tricount)
+### 2. Cuentas = "💶 Bote de la cena" (como Tricount)
 
 - **No tocar el bote sin que Pablo lo pida expresamente.**
 - Cada uno apunta quién pagó, qué es, cuánto y entre quiénes se reparte. Pueden pagar varias personas (a partes iguales); por defecto paga quien apunta y se reparte entre todos (botones Todos / Nadie). Quien apunta tiene que estar entre los que pagaron (Pablo puede apuntar por otros).
@@ -158,13 +166,15 @@ De arriba abajo: banner de la fecha, regalo, plan de la noche, votación (calend
 
 ## Diseño
 
-- Cabecera índigo con filo dorado: "NocheBuenFindeaño" con "2027" al lado y el subtítulo "Familia de Adoce". El nombre de la persona va en el botón "Cambiar".
-- Estilo limpio de fiesta, sin decoración navideña. Colores de marca: índigo #4B4FB3 (cabecera, botones principales y títulos), azul noche #1F2A55 (barra inferior y fondos oscuros), crema #F6EEDC de fondo, dorado #C9A227 (detalles) y #F2C94C (texto sobre oscuro), texto #2A1E17, tarjetas #FFFDF7 con borde #E2D3B5. Ojo: en el CSS, por historia, el índigo se llama `--rojo` y el azul noche `--verde`.
+- Estilo "Noche de velas" (elegido por Pablo): cena elegante de noche, verde muy oscuro, oro, velas y tarjetas crema. La mesa es la protagonista; el resto, más sencillo. Nada de pixel art.
+- Cabecera oscura con filo dorado: "NocheBuenFindeaño" con "2027" al lado y el subtítulo "Familia de Adoce". El nombre de la persona va en el botón "Cambiar". Cuentas, Charlas y Juegos empiezan con su título y una vela (`.titulo-tab`).
+- Colores: fondo `--noche` #0B2621 con un degradado hacia #1F5A4C, tarjetas `--tarjeta` #FBF3E2 con texto #2A1E17, títulos sobre claro `--marca` #1F6B50, letra sobre la noche `--luz` #FFE6A6, botón principal `--oro` (degradado dorado con letra oscura) y barra inferior #061614. El texto que va fuera de una tarjeta tiene que ser claro.
+- El aspecto actual está en el bloque "NOCHE DE VELAS", al final del CSS, que manda sobre lo anterior.
 - Los colores de los votos no son de marca y no cambian: Sí verde (`--bien`), Si hace falta amarillo, No rojo (`--peligro`), NS/NC morado.
-- Títulos en Fraunces (serif retro, legible), el nombre de la fiesta en Shrikhand y el texto en Work Sans.
-- Botones con relieve (filo dorado, se hunden al pulsar) y tarjetas-botón grandes ("hero") para Copiar prompt y Ver la guía. La barra inferior marca la pestaña activa con el icono en un círculo dorado liso; el de Fechas es una hoja de calendario dibujada con "2027 ?".
-- Todo compacto: los formularios y los juegos van plegados hasta que se pulsan (menos el de Charlas).
-- Primero para móvil: botones de unos 36-40 px (30-32 en los secundarios), texto normal de 15 px (mínimo 12 en etiquetas) y buen contraste. Solo pueden ir más pequeñas las letras de las bolas, los meses del calendario y de la hoja, y la leyenda de puntos. Los campos de texto se quedan en 16 px para que el iPhone no haga zoom.
+- Títulos en Cormorant Garamond y texto en Nunito. Los números, siempre rectos (`lining-nums`).
+- Tarjetas-botón grandes ("hero") para Copiar prompt y Ver la guía. La barra inferior lleva iconos de línea en SVG y marca la pestaña activa con una pastilla dorada suave.
+- Todo compacto: los formularios y los juegos van plegados hasta que se pulsan (menos el de Charlas y el Furor).
+- Primero para móvil: botones de unos 36-40 px (30-32 en los secundarios), texto normal de 15 px (mínimo 12 en etiquetas) y buen contraste. Solo pueden ir más pequeñas las letras de las bolas, y la leyenda de puntos. Los campos de texto se quedan en 16 px para que el iPhone no haga zoom.
 - Animaciones básicas, que se desactivan si el móvil pide menos movimiento.
 - Confirmar antes de borrar lo que no se recupera con un toque: gastos, tickets, charlas, temas, vídeos, la fecha oficial o el marcador del Furor. Quitar un voto no se confirma.
 - Respetar la zona segura del móvil (env(safe-area-inset-*)).
@@ -180,7 +190,7 @@ De arriba abajo: banner de la fecha, regalo, plan de la noche, votación (calend
 **Al programar**
 - Nunca escribir la clave ni ningún token en ningún archivo.
 - Este repo es el de la página pública: no poner en los documentos importes ni datos personales del grupo.
-- El botón "atrás" del móvil cierra la ventana abierta (día del calendario, guía, música, ticket) como la ✕: cada ventana se apunta en el historial con abrirCapa/cerrarCapa. Sin ventanas abiertas, desde cualquier pestaña el botón "atrás" lleva a Fechas (la portada); desde Fechas, sale como siempre.
+- El botón "atrás" del móvil cierra la ventana abierta (día del calendario, guía, música, ticket) como la ✕: cada ventana se apunta en el historial con abrirCapa/cerrarCapa. Sin ventanas abiertas, desde cualquier pestaña el botón "atrás" lleva a Mesa (la portada); desde Mesa, sale como siempre.
 
 **Cómo probar**
 - Con Playwright y la API de GitHub simulada: siempre con datos inventados, nunca con la clave ni los datos reales.
