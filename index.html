@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B2621">
-<title>NocheBuenFindeaño</title>
+<title>FamiliadeATrece</title>
 <!-- Vista previa al compartir el enlace (WhatsApp, Telegram…): usan esta imagen y estos textos.
      Si cambias la imagen, sube el número de ?v= para que WhatsApp no enseñe la antigua -->
-<meta name="description" content="Familia de Adoce · Elige fecha, apunta los gastos, prepara tu charla y juega. ¡Nos vemos en la NocheBuenFindeaño!">
+<meta name="description" content="Nuestras quedadas · Elige fecha, apunta los gastos, prepara tu charla y juega. ¡Nos vemos en la próxima!">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="NocheBuenFindeaño">
-<meta property="og:title" content="NocheBuenFindeaño 2027">
-<meta property="og:description" content="Familia de Adoce · Elige fecha, apunta los gastos, prepara tu charla y juega.">
+<meta property="og:site_name" content="FamiliadeATrece">
+<meta property="og:title" content="FamiliadeATrece 2027">
+<meta property="og:description" content="Nuestras quedadas · Elige fecha, apunta los gastos, prepara tu charla y juega.">
 <meta property="og:url" content="https://paniaguadediego-bit.github.io/NocheBuenFindea-o-/">
-<meta property="og:image" content="https://paniaguadediego-bit.github.io/NocheBuenFindea-o-/compartir.jpg?v=3">
-<meta property="og:image:secure_url" content="https://paniaguadediego-bit.github.io/NocheBuenFindea-o-/compartir.jpg?v=3">
+<meta property="og:image" content="https://paniaguadediego-bit.github.io/NocheBuenFindea-o-/compartir.jpg?v=4">
+<meta property="og:image:secure_url" content="https://paniaguadediego-bit.github.io/NocheBuenFindea-o-/compartir.jpg?v=4">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="NocheBuenFindeaño · Familia de Adoce">
+<meta property="og:image:alt" content="FamiliadeATrece · Nuestras quedadas">
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icono.png?v=2">
@@ -809,7 +809,7 @@
 <section id="p-sin-clave" class="pantalla" hidden>
   <div class="caja">
     <div class="emoji-grande">🎉</div>
-    <h1>NocheBuenFindeaño</h1>
+    <h1>FamiliadeATrece</h1>
     <p>Abre el enlace que se ha compartido en el grupo de WhatsApp.</p>
     <p class="suave">Es la llave para entrar. Solo hace falta abrirlo una vez en cada móvil.</p>
     <!-- Caja para pegar el enlace con la clave si abrirlo no ha funcionado -->
@@ -871,7 +871,7 @@
     <div class="cab-fila">
       <div class="cab-izq">
         <div class="cab-textos">
-          <h1><span id="cab-nombre">NocheBuenFindeaño</span><span class="anos" id="cab-anos"></span></h1>
+          <h1><span id="cab-nombre">FamiliadeATrece</span><span class="anos" id="cab-anos"></span></h1>
           <div class="subtitulo" id="cab-subtitulo"></div>
         </div>
       </div>
@@ -1089,7 +1089,7 @@
 
 <!-- Texto del prompt para las charlas (contenido de prompt.md). Si cambias prompt.md, pégalo aquí también. -->
 <script type="text/plain" id="texto-prompt">
-Vas a ayudarme a preparar una mini charla para una fiesta de amigos (NocheBuenFindeaño: una fiesta con cena, juegos y mini charlas, con un tema que votamos entre todos). Cada persona habla durante 3 minutos de su hobby o del tema que más le apasiona, sea serio, friki o absurdo. El tono es DIVERTIDO Y DESENFADADO. Nadie busca perfección, buscamos pasarlo bien y descubrir qué mueve a cada uno.
+Vas a ayudarme a preparar una mini charla para una quedada de amigos (FamiliadeATrece: una fiesta con cena, juegos y mini charlas, con un tema que votamos entre todos). Cada persona habla durante 3 minutos de su hobby o del tema que más le apasiona, sea serio, friki o absurdo. El tono es DIVERTIDO Y DESENFADADO. Nadie busca perfección, buscamos pasarlo bien y descubrir qué mueve a cada uno.
 
 PASO 1 – ANTES DE CREAR NADA, hazme estas preguntas (todas juntas, y espera mi respuesta):
 1. ¿Cuál es tu tema? (hobby, obsesión, afición rara, viaje, lo que sea)
@@ -1116,7 +1116,7 @@ const REPO_DATOS = "nochebuen-datos";
 const ARCHIVO = "datos.json";
 
 // Versión de la app: súbela en cada cambio (se ve al final de cada pestaña)
-const VERSION = "1.78";
+const VERSION = "1.79";
 const VERSION_FECHA = "24 dic 2026";
 const URL_DATOS = `https://api.github.com/repos/${USUARIO}/${REPO_DATOS}/contents/${ARCHIVO}`;
 
@@ -1125,7 +1125,8 @@ const ORGANIZADOR = "Pablo";
 
 // Lo que se ve en la cabecera
 const ANOS = "2027";
-const SUBTITULO = "Familia de Adoce";
+const NOMBRE_APP = "FamiliadeATrece"; // (el nombre que hay en datos.json, evento.nombre, es el antiguo y ya no se usa)
+const SUBTITULO = "Nuestras quedadas";
 
 // Desde la v1.68 un "No" ya no anula el día (no se tacha ni sale del ranking): solo vale 0 puntos.
 // Si algún día se quiere volver a anular, pon aquí cuántos "No" hacen falta (por ejemplo 1).
@@ -1465,7 +1466,7 @@ function completar(d) {
   if (!d || typeof d !== "object" || Array.isArray(d)) d = {};
   if (typeof d.version !== "number") d.version = 1;
   if (!d.evento || typeof d.evento !== "object") d.evento = {};
-  if (typeof d.evento.nombre !== "string" || !d.evento.nombre.trim()) d.evento.nombre = "NocheBuenFindeaño";
+  if (typeof d.evento.nombre !== "string" || !d.evento.nombre.trim()) d.evento.nombre = NOMBRE_APP;
   if (d.evento.fechaOficial === undefined) d.evento.fechaOficial = null;
   if (typeof d.evento.lugar !== "string") d.evento.lugar = "";
   if (typeof d.evento.abierto !== "boolean") d.evento.abierto = false; // ¿ya se abrió el regalo (se ven los votos)?
@@ -1866,10 +1867,10 @@ function pintar() {
 }
 
 function pintarCabecera() {
-  $("cab-nombre").textContent = datos.evento.nombre;
+  $("cab-nombre").textContent = NOMBRE_APP;
   $("cab-anos").textContent = ANOS;
   $("cab-subtitulo").textContent = SUBTITULO;
-  document.title = `${datos.evento.nombre} ${ANOS}`;
+  document.title = `${NOMBRE_APP} ${ANOS}`;
   $("cab-yo").textContent = yo;
   const of = datos.evento.fechaOficial;
   const cab = $("cab-oficial");

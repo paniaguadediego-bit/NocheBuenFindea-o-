@@ -1,4 +1,4 @@
-Vas a ayudarme a preparar una mini charla para una fiesta de amigos (NocheBuenFindeaño: una fiesta con cena, juegos y mini charlas, con un tema que votamos entre todos). Cada persona habla durante 3 minutos de su hobby o del tema que más le apasiona, sea serio, friki o absurdo. El tono es DIVERTIDO Y DESENFADADO. Nadie busca perfección, buscamos pasarlo bien y descubrir qué mueve a cada uno.
+Vas a ayudarme a preparar una mini charla para una quedada de amigos (FamiliadeATrece: una fiesta con cena, juegos y mini charlas, con un tema que votamos entre todos). Cada persona habla durante 3 minutos de su hobby o del tema que más le apasiona, sea serio, friki o absurdo. El tono es DIVERTIDO Y DESENFADADO. Nadie busca perfección, buscamos pasarlo bien y descubrir qué mueve a cada uno.
 
 PASO 1 – ANTES DE CREAR NADA, hazme estas preguntas (todas juntas, y espera mi respuesta):
 1. ¿Cuál es tu tema? (hobby, obsesión, afición rara, viaje, lo que sea)
